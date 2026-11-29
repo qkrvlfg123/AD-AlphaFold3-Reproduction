@@ -132,14 +132,14 @@ def main() -> int:
 | `TREM2_{label}_alone.yaml` | TREM2 {label} 단독 (대조) | {len(dom_mut)} aa |
 
 - TREM2는 Ig 도메인 {s}\\~{e} 구간을 쓴다(결정구조 5UD8, 5ELI 구간이며 결합 필수 잔기 31\\~91을 포함).
-- Aβ42는 APP P05067 {a}\\~{b}이다.
+- Aβ42는 APP P05067 {a}\\~{b}.
 - 단독 입력 2개는 대조용으로 만든 것이며, 아래 실행 명령과 저장소의 결과에는 복합체 입력만 포함된다.
 
 ## 읽을 지표
 
-- ipTM (0\\~1): 두 사슬 사이 인터페이스 신뢰도. 결합 축에서 비교하는 지표이다
+- ipTM (0\\~1): 두 사슬 사이 인터페이스 신뢰도. 결합 축에서 비교하는 지표
 - interface pLDDT: 접촉면 잔기들의 확신도
-- affinity 수치는 나오지 않는다. Boltz-2 affinity head는 저분자 전용이고 Aβ42는 펩타이드이다. `properties: affinity` 블록을 넣지 않았다
+- affinity 수치는 나오지 않는다. Boltz-2 affinity head는 저분자 전용이고 Aβ42는 펩타이드. `properties: affinity` 블록을 넣지 않았다
 
 ## 실행 (Colab T4 권장)
 
@@ -154,7 +154,7 @@ def main() -> int:
 
 - Bret et al. 2026 (J Chem Inf Model)은 Boltz-2 affinity가 결합부위 변이에 둔감하다고 보고했다. 따라서 WT와 {label}의 ipTM 차이도 음성 대조군과 비교하는 검정을 거쳐야 한다.
 - 시드 {SEEDS} × diffusion sample {DIFFUSION_SAMPLES}개로 분포를 만들고, 구조 축과 같은 라벨 순열검정(`src/detectability.py`)을 적용한다.
-- 처음에는 Mann-Whitney U 검정을 썼고 2026-09-03에 순열검정으로 바꿨다. 쌍이 서로 독립이 아니어서 Mann-Whitney의 p가 과소평가되기 때문이다.
+- 처음에는 Mann-Whitney U 검정을 썼고 2026-09-03에 순열검정으로 바꿨다. 쌍이 서로 독립이 아니어서 Mann-Whitney의 p가 과소평가되기 때문.
 - 검정 결과는 `results/boltz_summary.md`에 있다.
 
 ## 근거 문헌

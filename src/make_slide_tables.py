@@ -90,7 +90,7 @@ def main() -> int:
               f"| {rng([float(r['fraction_disordered']) for r in rs])} |")
     A("\npTM이 0.5\\~0.6으로 낮은 것은 접힘 실패가 아니라 신호펩타이드, 막관통 구간, 세포질 "
       "꼬리가 무질서하기 때문이다(무질서 비율 0.41\\~0.61). 변이가 있는 Ig 도메인의 pLDDT는 "
-      "TREM2 R62H 모델 하나(83.1)를 빼면 93\\~98이다.")
+      "TREM2 R62H 모델 하나(83.1)를 빼면 93\\~98.")
 
     # ---------------- 표 3 : 노이즈 바닥 vs 신호 ---------------------------
     A("\n## 표 3. 음성 대조군 대비 변이 효과 (논문에 없는 추가 검정)\n")
@@ -116,12 +116,12 @@ def main() -> int:
     A("- 검정: 라벨 순열검정, 단측(처리군 > 음성 대조군), 유의수준 0.05")
     A("  - 쌍은 서로 독립이 아니다(같은 구조가 여러 쌍에 재사용된다). Mann-Whitney의 p는 "
       "과소평가되므로 라벨을 뒤섞은 경험 분포로 교정한다")
-    A(f"  - 조건당 모델 5개이면 전수 분할이 {next(iter(verdicts.values()))[4]['n_perm']}개이다. "
+    A(f"  - 조건당 모델 5개이면 전수 분할이 {next(iter(verdicts.values()))[4]['n_perm']}개. "
       f"도달 가능한 최소 p는 1/{next(iter(verdicts.values()))[4]['n_perm']} = "
-      f"{1/next(iter(verdicts.values()))[4]['n_perm']:.4f}이다")
+      f"{1/next(iter(verdicts.values()))[4]['n_perm']:.4f}")
     A("- k = 모델 5개 (AF Server가 job당 자동 생성하는 diffusion sample). "
       "추가 예측 없이 기존 결과만 사용")
-    A("- 음성 대조군은 한 작업(시드 1) 안의 모델 5개 사이 변동이다. "
+    A("- 음성 대조군은 한 작업(시드 1) 안의 모델 5개 사이 변동. "
       "작업 간, 시드 간 변동은 들어 있지 않다")
 
     n_sep = sum(1 for v in verdicts.values() if v[3])
