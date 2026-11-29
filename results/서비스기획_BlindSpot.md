@@ -7,7 +7,7 @@ AlphaFold3, Boltz-2 기반 미스센스 변이 구조 예측 감별력 검정 �
 
 - 근거 데이터: Yao et al. (2024) *Cell Genomics* 4:100700 재현 결과
 - 저장소: https://github.com/qkrvlfg123/AD-AlphaFold3-Reproduction
-- 데모: https://qkrvlfg123.github.io/AD-AlphaFold3-Reproduction/app/
+- 데모: https://ad-alphafold3-reproduction.vercel.app/
 - 이 문서의 p 값은 현재 검정(라벨 순열검정)으로 `results/`의 CSV에서 다시 계산한 값. 문서를 처음 쓸 때는 Mann-Whitney U 검정을 썼고 그때의 값은 "이전 검정" 열에 남겼다.
 - 6\~7절은 설계안. 현재 앱에 구현된 범위는 9절에 있다.
 
@@ -383,7 +383,7 @@ TREM2 · R62H  +  Aβ42 (APP 672~713)
 
 # 9. 구현 현황
 
-배포본: https://qkrvlfg123.github.io/AD-AlphaFold3-Reproduction/app/
+배포본: https://ad-alphafold3-reproduction.vercel.app/
 
 | 구성 | 상태 | 근거 |
 |---|---|---|

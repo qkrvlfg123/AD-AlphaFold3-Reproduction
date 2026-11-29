@@ -4,7 +4,7 @@ AlphaFold3, Boltz-2 기반 미스센스 변이 구조 예측 감별력 검정 �
 
 같은 서열을 반복 예측해 모델 고유의 재현 변동성을 음성 대조군으로 확보하고, 야생형과 변이형 사이의 구조 편차와 결합 인터페이스 편차가 이 변동을 넘는지 라벨 순열검정으로 판정한다. 해당 예측을 근거로 쓸 수 있는지 미리 선별하는 용도.
 
-배포본: https://qkrvlfg123.github.io/AD-AlphaFold3-Reproduction/app/
+배포본: https://ad-alphafold3-reproduction.vercel.app/
 
 ---
 
