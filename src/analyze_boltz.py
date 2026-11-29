@@ -101,12 +101,12 @@ def summarize(out_csv: Path) -> list[str]:
     A = lines.append
 
     A("# Boltz-2 결과: 결합 신뢰도 감별력 검정\n")
-    A("검정 설계는 구조 축과 같음.\n")
+    A("검정 설계는 구조 축과 같다.\n")
     A("- 음성 대조군: 같은 대립형질 안의 쌍(모델 변동). 처리군: 대립형질 간 쌍")
     A("- 값: ipTM 등 구조당 스칼라의 쌍 차이 `|x_i − x_j|`")
     A("- 통계량: median(처리군 쌍) − median(음성 대조군 쌍)")
-    A("- 검정: 라벨 순열검정, 단측, α = 0.05. 쌍이 서로 독립이 아니어서 Mann-Whitney의 p는 과소평가됨")
-    A("- `src/detectability.py`와 `app/app.js`가 같은 알고리즘과 같은 PRNG(mulberry32)를 씀\n")
+    A("- 검정: 라벨 순열검정, 단측, α = 0.05. 쌍이 서로 독립이 아니어서 Mann-Whitney의 p는 과소평가된다")
+    A("- `src/detectability.py`와 `app/app.js`가 같은 알고리즘과 같은 PRNG(mulberry32)를 쓴다\n")
 
     for gene in sorted({r["gene"] for r in rows}):
         if gene not in ALLELES:
@@ -138,20 +138,20 @@ def summarize(out_csv: Path) -> list[str]:
         ia = [float(r["iptm"]) for r in g if r["allele"] == a_lab]
         ib = [float(r["iptm"]) for r in g if r["allele"] == b_lab]
         A(f"\n원시 ipTM 중앙값: {a_lab} {st.median(ia):.3f} "
-          f"(범위 {min(ia):.3f}~{max(ia):.3f}), "
-          f"{b_lab} {st.median(ib):.3f} (범위 {min(ib):.3f}~{max(ib):.3f})\n")
+          f"(범위 {min(ia):.3f}\\~{max(ia):.3f}), "
+          f"{b_lab} {st.median(ib):.3f} (범위 {min(ib):.3f}\\~{max(ib):.3f})\n")
 
         if iptm_v is None:
             continue
         A(f"검정 방식: {iptm_v['method']}, {iptm_v['n_perm']:,}"
           + (f" (도달 가능한 최소 p = {1/iptm_v['n_perm']:.4f})" if iptm_v["method"] == "exact" else "")
-          + ". exact는 전수 열거 분할 수, sample은 고정 시드 표본 순열 횟수임\n")
+          + ". exact는 전수 열거 분할 수, sample은 고정 시드 표본 순열 횟수이다\n")
         if iptm_v["det"]:
-            A("- 변이 쌍 차이가 모델 변동을 통계적으로 초과함.\n")
+            A("- 변이 쌍 차이가 모델 변동을 통계적으로 초과한다.\n")
         else:
-            A(f"- Boltz-2가 이 변이를 감별하지 못함(비 {iptm_v['ratio']:.2f}×"
-              + (". 1.0 미만이므로 변이 쌍 차이가 같은 서열 쌍 차이보다 작음)." if iptm_v["ratio"] < 1 else ")."))
-            A("- 결합 변화가 없다는 뜻이 아니라 이 모델이 변이를 감지하지 못한다는 뜻임.\n")
+            A(f"- Boltz-2가 이 변이를 감별하지 못했다(비 {iptm_v['ratio']:.2f}×"
+              + (". 1.0 미만이므로 변이 쌍 차이가 같은 서열 쌍 차이보다 작다)." if iptm_v["ratio"] < 1 else ")."))
+            A("- 결합 변화가 없다는 뜻이 아니라 이 모델이 변이를 감지하지 못한다는 뜻이다.\n")
 
     return lines
 
@@ -180,22 +180,22 @@ def main() -> int:
     A = lines.append
 
     A("\n## 함께 보고할 한계\n")
-    A("1. affinity 수치가 아님. Boltz-2 affinity head는 저분자 전용이고 "
-      "Aβ42는 펩타이드임. ipTM은 결합력이 아니라 인터페이스 신뢰도임.")
-    A("2. Bret et al. 2026 (*J Chem Inf Model*): Boltz-2 affinity가 결합부위 변이에 둔감함. "
-      "타겟을 바꿔도 분류가 잘 바뀌지 않는 사례를 보고함.")
+    A("1. affinity 수치가 아니다. Boltz-2 affinity head는 저분자 전용이고 "
+      "Aβ42는 펩타이드이다. ipTM은 결합력이 아니라 인터페이스 신뢰도이다.")
+    A("2. Bret et al. 2026 (*J Chem Inf Model*): Boltz-2 affinity가 결합부위 변이에 둔감하다. "
+      "타겟을 바꿔도 분류가 잘 바뀌지 않는 사례를 보고했다.")
     A("3. King et al. 2025: Boltz-2를 단백질-단백질 친화도로 미세조정해도 "
-      "서열 기반 모델보다 성능이 낮았다고 보고함.")
-    A("4. 실험적 검증 없음. 예측 대 예측 비교임.")
-    A("5. PILRA는 글리칸 부재가 겹침(추정). PILRA의 리간드 인식은 시알산 매개인데 "
-      "Boltz-2 단백질-단백질 예측에는 글리칸이 없음. 미감별이 모델 한계 때문인지 "
-      "글리칸 부재 때문인지 이 결과만으로는 구분할 수 없음.")
-    A("6. PILRA 행은 ipTM만 있고 나머지 지표는 빈칸이라 위 표에 ipTM 한 줄만 나옴. "
-      "PILRA 복합체의 구조 파일과 원시 신뢰도 JSON은 저장소에 없음.")
+      "서열 기반 모델보다 성능이 낮았다고 보고했다.")
+    A("4. 실험적 검증이 없다. 예측 대 예측 비교이다.")
+    A("5. PILRA는 글리칸 부재가 겹친다(추정). PILRA의 리간드 인식은 시알산 매개인데 "
+      "Boltz-2 단백질-단백질 예측에는 글리칸이 없다. 미감별이 모델 한계 때문인지 "
+      "글리칸 부재 때문인지 이 결과만으로는 구분할 수 없다.")
+    A("6. PILRA 행은 ipTM만 있고 나머지 지표는 빈칸이라 위 표에 ipTM 한 줄만 나온다. "
+      "PILRA 복합체의 구조 파일과 원시 신뢰도 JSON은 저장소에 없다.")
 
     A("\n## 근거 문헌\n")
     A("- Zhao et al. 2018, *Neuron*: TREM2가 Aβ 올리고머에 나노몰 결합, AD 변이가 결합 감소")
-    A("- Zhong et al. 2018, *Mol Neurodegener*: oAβ1-42 고친화도 결합, 결합 필수 잔기 31~91 (R62 포함)")
+    A("- Zhong et al. 2018, *Mol Neurodegener*: oAβ1-42 고친화도 결합, 결합 필수 잔기 31\\~91 (R62 포함)")
     A("- Yeh et al. 2016, *Neuron*: TREM2와 APOE, CLU, LDL의 결합, 질병 변이가 저해")
     A("- Passaro et al. 2025: Boltz-2 (MIT, FEP 근접 성능)")
     A("- Bret et al. 2026, *JCIM*: Boltz-2 결합부위 변이 둔감성")
