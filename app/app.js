@@ -354,7 +354,7 @@ async function computeStructureVerdict(gene){
 }
 
 /* 결합 축 원자료의 사례별 대립형질 라벨과 결합 파트너.
-   ⚠️ PILRA 는 UniProt 정본이 이미 R78 이라 정상형이 G78 이다 (문헌 표기는 G78R).
+   ⚠️ PILRA 는 정본(UniProt)이 R78 이라 치환 표기가 R78G 이고, 집단에서 흔한 쪽은 G78 이다 (문헌 표기는 G78R).
       inputs/boltz/README_NPDC1.md 의 명명 규칙과 같다. */
 const BIND_ALLELES = {
   TREM2: {wt:'WT',  mut:'R62H', lig:'Aβ42'},
