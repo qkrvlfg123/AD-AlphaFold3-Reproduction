@@ -2,6 +2,10 @@
 
 알츠하이머 인과 단백질의 AlphaFold3 구조 예측(Yao et al. 2024)을 같은 조건으로 다시 실행하고, 예측 모델이 미스센스 변이를 감별하는지 음성 대조군과 라벨 순열검정으로 검정한 저장소.
 
+**핵심 결과: 구조 3단백질 × 결합 2복합체 가운데 변이 감별이 확인된 사례는 PILRA 구조 축 하나(라벨 순열검정 p = 0.0079, 단측 α = 0.05)**
+
+쌍 비독립성을 교정하지 않은 기존 방식의 p(PILRA 구조 축 6×10⁻⁹)는 과소평가. 순열검정으로 바꾼 뒤에도 세 사례의 판정은 동일.
+
 - 2인 팀 작업. 저장소 소유자(qkrvlfg123)가 맡은 범위는 Boltz-2 결합 축의 두 번째 복합체(PILRA + NPDC1) 확장, 구조 축과 결합 축의 2×2 교차검증 매트릭스, 음성 대조군 기반 순열검정으로의 검정 재설계(Python과 JS 동일 알고리즘). 자세한 분담은 아래 "역할 분담" 표에 있다.
 - 수치 표기: (코드)는 저장소 안의 결과 파일과 스크립트로 직접 다시 계산해 확인한 값, (기록)은 기존 README나 문서에만 있고 저장소에 계산 파일이 없는 값.
 - 원논문: Yao, M. et al. (2024) Deciphering proteins in Alzheimer's disease: A new Mendelian randomization method integrated with AlphaFold3 for 3D structure prediction. Cell Genomics 4, 100700. [10.1016/j.xgen.2024.100700](https://doi.org/10.1016/j.xgen.2024.100700)
