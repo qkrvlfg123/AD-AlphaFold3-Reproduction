@@ -1,5 +1,7 @@
 # AlphaFold3 논문 재현과 변이 감별력 검정 (BlindSpot)
 
+[![demo](https://img.shields.io/badge/live-demo-blue)](https://ad-alphafold3-reproduction.vercel.app/)
+
 알츠하이머 인과 단백질의 AlphaFold3 구조 예측(Yao et al. 2024)을 같은 조건으로 다시 실행하고, 예측 모델이 미스센스 변이를 감별하는지 음성 대조군과 라벨 순열검정으로 검정한 저장소.
 
 **핵심 결과: 구조 3단백질 × 결합 2복합체 가운데 변이 감별이 확인된 사례는 PILRA 구조 축 하나(라벨 순열검정 p = 0.0079, 단측 α = 0.05)**
