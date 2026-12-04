@@ -8,6 +8,7 @@
 
 쌍 비독립성을 교정하지 않은 기존 방식의 p(PILRA 구조 축 6×10⁻⁹)는 과소평가. 순열검정으로 바꾼 뒤에도 세 사례의 판정은 동일.
 
+- 작업 기간: 2026-09-01 ~ 2026-12-04. 저장소를 한 번 삭제하고 다시 올린 적이 있어 GitHub 가 표시하는 저장소 생성일은 2026-12-04. 실제 진행 기간은 커밋 날짜(`git log --reverse`)로 확인.
 - 2인 팀 작업. 저장소 소유자(qkrvlfg123)가 맡은 범위는 Boltz-2 결합 축의 두 번째 복합체(PILRA + NPDC1) 확장, 구조 축과 결합 축의 2×2 교차검증 매트릭스, 음성 대조군 기반 순열검정으로의 검정 재설계(Python과 JS 동일 알고리즘). 자세한 분담은 아래 "역할 분담" 표에 있다.
 - 수치 표기: (코드)는 저장소 안의 결과 파일과 스크립트로 직접 다시 계산해 확인한 값, (기록)은 기존 README나 문서에만 있고 저장소에 계산 파일이 없는 값.
 - 원논문: Yao, M. et al. (2024) Deciphering proteins in Alzheimer's disease: A new Mendelian randomization method integrated with AlphaFold3 for 3D structure prediction. Cell Genomics 4, 100700. [10.1016/j.xgen.2024.100700](https://doi.org/10.1016/j.xgen.2024.100700)
