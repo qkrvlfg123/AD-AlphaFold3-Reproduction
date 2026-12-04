@@ -30,6 +30,16 @@ CD33은 원논문이 본문 Figure 4B에 대표로 실은 사례.
 | qkrvlfg123 (저장소 소유자) | Boltz-2를 두 번째 복합체(PILRA + NPDC1)로 확장. 구조 축 × 결합 축 2×2 교차검증 매트릭스 구축. 유의성 검정을 음성 대조군 기반 순열검정으로 재설계(Python, JS 동일 알고리즘으로 통일) | [`src/make_boltz_npdc1_inputs.py`](src/make_boltz_npdc1_inputs.py), [`src/detectability.py`](src/detectability.py), [`src/analyze_boltz.py`](src/analyze_boltz.py)의 PILRA 축과 순열검정 부분, [`inputs/boltz/README_NPDC1.md`](inputs/boltz/README_NPDC1.md), [`app/app.js`](app/app.js)의 2×2 매트릭스와 순열검정 부분, [`docs/PROGRESS.md`](docs/PROGRESS.md), [`tests/`](tests) |
 | [mimm-112](https://github.com/mimm-112) | AF3 재현, Mann-Whitney 검정, TREM2 + Aβ42 Boltz-2, BlindSpot 웹 앱, 슬라이드 | [`src/`](src)의 AF3 파이프라인, [`src/make_boltz_inputs.py`](src/make_boltz_inputs.py), [`notebooks/02_boltz_trem2_ab42.ipynb`](notebooks/02_boltz_trem2_ab42.ipynb), [`app/`](app), [`app/slides/`](app/slides) |
 
+GitHub 기여도 그래프의 줄 수는 이 저장소에서 그대로 비교할 수 없는 값. 예측 산출물이 전체의 93%를 차지하는 구조.
+
+| 구분 | qkrvlfg123 | mimm-112 |
+|---|---|---|
+| 모델 산출물 (`.cif`, confidence JSON) | 0줄 | 219,721줄 |
+| 사람이 작성한 코드·문서 | 6,712줄 | 9,564줄 |
+| 커밋 | 29건 | 16건 |
+
+산출물 약 22만 줄은 AlphaFold3·Boltz 실행 결과 파일이며 작성 분량과 무관. 사람이 작성한 분량 기준 41 대 59. 테스트([`tests/`](tests)) 411줄은 저장소 소유자 단독 작성.
+
 ---
 
 ## 배경
