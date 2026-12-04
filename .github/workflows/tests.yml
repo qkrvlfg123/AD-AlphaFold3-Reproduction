@@ -1,0 +1,24 @@
+# 검정 엔진 테스트와 역방향 시험 자동 실행.
+# 검정 엔진(src/detectability.py)과 tests/ 는 표준 라이브러리만 쓴다.
+# 역방향 시험은 사례마다 테스트를 다시 돌려 수 분 걸린다.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 검정 엔진 테스트 (README 수치 대조 포함)
+        run: python tests/test_detectability.py
+      - name: 역방향 시험 (테스트가 어긋남을 잡는지)
+        run: python tests/selftest_mutations.py
