@@ -173,7 +173,7 @@ UKB-PPP는 신청과 승인이 필요하고 규모도 커서 작업 기간 안�
 
 ## 결과
 
-검정 수치는 `results/`의 CSV를 [`src/detectability.py`](src/detectability.py)에 넣어 다시 계산한 값. [`tests/test_detectability.py`](tests/test_detectability.py)가 구조 축 국소 지표와 결합 축 ipTM 값을 검사하며 9개 테스트가 모두 통과한다 (코드).
+검정 수치는 `results/`의 CSV를 [`src/detectability.py`](src/detectability.py)에 넣어 다시 계산한 값. [`tests/test_detectability.py`](tests/test_detectability.py)가 구조 축 국소·도메인 지표와 결합 축 ipTM 값을 검사하며 12개 테스트가 모두 통과한다. 아래 결과 표의 수치는 테스트가 README 를 직접 읽어 결과 파일과 대조한다 (코드).
 
 ### 1. 논문 재현: CD33 pTM 일치
 
@@ -481,10 +481,13 @@ cd app && python3 -m http.server 8899   # http://localhost:8899
 ### 검정 엔진 테스트
 
 ```bash
-python3 tests/test_detectability.py     # 표준 라이브러리만 사용, 9개 테스트
+python3 tests/test_detectability.py     # 표준 라이브러리만 사용, 12개 테스트
+python3 tests/selftest_mutations.py     # 위 테스트의 역방향 시험 (12가지로 어긋나게 바꿔 FAIL 확인)
 ```
 
 `results/`의 원자료에서 결과 표의 값(음성 대조군과 처리군 중앙값, 비, 순열 p, 판정)이 그대로 나오는지 확인하고, 양성 대조와 음성 대조, 라벨 교환 불변성, 전수 열거와 표본 순열의 일치를 함께 검사한다. 예측 데이터 없이 저장소의 CSV만으로 실행된다.
+
+테스트가 실제로 무엇을 막는지는 `tests/selftest_mutations.py` 로 확인한다. 엔진 코드·결과 CSV·README 를 임시 폴더에서 12가지로 어긋나게 바꾸고(고정 시드 PRNG 해제, 전수 열거 차단, 단측 부등호 뒤집기, 감별 기준 완화, 쌍 값·구조 한 줄 변경, README 수치 변경 등) 테스트가 FAIL 로 잡아내는지 본다. 12건 모두 탐지된다. 이 시험에서 드러난 빈틈 두 개(README 표를 대조하지 않음, 감별 기준 alpha 를 느슨하게 해도 깨지는 테스트가 없음)는 테스트를 추가해 메웠다.
 
 ### 재현성 장치
 

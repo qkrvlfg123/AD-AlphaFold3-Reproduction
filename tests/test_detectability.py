@@ -9,6 +9,7 @@ README 의 결과 표에 실린 값이 저장소의 원자료(results/*.csv)에�
 from __future__ import annotations
 
 import csv
+import re
 import sys
 from pathlib import Path
 
@@ -88,6 +89,51 @@ def test_binding_axis_matches_readme():
 
 
 # ---------------------------------------------------------------------------
+# README 표와 결과 파일의 대조
+#
+# 위 두 테스트는 기대값을 이 파일 안에 적어 두므로, README 표만 바뀌어도(또는 표와
+# 결과가 어긋나도) 잡히지 않는다. 역방향 시험(tests/selftest_mutations.py M11)에서
+# 이 빈틈이 드러나 README 를 직접 읽어 대조하는 테스트를 추가했다.
+# 도메인 전체 지표 표도 이 테스트로 처음 덮인다.
+# ---------------------------------------------------------------------------
+_README = (ROOT / "README.md").read_text(encoding="utf-8")
+_STRUCT_ROW = re.compile(r"^\| (CD33|TREM2|PILRA) \| ([\d.]+) Å \| ([\d.]+) Å \| ([\d.]+)× \| ([\d.]+) \|", re.M)
+_BIND_ROW = re.compile(
+    r"^\| (TREM2|PILRA) \+ \S+ \| \d+ \([^)]*\) \| ([\d.]+) \((\d+)쌍\) \| ([\d.]+) \((\d+)쌍\) \| ([\d.]+)× \| ([\d.]+) \|", re.M)
+
+
+def test_readme_structure_tables_match_results():
+    """README 의 국소·도메인 지표 표 6줄을 results/rmsd_pairs.csv 로 다시 계산해 대조한다."""
+    rows = _STRUCT_ROW.findall(_README)
+    assert len(rows) == 6, f"README 의 구조 축 표 줄을 6개 찾지 못했다 ({len(rows)}개)"
+    assert [r[0] for r in rows] == ["CD33", "TREM2", "PILRA"] * 2, [r[0] for r in rows]
+    for idx, (gene, mn, ms, ratio, p) in enumerate(rows):
+        key = "rmsd_local8A" if idx < 3 else "rmsd_domain"
+        src = [r for r in _read("rmsd_pairs.csv") if r["gene"] == gene]
+        D, k = matrix_from_rmsd_rows(src, key)
+        v = verdict_from_matrix(D, k, k)
+        where = f"{gene} ({key})"
+        assert round(v["mn"], 3) == float(mn), (where, v["mn"], mn)
+        assert round(v["ms"], 3) == float(ms), (where, v["ms"], ms)
+        assert round(v["ratio"], 2) == float(ratio), (where, v["ratio"], ratio)
+        assert abs(v["p"] - float(p)) < 0.005, (where, v["p"], p)
+
+
+def test_readme_binding_table_matches_results():
+    """README 의 결합 축 표를 results/boltz_iptm.csv 로 다시 계산해 대조한다(쌍 개수까지)."""
+    rows = _BIND_ROW.findall(_README)
+    assert len(rows) == 2, f"README 의 결합 축 표 줄을 2개 찾지 못했다 ({len(rows)}개)"
+    alleles = {"TREM2": ("WT", "R62H"), "PILRA": ("G78", "R78")}
+    for gene, mn, n_noise, ms, n_signal, ratio, p in rows:
+        v = _binding_verdict(gene, *alleles[gene])
+        assert (len(v["noise"]), len(v["signal"])) == (int(n_noise), int(n_signal)), gene
+        assert round(v["mn"], 3) == float(mn), (gene, v["mn"], mn)
+        assert round(v["ms"], 3) == float(ms), (gene, v["ms"], ms)
+        assert round(v["ratio"], 2) == float(ratio), (gene, v["ratio"], ratio)
+        assert abs(v["p"] - float(p)) < 0.005, (gene, v["p"], p)
+
+
+# ---------------------------------------------------------------------------
 # 엔진 자체의 성질
 # ---------------------------------------------------------------------------
 def test_deterministic():
@@ -112,6 +158,17 @@ def test_detects_clear_shift():
 def test_no_signal_when_groups_identical():
     # 같은 분포에서 나온 두 그룹은 감별되면 안 된다 (음성 대조).
     v = verdict_from_scalars([0.50, 0.52, 0.54, 0.56, 0.58], [0.51, 0.53, 0.55, 0.57, 0.59])
+    assert v["det"] is False
+
+
+def test_moderate_shift_is_not_detected_at_alpha_005():
+    """살짝 겹치는 두 그룹(p 약 0.12)은 기준 alpha = 0.05 에서 감별되지 않아야 한다.
+
+    역방향 시험(tests/selftest_mutations.py M05)에서 alpha 를 0.05 에서 0.5 로 느슨하게 해도
+    깨지는 테스트가 없다는 것이 드러나 추가했다. p 가 0.05 와 0.5 사이인 자료가 없었기 때문이다.
+    """
+    v = verdict_from_scalars([0.10, 0.12, 0.14, 0.16, 0.18], [0.16, 0.18, 0.20, 0.22, 0.24])
+    assert 0.05 < v["p"] < 0.5, v["p"]
     assert v["det"] is False
 
 
