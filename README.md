@@ -43,6 +43,8 @@ GitHub 기여도 그래프의 줄 수는 이 저장소에서 그대로 비교할
 
 ---
 
+판단 기록: [`DECISIONS.md`](DECISIONS.md) (판단 12건) · [`results/repro_report.md`](results/repro_report.md) (재실행 일치 확인 결과). 판단 기록은 작업이 끝난 뒤 트러블슈팅·진행 기록에서 모아 정리한 사후 문서.
+
 ## 배경
 
 원논문은 알츠하이머 인과 단백질의 미스센스 변이가 3D 구조를 바꾼다고 보고했다. 근거는 야생형 구조 1개와 변이형 구조 1개를 겹친 그림.
@@ -367,6 +369,25 @@ PILRA + NPDC1에 관한 추가 사항
 | 등록되지 않은 단백질을 입력하면 다른 사례의 결과가 표시되었다 | 미리 계산한 결과가 없는 경우를 처리하지 않았다 | 안내 메시지로 바꾸고 비표준 잔기 경고를 추가했다 |
 | Windows에서 차트의 한글이 깨졌다 | 글꼴을 AppleGothic으로 고정해 두었다 | 글꼴 후보 목록으로 바꿨다 |
 | 판정 색이 시스템 오류처럼 보였다 | 미감별을 빨간색으로 표시했다 | 중립색으로 바꿨다 |
+
+## 재실행 일치
+
+같은 입력으로 집계를 두 번 돌려 산출물이 같은지 확인한다. 두 번째 실행은 조건을 하나 바꾼다 — `PYTHONHASHSEED` 를 다른 값으로 두고, 코드와 예측 결과를 복사한 임시 폴더 경로도 다르게 둔다. 파일을 glob 으로 모아 집계하는 코드는 사전 순회 순서나 경로가 결과에 섞이면 평균·순위가 흔들리기 때문이다.
+
+```bash
+python src/repro_check.py --full --write-report
+```
+
+2026-12-06 실행 결과([`results/repro_report.md`](results/repro_report.md))
+
+| 비교 대상 | 결과 |
+|---|---|
+| `collect_confidence.py` + `make_slide_tables.py` 2회 실행 | 산출물 2개가 바이트 단위로 일치 |
+| 커밋된 `app/data/confidence_summary.csv`, `results/slide_tables.md` | 일치 |
+| 예측 결과 `data/alphafold3` (126개 파일) | 내용 sha256 기록 |
+| 검정 엔진 테스트·역방향 시험 | 두 조건에서 같은 판정 |
+
+덮지 못한 범위 — **예측 자체**(AlphaFold3 서버, Boltz-2 GPU 추론)는 재실행 대상이 아니다. `rmsd_analysis.py` 는 PyMOL 별도 환경이 필요해 커밋된 `rmsd_pairs.csv` 를 입력으로 썼고, `analyze_boltz.py` 의 입력은 용량 때문에 저장소에 없다. 그림과 PyMOL 렌더링은 생성 시각이 바이트에 섞여 비교하지 않는다.
 
 ## 한계
 

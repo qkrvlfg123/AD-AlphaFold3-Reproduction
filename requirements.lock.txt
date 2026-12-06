@@ -1,0 +1,11 @@
+# 재실행 일치를 확인한 버전 - 2026-12-06, Windows
+# python==3.14.5
+#
+# 검정 엔진(src/detectability.py)과 tests/ 는 표준 라이브러리만 쓴다.
+# 아래 버전은 집계·그림·노트북 단계에서 확인한 조합이다.
+# 판단 기록은 DECISIONS.md D12 참고.
+
+numpy==2.5.0
+matplotlib==3.11.1
+pandas==3.0.3
+scipy==1.18.0
