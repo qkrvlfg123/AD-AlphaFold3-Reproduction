@@ -28,6 +28,7 @@
 import argparse
 import hashlib
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -36,6 +37,7 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
+NL_JOIN = chr(10)
 ROOT = Path(__file__).resolve().parents[1]
 # 집계 스크립트가 입력으로 쓰는, 저장소에 들어 있는 파일
 SEED_FILES = [
@@ -75,6 +77,32 @@ def sha_dir(folder):
     return h.hexdigest()
 
 
+PATH_LIKE = re.compile(r"(?:[A-Za-z]:[\\/]|/)[^\s\"'()]{6,}")
+
+
+ROW = re.compile(r"^[A-Z]\d{2} ")
+
+
+def norm_out(text):
+    """출력에서 경로와, 역방향 시험 표의 마지막 칸을 지운다.
+
+    경로 - 두 조건을 서로 다른 임시 폴더에서 돌리므로, 출력에 임시 경로가 섞이면 내용이
+    같아도 문자열이 달라진다.
+
+    마지막 칸 - selftest_mutations.py 의 "잡아낸 테스트" 칸은 실행마다 달라질 수 있다.
+    M01 은 고정 시드 PRNG 를 난수로 바꾸는 변경이라, 그 상태에서 어느 테스트가 먼저
+    걸리는지가 실행마다 다르다(변경 자체가 난수를 넣기 때문). 흔들리면 안 되는 것은
+    기대·관측 판정이고, 그 판정은 앞 칸들에 있다. 그래서 판정까지만 비교한다.
+    """
+    out = []
+    for line in PATH_LIKE.sub("<경로>", text).strip().splitlines():
+        if ROW.match(line):
+            cols = re.split(r" {2,}", line.strip())
+            line = " | ".join(cols[:4])
+        out.append(line)
+    return NL_JOIN.join(out)
+
+
 def without_data(bad, report):
     for script in ("tests/test_detectability.py", "tests/selftest_mutations.py"):
         outs = []
@@ -82,14 +110,19 @@ def without_data(bad, report):
             d = Path(tempfile.mkdtemp(prefix="repro_nodata_"))
             try:
                 rc, so, se = run([ROOT / script], d, hashseed)
-                outs.append((rc, so.strip()))
+                outs.append((rc, norm_out(so)))
             finally:
                 shutil.rmtree(d, ignore_errors=True)
         if outs[0] != outs[1]:
-            bad.append(f"{script} 의 판정이나 출력이 조건에 따라 달라짐")
+            a, b = outs[0][1].splitlines(), outs[1][1].splitlines()
+            where = next((f"{i + 1}번째 줄: {x!r} != {y!r}"
+                          for i, (x, y) in enumerate(zip(a, b)) if x != y),
+                         f"줄 수가 다름({len(a)} 대 {len(b)})")
+            bad.append(f"{script} 의 판정이나 출력이 조건에 따라 달라짐 "
+                       f"(종료 코드 {outs[0][0]}/{outs[1][0]}) - {where}")
         else:
             report.append(f"{script} 를 두 조건(PYTHONHASHSEED 0/12345, 서로 다른 작업 폴더)으로 "
-                          f"돌려 종료 코드 {outs[0][0]} 와 출력 일치")
+                          f"돌려 종료 코드 {outs[0][0]} 와 출력 일치(경로 제외)")
 
 
 def stage(dst):
