@@ -175,7 +175,8 @@ def full(bad, report):
                 continue
             (same if norm(c) == a[rel] else diff).append(committed)
         if diff:
-            report.append(f"커밋된 파일과 다름: {diff}")
+            bad.append(f"커밋된 파일과 다름: {diff}"
+                       " - 커밋된 산출물이 지금 코드의 결과와 어긋난다")
         else:
             report.append(f"커밋된 파일 {len(same)}개와 바이트 단위로 일치: {same}")
     finally:
