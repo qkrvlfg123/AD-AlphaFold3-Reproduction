@@ -120,9 +120,13 @@ def without_data(bad, report):
                          f"줄 수가 다름({len(a)} 대 {len(b)})")
             bad.append(f"{script} 의 판정이나 출력이 조건에 따라 달라짐 "
                        f"(종료 코드 {outs[0][0]}/{outs[1][0]}) - {where}")
+        elif outs[0][0] != 0:
+            # 두 실행이 서로 같아도 검사 자체가 실패(0 아님)했다면 통과로 적으면 안 된다.
+            bad.append(f"{script} 가 두 조건에서 똑같이 실패함(종료 코드 {outs[0][0]}) "
+                       "- 검사가 통과하지 못하는 상태다")
         else:
             report.append(f"{script} 를 두 조건(PYTHONHASHSEED 0/12345, 서로 다른 작업 폴더)으로 "
-                          f"돌려 종료 코드 {outs[0][0]} 와 출력 일치(경로 제외)")
+                          "돌려 종료 코드 0 와 출력 일치(경로 제외)")
 
 
 def stage(dst):
