@@ -24,3 +24,5 @@ jobs:
         run: python tests/selftest_mutations.py
       - name: 재실행 일치 (예측 결과로 집계를 두 번)
         run: python src/repro_check.py --full
+      - name: 재실행 일치 검사 자체의 역방향 시험
+        run: python src/repro_check.py --selftest
