@@ -21,7 +21,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 NEEDED = ["src/detectability.py", "tests/test_detectability.py",
-          "results/rmsd_pairs.csv", "results/boltz_iptm.csv", "README.md"]
+          "results/rmsd_pairs.csv", "results/boltz_iptm.csv",
+          "results/confidence_summary.csv", "results/rmsd_overlay.csv",
+          "README.md"]
 
 
 # --------------------------------------------------------------------------- 바꾸는 방법
@@ -133,6 +135,39 @@ def m_readme_binding_pairs(tmp):
     (tmp / "README.md").write_text(text.replace(old, "0.046 (200쌍)"), encoding="utf-8", newline="")
 
 
+def m_readme_confidence_value(tmp):
+    """README 신뢰도 표에서 CD33 WT 의 전장 pLDDT 하한을 70.4 에서 69.4 로 바꾼다."""
+    patch(tmp, "README.md",
+          r"| CD33 | WT | 0.59\~0.60 | 70.4\~71.6 |",
+          r"| CD33 | WT | 0.59\~0.60 | 69.4\~71.6 |")
+
+
+def m_readme_reproduced_ptm(tmp):
+    """README 재현 pTM 표에서 PILRA 의 도메인 pLDDT 상한을 98.2 에서 99.2 로 바꾼다."""
+    patch(tmp, "README.md",
+          r"| PILRA | R78G | 0.44\~0.46 | 보고 없음 | 96.9\~98.2 |",
+          r"| PILRA | R78G | 0.44\~0.46 | 보고 없음 | 96.9\~99.2 |")
+
+
+def m_readme_overlay_rmsd(tmp):
+    """README 겹침 표에서 CD33 의 전장 RMSD 를 17.085 에서 18.085 로 바꾼다."""
+    patch(tmp, "README.md",
+          r"| CD33 | 19\~135 | 0.107 Å | 17.085 Å |",
+          r"| CD33 | 19\~135 | 0.107 Å | 18.085 Å |")
+
+
+def m_confidence_row_missing(tmp):
+    """confidence_summary.csv 에서 CD33 WT 의 model_4 줄을 지운다.
+
+    표의 범위는 모델 5개에서 나오므로, 한 줄이 빠지면 README 와 어긋나야 한다.
+    """
+    path = tmp / "results" / "confidence_summary.csv"
+    lines = path.read_text(encoding="utf-8").splitlines(True)
+    keep = [ln for ln in lines if not ln.startswith("cd33_full_wt,CD33,full,WT,4,")]
+    assert len(keep) == len(lines) - 1, "지울 줄을 1개 찾지 못했다"
+    path.write_text("".join(keep), encoding="utf-8", newline="")
+
+
 # (ID, 바꾼 내용, 적용 함수, 기대)
 CASES = [
     ("M01", "고정 시드 PRNG 를 난수로 바꿈", m_prng_not_fixed, "잡힘"),
@@ -147,6 +182,10 @@ CASES = [
     ("M10", "PILRA G78 구조 한 줄을 지움", m_iptm_row_missing, "잡힘"),
     ("M11", "README 국소 표의 p 를 바꿈", m_readme_structure_p, "잡힘"),
     ("M12", "README 결합 표의 쌍 개수를 바꿈", m_readme_binding_pairs, "잡힘"),
+    ("M13", "README 신뢰도 표의 전장 pLDDT 를 바꿈", m_readme_confidence_value, "잡힘"),
+    ("M14", "README 재현 pTM 표의 도메인 pLDDT 를 바꿈", m_readme_reproduced_ptm, "잡힘"),
+    ("M15", "README 겹침 표의 전장 RMSD 를 바꿈", m_readme_overlay_rmsd, "잡힘"),
+    ("M16", "신뢰도 CSV 에서 CD33 WT model_4 줄을 지움", m_confidence_row_missing, "잡힘"),
 ]
 
 

@@ -188,6 +188,102 @@ def test_exact_and_sampled_agree():
     assert abs(exact["p"] - sampled["p"]) < 0.02, (exact["p"], sampled["p"])
 
 
+# ---------------------------------------------------------------------------
+# 신뢰도 표와 겹침 표의 README 대조
+#
+# 위 대조는 구조 축 6줄과 결합 축 2줄만 본다. 신뢰도 지표 표(재현 pTM·pLDDT)와
+# 겹침 표(정렬 구간·RMSD)는 덮이지 않아, 2026-12-07 에 값을 틀리게 바꿔 보니
+# 6건 모두 통과했다. 두 표의 출처는 results/confidence_summary.csv 와
+# results/rmsd_overlay.csv 이고 저장소에 들어 있으므로 다시 집계해 맞춘다.
+# ---------------------------------------------------------------------------
+
+# README 는 범위를 물결표로 적고, 마크다운에서 그 앞에 역슬래시를 붙인다.
+_TILDE = chr(92) + "~"
+
+
+def _rng(rows: list[dict], col: str, nd: int) -> str:
+    """README 가 범위를 적는 방식으로 맞춘다 — 양끝이 같으면 한 값만 적는다."""
+    lo = min(round(float(r[col]), nd) for r in rows)
+    hi = max(round(float(r[col]), nd) for r in rows)
+    fmt = "{:." + str(nd) + "f}"
+    if lo == hi:
+        return fmt.format(lo)
+    return fmt.format(lo) + _TILDE + fmt.format(hi)
+
+
+def _by_allele() -> dict:
+    out: dict = {}
+    for r in _read("confidence_summary.csv"):
+        out.setdefault((r["gene"], r["allele"]), []).append(r)
+    return out
+
+
+def test_readme_confidence_table_matches_results():
+    """README 신뢰도 표 6줄의 다섯 지표 범위를 confidence_summary.csv 로 다시 집계해 대조한다."""
+    groups = _by_allele()
+    assert len(groups) == 6, f"confidence_summary.csv 의 (유전자, 대립형질) 묶음이 6개가 아니다 ({len(groups)}개)"
+    for key, rows in groups.items():
+        assert len(rows) == 5, f"{key}: 모델이 5개가 아니다 ({len(rows)}개)"
+    cols = [("ptm", 2), ("mean_plddt", 1), ("mean_plddt_domain", 1),
+            ("plddt_at_mut", 1), ("fraction_disordered", 2)]
+    found = 0
+    for (gene, allele), rows in sorted(groups.items()):
+        want = " | ".join(_rng(rows, c, n) for c, n in cols)
+        line = "| " + gene + " | " + allele + " | " + want + " |"
+        assert line in _README, f"README 신뢰도 표에 이 줄이 없다:\n  {line}"
+        found += 1
+    assert found == 6, f"대조한 줄이 {found}개뿐이다"
+
+
+def test_readme_reproduced_ptm_table_matches_results():
+    """README 재현 pTM 표 3줄을 confidence_summary.csv 로 다시 집계해 대조한다.
+
+    이 표의 범위는 변이형만이 아니라 그 단백질의 모델 10개(WT + 변이) 전체에 걸친
+    값이다. CD33 의 도메인 pLDDT 가 변이형만으로는 97.3 인데 표에 97.3~97.4 로
+    적힌 것이 그 증거이고, 세 줄 모두 이 해석과 맞는다. 변이 칸은 자료에 들어 있는
+    비-WT 대립형질 이름과 맞추고, 논문 보고 pTM 칸은 (기록)이라 재계산하지 않는다.
+    """
+    by_gene = {}
+    for r in _read("confidence_summary.csv"):
+        by_gene.setdefault(r["gene"], []).append(r)
+    assert len(by_gene) == 3, "confidence_summary.csv 의 단백질이 3개가 아니다"
+    found = 0
+    for gene, rows in sorted(by_gene.items()):
+        assert len(rows) == 10, gene + ": 모델이 10개가 아니다 (" + str(len(rows)) + "개)"
+        alleles = sorted({r["allele"] for r in rows if r["allele"] != "WT"})
+        assert len(alleles) == 1, gene + ": 비-WT 대립형질이 1개가 아니다"
+        line = ("| " + gene + " | " + alleles[0] + " | " + _rng(rows, "ptm", 2)
+                + " | ")
+        hits = []
+        for ln in _README.splitlines():
+            if not ln.startswith(line):
+                continue
+            cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+            # 신뢰도 표도 같은 머리로 시작한다. 칸이 5개인 쪽이 재현 pTM 표다.
+            if len(cells) == 5:
+                hits.append(cells)
+        assert len(hits) == 1, (
+            "README 재현 pTM 표에서 5칸 줄이 " + str(len(hits)) + "개다: " + line)
+        want_dom = _rng(rows, "mean_plddt_domain", 1)
+        assert hits[0][4] == want_dom, (
+            gene + ": 도메인 pLDDT README " + hits[0][4] + " != 재집계 " + want_dom)
+        found += 1
+    assert found == 3, "대조한 줄이 " + str(found) + "개뿐이다"
+
+
+
+def test_readme_overlay_table_matches_results():
+    """README 겹침 표 3줄(정렬 구간·도메인·전장 RMSD)을 rmsd_overlay.csv 와 대조한다."""
+    rows = _read("rmsd_overlay.csv")
+    assert len(rows) == 3, f"rmsd_overlay.csv 가 3줄이 아니다 ({len(rows)}줄)"
+    for r in rows:
+        rng = r["align_range"].replace("-", _TILDE)
+        line = ("| " + r["gene"] + " | " + rng + " | "
+                + "{:.3f}".format(float(r["rmsd_domain_CA"])) + " Å | "
+                + "{:.3f}".format(float(r["rmsd_fulllength_CA"])) + " Å |")
+        assert line in _README, f"README 겹침 표에 이 줄이 없다:\n  {line}"
+
+
 if __name__ == "__main__":
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]
     failed = 0

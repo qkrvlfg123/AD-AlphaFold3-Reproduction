@@ -513,8 +513,8 @@ cd app && python3 -m http.server 8899   # http://localhost:8899
 ### 검정 엔진 테스트
 
 ```bash
-python3 tests/test_detectability.py     # 표준 라이브러리만 사용, 12개 테스트
-python3 tests/selftest_mutations.py     # 위 테스트의 역방향 시험 (12가지로 어긋나게 바꿔 FAIL 확인)
+python3 tests/test_detectability.py     # 표준 라이브러리만 사용, 15개 테스트
+python3 tests/selftest_mutations.py     # 위 테스트의 역방향 시험 (16가지로 어긋나게 바꿔 FAIL 확인)
 ```
 
 `results/`의 원자료에서 결과 표의 값(음성 대조군과 처리군 중앙값, 비, 순열 p, 판정)이 그대로 나오는지 확인하고, 양성 대조와 음성 대조, 라벨 교환 불변성, 전수 열거와 표본 순열의 일치를 함께 검사한다. 예측 데이터 없이 저장소의 CSV만으로 실행된다.
