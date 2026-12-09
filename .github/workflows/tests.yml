@@ -26,3 +26,11 @@ jobs:
         run: python src/repro_check.py --full
       - name: 재실행 일치 검사 자체의 역방향 시험
         run: python src/repro_check.py --selftest
+      - name: 보고서 그림 재생성 (커밋본과 바이트가 같아야 한다)
+        run: |
+          python src/make_report_figures.py
+          git diff --exit-code -- figures/
+      - name: 그림 숫자 대조 (그림 안의 값을 결과 CSV 로 다시 계산)
+        run: python src/check_figure_numbers.py
+      - name: 그림 숫자 대조 자체의 역방향 시험
+        run: python src/check_figure_numbers.py --selftest
