@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430">
+<rect x="0" y="0" width="920" height="430" fill="#ffffff" stroke="none" rx="0" fill-opacity="1.0"/>
+<text x="24" y="34" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="15" font-weight="700" fill="#1d242b" text-anchor="start">그림 7. 모델 5개의 신뢰도 범위</text>
+<text x="24" y="56" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400" fill="#55626e" text-anchor="start">막대는 모델 5개의 최소~최대. pTM 이 0.44~0.60 으로 낮은 것은 무질서 구간 때문이고, 변이가 있는 Ig 도메인은 또렷하다.</text>
+<text x="118" y="90" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="12.5" font-weight="700" fill="#1d242b" text-anchor="start">pTM (전장)</text>
+<text x="102" y="126" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="700" fill="#1d242b" text-anchor="end">CD33 WT</text>
+<line x1="338.4" y1="116" x2="350" y2="116" stroke="#eb6834" stroke-width="7.0" stroke-opacity="0.85"/>
+<text x="360" y="120" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#eb6834" text-anchor="start">0.59~0.60</text>
+<text x="102" y="164" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="700" fill="#1d242b" text-anchor="end">CD33 R69G</text>
+<line x1="338.4" y1="154" x2="350" y2="154" stroke="#eb6834" stroke-width="7.0" stroke-opacity="0.85"/>
+<text x="360" y="158" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#eb6834" text-anchor="start">0.59~0.60</text>
+<text x="102" y="202" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="700" fill="#1d242b" text-anchor="end">PILRA WT</text>
+<line x1="164.4" y1="192" x2="176" y2="192" stroke="#eb6834" stroke-width="7.0" stroke-opacity="0.85"/>
+<text x="186" y="196" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#eb6834" text-anchor="start">0.44~0.45</text>
+<text x="102" y="240" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="700" fill="#1d242b" text-anchor="end">PILRA R78G</text>
+<line x1="164.4" y1="230" x2="187.6" y2="230" stroke="#eb6834" stroke-width="7.0" stroke-opacity="0.85"/>
+<text x="197.6" y="234" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#eb6834" text-anchor="start">0.44~0.46</text>
+<text x="102" y="278" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="700" fill="#1d242b" text-anchor="end">TREM2 WT</text>
+<line x1="257.2" y1="268" x2="280.4" y2="268" stroke="#eb6834" stroke-width="7.0" stroke-opacity="0.85"/>
+<text x="290.4" y="272" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#eb6834" text-anchor="start">0.52~0.54</text>
+<text x="102" y="316" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="700" fill="#1d242b" text-anchor="end">TREM2 R62H</text>
+<line x1="257.2" y1="306" x2="280.4" y2="306" stroke="#eb6834" stroke-width="7.0" stroke-opacity="0.85"/>
+<text x="290.4" y="310" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#eb6834" text-anchor="start">0.52~0.54</text>
+<line x1="118" y1="350" x2="408" y2="350" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<line x1="118" y1="350" x2="118" y2="355" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="118" y="369" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">0.40</text>
+<line x1="176" y1="350" x2="176" y2="355" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="176" y="369" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">0.45</text>
+<line x1="234" y1="350" x2="234" y2="355" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="234" y="369" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">0.50</text>
+<line x1="292" y1="350" x2="292" y2="355" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="292" y="369" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">0.55</text>
+<line x1="350" y1="350" x2="350" y2="355" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="350" y="369" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">0.60</text>
+<line x1="408" y1="350" x2="408" y2="355" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="408" y="369" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">0.65</text>
+<text x="560" y="90" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="12.5" font-weight="700" fill="#1d242b" text-anchor="start">pLDDT</text>
+<line x1="779.32" y1="116" x2="781.82" y2="116" stroke="#2f6690" stroke-width="7.0" stroke-opacity="0.85"/>
+<text x="790.68" y="120" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#2f6690" text-anchor="start">97.3~97.4</text>
+<line x1="772.5" y1="131" x2="777.05" y2="131" stroke="#eb6834" stroke-width="7.0" stroke-opacity="0.85"/>
+<text x="787.05" y="135" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#eb6834" text-anchor="start">96.7~97.1</text>
+<line x1="778.98" y1="154" x2="781.48" y2="154" stroke="#2f6690" stroke-width="7.0" stroke-opacity="0.85"/>
+<text x="789.77" y="158" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#2f6690" text-anchor="start">97.3~97.3</text>
+<line x1="758.98" y1="169" x2="763.75" y2="169" stroke="#eb6834" stroke-width="7.0" stroke-opacity="0.85"/>
+<text x="773.75" y="173" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#eb6834" text-anchor="start">95.5~95.9</text>
+<line x1="774.43" y1="192" x2="776.93" y2="192" stroke="#2f6690" stroke-width="7.0" stroke-opacity="0.85"/>
+<text x="786.82" y="196" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#2f6690" text-anchor="start">96.9~97.1</text>
+<line x1="587.5" y1="207" x2="622.73" y2="207" stroke="#eb6834" stroke-width="7.0" stroke-opacity="0.85"/>
+<text x="632.73" y="211" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#eb6834" text-anchor="start">80.4~83.5</text>
+<line x1="786.25" y1="230" x2="789.2" y2="230" stroke="#2f6690" stroke-width="7.0" stroke-opacity="0.85"/>
+<text x="799.2" y="234" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#2f6690" text-anchor="start">97.9~98.2</text>
+<line x1="782.73" y1="245" x2="786.25" y2="245" stroke="#eb6834" stroke-width="7.0" stroke-opacity="0.85"/>
+<text x="796.25" y="249" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#eb6834" text-anchor="start">97.6~97.9</text>
+<line x1="741.36" y1="268" x2="748.86" y2="268" stroke="#2f6690" stroke-width="7.0" stroke-opacity="0.85"/>
+<text x="758.86" y="272" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#2f6690" text-anchor="start">94.0~94.6</text>
+<line x1="775.8" y1="283" x2="779.2" y2="283" stroke="#eb6834" stroke-width="7.0" stroke-opacity="0.85"/>
+<text x="789.2" y="287" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#eb6834" text-anchor="start">97.0~97.3</text>
+<line x1="617.5" y1="306" x2="748.3" y2="306" stroke="#2f6690" stroke-width="7.0" stroke-opacity="0.85"/>
+<text x="758.3" y="310" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#2f6690" text-anchor="start">83.1~94.6</text>
+<line x1="710.45" y1="321" x2="770.68" y2="321" stroke="#eb6834" stroke-width="7.0" stroke-opacity="0.85"/>
+<text x="780.68" y="325" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#eb6834" text-anchor="start">91.2~96.5</text>
+<line x1="560" y1="350" x2="810" y2="350" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<line x1="560" y1="350" x2="560" y2="355" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="560" y="369" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">78</text>
+<line x1="616.82" y1="350" x2="616.82" y2="355" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="616.82" y="369" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">83</text>
+<line x1="673.64" y1="350" x2="673.64" y2="355" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="673.64" y="369" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">88</text>
+<line x1="730.45" y1="350" x2="730.45" y2="355" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="730.45" y="369" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">93</text>
+<line x1="787.27" y1="350" x2="787.27" y2="355" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="787.27" y="369" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">98</text>
+<rect x="560" y="384" width="16" height="7" fill="#2f6690" stroke="none" rx="2" fill-opacity="1.0"/>
+<text x="582" y="391" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="700" fill="#2f6690" text-anchor="start">도메인 전체</text>
+<rect x="670" y="384" width="16" height="7" fill="#eb6834" stroke="none" rx="2" fill-opacity="1.0"/>
+<text x="692" y="391" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="700" fill="#eb6834" text-anchor="start">변이 부위</text>
+<text x="24" y="410" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="400" fill="#55626e" text-anchor="start">TREM2 R62H 의 도메인 pLDDT 최소값 83.1 은 모델 하나에서 나온 값이다. 그 모델이 구조 축 처리군의 큰 값과 같은 모델이다.</text>
+</svg>

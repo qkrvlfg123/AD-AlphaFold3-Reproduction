@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430">
+<rect x="0" y="0" width="920" height="430" fill="#ffffff" stroke="none" rx="0" fill-opacity="1.0"/>
+<text x="24" y="34" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="15" font-weight="700" fill="#1d242b" text-anchor="start">그림 3. 처리군 / 음성 대조군 중앙값 비 — 지표를 바꿀 때</text>
+<text x="24" y="56" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400" fill="#55626e" text-anchor="start">가로축은 로그. 1.0 선 왼쪽은 변이 쌍의 차이가 같은 서열 쌍의 차이보다 작다는 뜻이다.</text>
+<line x1="372.14" y1="86" x2="372.14" y2="330" stroke="#1d242b" stroke-width="1.4" stroke-opacity="0.8" stroke-dasharray="4 3"/>
+<text x="372.14" y="80" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="700" fill="#1d242b" text-anchor="middle">1.0</text>
+<text x="40" y="130" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="12.5" font-weight="700" fill="#1d242b" text-anchor="start">CD33 R69G</text>
+<text x="236" y="125" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="400" fill="#55626e" text-anchor="end">국소 8 Å</text>
+<rect x="366.29" y="112" width="5.84" height="17" fill="#eb6834" stroke="none" rx="2" fill-opacity="0.85"/>
+<text x="358.29" y="125" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="700" fill="#eb6834" text-anchor="end">0.97×</text>
+<text x="236" y="153" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="400" fill="#55626e" text-anchor="end">도메인 전체</text>
+<rect x="357.1" y="140" width="15.04" height="17" fill="#2f6690" stroke="none" rx="2" fill-opacity="0.85"/>
+<text x="349.1" y="153" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="700" fill="#2f6690" text-anchor="end">0.92×</text>
+<text x="40" y="208" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="12.5" font-weight="700" fill="#1d242b" text-anchor="start">TREM2 R62H</text>
+<text x="236" y="203" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="400" fill="#55626e" text-anchor="end">국소 8 Å</text>
+<rect x="372.14" y="190" width="74.93" height="17" fill="#eb6834" stroke="none" rx="2" fill-opacity="0.85"/>
+<text x="455.07" y="203" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="700" fill="#eb6834" text-anchor="start">1.53×</text>
+<text x="236" y="231" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="400" fill="#55626e" text-anchor="end">도메인 전체</text>
+<rect x="354.28" y="218" width="17.85" height="17" fill="#2f6690" stroke="none" rx="2" fill-opacity="0.85"/>
+<text x="346.28" y="231" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="700" fill="#2f6690" text-anchor="end">0.90×</text>
+<text x="40" y="286" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="12.5" font-weight="700" fill="#1d242b" text-anchor="start">PILRA R78G</text>
+<text x="236" y="281" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="400" fill="#55626e" text-anchor="end">국소 8 Å</text>
+<rect x="372.14" y="268" width="405.22" height="17" fill="#eb6834" stroke="none" rx="2" fill-opacity="0.85"/>
+<text x="785.36" y="281" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="700" fill="#eb6834" text-anchor="start">9.97×</text>
+<text x="236" y="309" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="400" fill="#55626e" text-anchor="end">도메인 전체</text>
+<rect x="372.14" y="296" width="186.32" height="17" fill="#2f6690" stroke="none" rx="2" fill-opacity="0.85"/>
+<text x="566.46" y="309" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="700" fill="#2f6690" text-anchor="start">2.88×</text>
+<line x1="250" y1="330" x2="810" y2="330" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<line x1="250" y1="330" x2="250" y2="335" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="250" y="349" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">0.5×</text>
+<line x1="372.14" y1="330" x2="372.14" y2="335" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="372.14" y="349" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">1×</text>
+<line x1="494.28" y1="330" x2="494.28" y2="335" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="494.28" y="349" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">2×</text>
+<line x1="565.72" y1="330" x2="565.72" y2="335" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="565.72" y="349" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">3×</text>
+<line x1="655.73" y1="330" x2="655.73" y2="335" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="655.73" y="349" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">5×</text>
+<line x1="738.55" y1="330" x2="738.55" y2="335" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="738.55" y="349" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">8×</text>
+<line x1="810" y1="330" x2="810" y2="335" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="810" y="349" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">12×</text>
+<rect x="24" y="366" width="872" height="48" fill="#f6f8fa" stroke="#dde4ec" rx="4" fill-opacity="1.0"/>
+<text x="40" y="395" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400" fill="#55626e" text-anchor="start">TREM2 는 국소 1.53× 에서 도메인 0.90× 로 1.0 선을 넘어온다. 지표를 미리 정했다는 전제에서만 기각이 성립한다.</text>
+</svg>

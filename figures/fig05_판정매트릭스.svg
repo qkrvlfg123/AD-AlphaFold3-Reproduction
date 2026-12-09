@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="414" viewBox="0 0 920 414">
+<rect x="0" y="0" width="920" height="414" fill="#ffffff" stroke="none" rx="0" fill-opacity="1.0"/>
+<text x="24" y="34" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="15" font-weight="700" fill="#1d242b" text-anchor="start">그림 5. 구조 축 × 결합 축 교차 판정</text>
+<text x="24" y="56" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400" fill="#55626e" text-anchor="start">측정 대상이 구조 편차와 결합 신뢰도로 달라 하나의 점수로 합치지 않았다. 어느 축에서 막혔는지가 다음에 할 일을 가른다.</text>
+<text x="410" y="96" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="700" fill="#55626e" text-anchor="middle">결합 축: 변동성 초과</text>
+<text x="740" y="96" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="700" fill="#55626e" text-anchor="middle">결합 축: 변동성 내</text>
+<text x="234" y="164" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="700" fill="#55626e" text-anchor="end">구조 축: 변동성 초과</text>
+<rect x="250" y="110" width="320" height="100" fill="#f6f8fa" stroke="#dde4ec" rx="4" fill-opacity="1.0"/>
+<text x="410" y="165" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400" fill="#8c97a3" text-anchor="middle">해당 사례 없음</text>
+<rect x="580" y="110" width="320" height="100" fill="#fdf1ea" stroke="#eb6834" rx="4" fill-opacity="1.0"/>
+<text x="596" y="146" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="700" fill="#1d242b" text-anchor="start">TREM2 R62H  (구조 0.0079 · 결합 0.80)</text>
+<text x="596" y="172" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="700" fill="#1d242b" text-anchor="start">PILRA R78G  (구조 0.0079 · 결합 0.97)</text>
+<text x="596" y="198" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="400" fill="#55626e" text-anchor="start">구조는 초과, 결합은 미감별</text>
+<text x="234" y="278" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="700" fill="#55626e" text-anchor="end">구조 축: 변동성 내</text>
+<rect x="250" y="224" width="320" height="100" fill="#f6f8fa" stroke="#dde4ec" rx="4" fill-opacity="1.0"/>
+<text x="410" y="279" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400" fill="#8c97a3" text-anchor="middle">해당 사례 없음</text>
+<rect x="580" y="224" width="320" height="100" fill="#f6f8fa" stroke="#dde4ec" rx="4" fill-opacity="1.0"/>
+<text x="740" y="279" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400" fill="#8c97a3" text-anchor="middle">해당 사례 없음</text>
+<rect x="24" y="338" width="872" height="62" fill="#f6f8fa" stroke="#dde4ec" rx="4" fill-opacity="1.0"/>
+<text x="40" y="362" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="400" fill="#55626e" text-anchor="start">CD33 R69G 는 결합 파트너가 시알산이라 단백질-단백질 예측 설계 범위 밖이다. 미측정은 미감별과 다른 상태이므로 칸에 넣지 않았다.</text>
+<text x="40" y="386" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="400" fill="#55626e" text-anchor="start">TREM2 는 도메인 전체 지표로는 구조 축도 변동성 내이므로, 이 칸에 확실히 놓이는 사례는 PILRA 하나다.</text>
+</svg>

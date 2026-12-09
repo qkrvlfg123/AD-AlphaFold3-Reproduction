@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="470" viewBox="0 0 920 470">
+<rect x="0" y="0" width="920" height="470" fill="#ffffff" stroke="none" rx="0" fill-opacity="1.0"/>
+<text x="24" y="34" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="15" font-weight="700" fill="#1d242b" text-anchor="start">그림 2. 변이 잔기 8 Å 이내 Cα 국소 RMSD 분포</text>
+<text x="24" y="56" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400" fill="#55626e" text-anchor="start">점 하나가 구조 쌍 하나다. 마름모는 중앙값. 같은 x 축이므로 단백질 사이의 크기도 견줄 수 있다.</text>
+<rect x="24" y="80" width="872" height="104" fill="#f6f8fa" stroke="#dde4ec" rx="4" fill-opacity="1.0"/>
+<text x="40" y="102" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="13" font-weight="700" fill="#1d242b" text-anchor="start">CD33 R69G</text>
+<text x="40" y="124" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400" fill="#55626e" text-anchor="start">비 0.97×</text>
+<text x="40" y="144" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400" fill="#55626e" text-anchor="start">p = 0.65</text>
+<text x="40" y="166" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="700" fill="#8c97a3" text-anchor="start">기각 실패</text>
+<text x="804" y="114" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#2a78d6" text-anchor="start">음성 대조군 20쌍</text>
+<circle cx="216.7" cy="110" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="225.93" cy="110" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="232.19" cy="110" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="238.86" cy="110" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="239" cy="116" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="242.65" cy="104" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="247.22" cy="110" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="248.82" cy="116" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="251.47" cy="104" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="252.61" cy="110" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="252.84" cy="116" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="253.98" cy="104" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="254.62" cy="122" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="255.4" cy="98" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="257.91" cy="128" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="269.52" cy="110" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="270.11" cy="116" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="271.39" cy="104" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="272.31" cy="122" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="280.9" cy="110" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<path d="M 252.73 99 L 258.73 110 L 252.73 121 L 246.73 110 Z" fill="#2a78d6" stroke="#ffffff" stroke-width="1"/>
+<text x="252.73" y="95" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#2a78d6" text-anchor="middle">0.124</text>
+<text x="804" y="162" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#eb6834" text-anchor="start">처리군 25쌍</text>
+<circle cx="219.03" cy="158" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="222.5" cy="164" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="223.42" cy="152" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="229.22" cy="158" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="232.55" cy="158" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="239.32" cy="158" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="240.32" cy="164" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="241.74" cy="152" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="243.79" cy="170" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="245.94" cy="158" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="246.31" cy="164" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="247.31" cy="152" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="250.88" cy="170" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="252.66" cy="158" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="254.12" cy="164" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="254.67" cy="152" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="254.85" cy="170" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="258.05" cy="146" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="261.02" cy="158" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="271.03" cy="158" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="271.62" cy="164" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="273.86" cy="158" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="278.02" cy="164" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="278.25" cy="152" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="291.95" cy="158" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<path d="M 250.88 147 L 256.88 158 L 250.88 169 L 244.88 158 Z" fill="#eb6834" stroke="#ffffff" stroke-width="1"/>
+<text x="250.88" y="143" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#eb6834" text-anchor="middle">0.120</text>
+<rect x="24" y="198" width="872" height="104" fill="#ffffff" stroke="#dde4ec" rx="4" fill-opacity="1.0"/>
+<text x="40" y="220" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="13" font-weight="700" fill="#1d242b" text-anchor="start">TREM2 R62H</text>
+<text x="40" y="242" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400" fill="#55626e" text-anchor="start">비 1.53×</text>
+<text x="40" y="262" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400" fill="#55626e" text-anchor="start">p = 0.0079</text>
+<text x="40" y="284" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="700" fill="#2f6690" text-anchor="start">H0 기각</text>
+<text x="804" y="232" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#2a78d6" text-anchor="start">음성 대조군 20쌍</text>
+<circle cx="227.48" cy="228" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="235.75" cy="228" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="236.3" cy="234" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="238.86" cy="228" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="239.5" cy="234" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="242.7" cy="222" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="249.46" cy="228" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="250.19" cy="234" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="259.74" cy="228" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="271.21" cy="228" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="274" cy="228" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="277.88" cy="234" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="279.62" cy="222" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="284.87" cy="228" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="294.79" cy="228" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="311.65" cy="228" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="753.26" cy="228" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="763.54" cy="228" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="767.15" cy="234" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="767.34" cy="222" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<path d="M 272.6 217 L 278.6 228 L 272.6 239 L 266.6 228 Z" fill="#2a78d6" stroke="#ffffff" stroke-width="1"/>
+<text x="272.6" y="213" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#2a78d6" text-anchor="middle">0.168</text>
+<text x="804" y="280" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#eb6834" text-anchor="start">처리군 25쌍</text>
+<circle cx="270.39" cy="276" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="273.36" cy="276" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="275.41" cy="282" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="278.2" cy="270" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="278.84" cy="288" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="287.29" cy="276" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="287.8" cy="282" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="290.08" cy="270" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="293.83" cy="288" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="293.92" cy="264" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="298.4" cy="276" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="299.4" cy="282" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="313.2" cy="276" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="316.99" cy="276" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="319.46" cy="282" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="321.88" cy="270" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="326.82" cy="276" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="332.48" cy="276" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="339.11" cy="276" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="362.18" cy="276" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="702.54" cy="276" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="709.63" cy="276" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="711" cy="282" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="733.75" cy="276" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="738.28" cy="276" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<path d="M 313.2 265 L 319.2 276 L 313.2 287 L 307.2 276 Z" fill="#eb6834" stroke="#ffffff" stroke-width="1"/>
+<text x="313.2" y="261" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#eb6834" text-anchor="middle">0.257</text>
+<rect x="24" y="316" width="872" height="104" fill="#f6f8fa" stroke="#dde4ec" rx="4" fill-opacity="1.0"/>
+<text x="40" y="338" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="13" font-weight="700" fill="#1d242b" text-anchor="start">PILRA R78G</text>
+<text x="40" y="360" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400" fill="#55626e" text-anchor="start">비 9.97×</text>
+<text x="40" y="380" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400" fill="#55626e" text-anchor="start">p = 0.0079</text>
+<text x="40" y="402" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="700" fill="#2f6690" text-anchor="start">H0 기각</text>
+<text x="804" y="350" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#2a78d6" text-anchor="start">음성 대조군 20쌍</text>
+<circle cx="213.45" cy="346" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="220.22" cy="346" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="228.62" cy="346" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="233.28" cy="346" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="233.79" cy="352" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="235.66" cy="340" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="237.26" cy="358" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="237.81" cy="334" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="238.4" cy="346" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="239.82" cy="352" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="243.34" cy="340" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="248.13" cy="346" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="260.93" cy="346" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="272.53" cy="346" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="281.58" cy="346" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="291.18" cy="346" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="291.22" cy="352" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="294.79" cy="346" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="340.89" cy="346" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="341.44" cy="352" r="3.1" fill="#2a78d6" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<path d="M 241.58 335 L 247.58 346 L 241.58 357 L 235.58 346 Z" fill="#2a78d6" stroke="#ffffff" stroke-width="1"/>
+<text x="241.58" y="331" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#2a78d6" text-anchor="middle">0.100</text>
+<text x="804" y="398" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#eb6834" text-anchor="start">처리군 25쌍</text>
+<circle cx="576.07" cy="394" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="578.81" cy="400" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="580.46" cy="388" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="584.06" cy="394" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="585.53" cy="400" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="588.41" cy="394" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="589.59" cy="400" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="594.07" cy="388" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="606.64" cy="394" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="611.25" cy="394" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="648.54" cy="394" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="649.45" cy="400" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="650.46" cy="388" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="654.11" cy="394" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="658.18" cy="394" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="659" cy="400" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="660.1" cy="388" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="662.79" cy="406" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="677.05" cy="394" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="680.98" cy="394" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="700.35" cy="394" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="700.9" cy="400" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="709.81" cy="394" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="711.91" cy="400" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<circle cx="729.69" cy="394" r="3.1" fill="#eb6834" stroke="#ffffff" stroke-width="0.6" fill-opacity="0.85"/>
+<path d="M 650.46 383 L 656.46 394 L 650.46 405 L 644.46 394 Z" fill="#eb6834" stroke="#ffffff" stroke-width="1"/>
+<text x="650.46" y="379" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="9.5" font-weight="700" fill="#eb6834" text-anchor="middle">0.995</text>
+<line x1="196" y1="446" x2="790" y2="446" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<line x1="196" y1="446" x2="196" y2="451" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="196" y="465" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">0.00</text>
+<line x1="310.23" y1="446" x2="310.23" y2="451" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="310.23" y="465" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">0.25</text>
+<line x1="424.46" y1="446" x2="424.46" y2="451" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="424.46" y="465" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">0.50</text>
+<line x1="538.69" y1="446" x2="538.69" y2="451" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="538.69" y="465" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">0.75</text>
+<line x1="652.92" y1="446" x2="652.92" y2="451" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="652.92" y="465" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">1.00</text>
+<line x1="767.15" y1="446" x2="767.15" y2="451" stroke="#dde4ec" stroke-width="1" stroke-opacity="1.0"/>
+<text x="767.15" y="465" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="middle">1.25</text>
+<text x="790" y="482" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="400" fill="#55626e" text-anchor="end">국소 RMSD (Å)</text>
+</svg>

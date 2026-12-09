@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430">
+<rect x="0" y="0" width="920" height="430" fill="#ffffff" stroke="none" rx="0" fill-opacity="1.0"/>
+<text x="24" y="34" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="15" font-weight="700" fill="#1d242b" text-anchor="start">그림 1. 음성 대조군 쌍과 처리군 쌍의 구성</text>
+<text x="24" y="56" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400" fill="#55626e" text-anchor="start">같은 서열을 5번 예측한 모델끼리의 거리를 '모델 진동'으로 두고, 야생형 × 변이형 거리와 견준다.</text>
+<text x="340" y="102" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="12.5" font-weight="700" fill="#2a78d6" text-anchor="middle">야생형 5개</text>
+<text x="600" y="102" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="12.5" font-weight="700" fill="#eb6834" text-anchor="middle">변이형 5개</text>
+<line x1="340" y1="128" x2="600" y2="128" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="128" x2="600" y2="168" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="128" x2="600" y2="208" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="128" x2="600" y2="248" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="128" x2="600" y2="288" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="168" x2="600" y2="128" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="168" x2="600" y2="168" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="168" x2="600" y2="208" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="168" x2="600" y2="248" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="168" x2="600" y2="288" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="208" x2="600" y2="128" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="208" x2="600" y2="168" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="208" x2="600" y2="208" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="208" x2="600" y2="248" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="208" x2="600" y2="288" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="248" x2="600" y2="128" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="248" x2="600" y2="168" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="248" x2="600" y2="208" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="248" x2="600" y2="248" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="248" x2="600" y2="288" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="288" x2="600" y2="128" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="288" x2="600" y2="168" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="288" x2="600" y2="208" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="288" x2="600" y2="248" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<line x1="340" y1="288" x2="600" y2="288" stroke="#eb6834" stroke-width="0.8" stroke-opacity="0.28"/>
+<path d="M 340 128 Q 309 148 340 168" fill="none" stroke="#2a78d6" stroke-width="1.1" stroke-opacity="0.55"/>
+<path d="M 340 128 Q 294 168 340 208" fill="none" stroke="#2a78d6" stroke-width="1.1" stroke-opacity="0.55"/>
+<path d="M 340 128 Q 279 188 340 248" fill="none" stroke="#2a78d6" stroke-width="1.1" stroke-opacity="0.55"/>
+<path d="M 340 128 Q 264 208 340 288" fill="none" stroke="#2a78d6" stroke-width="1.1" stroke-opacity="0.55"/>
+<path d="M 340 168 Q 309 188 340 208" fill="none" stroke="#2a78d6" stroke-width="1.1" stroke-opacity="0.55"/>
+<path d="M 340 168 Q 294 208 340 248" fill="none" stroke="#2a78d6" stroke-width="1.1" stroke-opacity="0.55"/>
+<path d="M 340 168 Q 279 228 340 288" fill="none" stroke="#2a78d6" stroke-width="1.1" stroke-opacity="0.55"/>
+<path d="M 340 208 Q 309 228 340 248" fill="none" stroke="#2a78d6" stroke-width="1.1" stroke-opacity="0.55"/>
+<path d="M 340 208 Q 294 248 340 288" fill="none" stroke="#2a78d6" stroke-width="1.1" stroke-opacity="0.55"/>
+<path d="M 340 248 Q 309 268 340 288" fill="none" stroke="#2a78d6" stroke-width="1.1" stroke-opacity="0.55"/>
+<path d="M 600 128 Q 631 148 600 168" fill="none" stroke="#2a78d6" stroke-width="1.1" stroke-opacity="0.55"/>
+<path d="M 600 128 Q 646 168 600 208" fill="none" stroke="#2a78d6" stroke-width="1.1" stroke-opacity="0.55"/>
+<path d="M 600 128 Q 661 188 600 248" fill="none" stroke="#2a78d6" stroke-width="1.1" stroke-opacity="0.55"/>
+<path d="M 600 128 Q 676 208 600 288" fill="none" stroke="#2a78d6" stroke-width="1.1" stroke-opacity="0.55"/>
+<path d="M 600 168 Q 631 188 600 208" fill="none" stroke="#2a78d6" stroke-width="1.1" stroke-opacity="0.55"/>
+<path d="M 600 168 Q 646 208 600 248" fill="none" stroke="#2a78d6" stroke-width="1.1" stroke-opacity="0.55"/>
+<path d="M 600 168 Q 661 228 600 288" fill="none" stroke="#2a78d6" stroke-width="1.1" stroke-opacity="0.55"/>
+<path d="M 600 208 Q 631 228 600 248" fill="none" stroke="#2a78d6" stroke-width="1.1" stroke-opacity="0.55"/>
+<path d="M 600 208 Q 646 248 600 288" fill="none" stroke="#2a78d6" stroke-width="1.1" stroke-opacity="0.55"/>
+<path d="M 600 248 Q 631 268 600 288" fill="none" stroke="#2a78d6" stroke-width="1.1" stroke-opacity="0.55"/>
+<circle cx="340" cy="128" r="13" fill="#ffffff" stroke="#2a78d6" stroke-width="2.0" fill-opacity="1.0"/>
+<text x="340" y="132.5" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="700" fill="#2a78d6" text-anchor="middle">W0</text>
+<circle cx="340" cy="168" r="13" fill="#ffffff" stroke="#2a78d6" stroke-width="2.0" fill-opacity="1.0"/>
+<text x="340" y="172.5" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="700" fill="#2a78d6" text-anchor="middle">W1</text>
+<circle cx="340" cy="208" r="13" fill="#ffffff" stroke="#2a78d6" stroke-width="2.0" fill-opacity="1.0"/>
+<text x="340" y="212.5" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="700" fill="#2a78d6" text-anchor="middle">W2</text>
+<circle cx="340" cy="248" r="13" fill="#ffffff" stroke="#2a78d6" stroke-width="2.0" fill-opacity="1.0"/>
+<text x="340" y="252.5" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="700" fill="#2a78d6" text-anchor="middle">W3</text>
+<circle cx="340" cy="288" r="13" fill="#ffffff" stroke="#2a78d6" stroke-width="2.0" fill-opacity="1.0"/>
+<text x="340" y="292.5" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="700" fill="#2a78d6" text-anchor="middle">W4</text>
+<circle cx="600" cy="128" r="13" fill="#ffffff" stroke="#eb6834" stroke-width="2.0" fill-opacity="1.0"/>
+<text x="600" y="132.5" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="700" fill="#eb6834" text-anchor="middle">M0</text>
+<circle cx="600" cy="168" r="13" fill="#ffffff" stroke="#eb6834" stroke-width="2.0" fill-opacity="1.0"/>
+<text x="600" y="172.5" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="700" fill="#eb6834" text-anchor="middle">M1</text>
+<circle cx="600" cy="208" r="13" fill="#ffffff" stroke="#eb6834" stroke-width="2.0" fill-opacity="1.0"/>
+<text x="600" y="212.5" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="700" fill="#eb6834" text-anchor="middle">M2</text>
+<circle cx="600" cy="248" r="13" fill="#ffffff" stroke="#eb6834" stroke-width="2.0" fill-opacity="1.0"/>
+<text x="600" y="252.5" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="700" fill="#eb6834" text-anchor="middle">M3</text>
+<circle cx="600" cy="288" r="13" fill="#ffffff" stroke="#eb6834" stroke-width="2.0" fill-opacity="1.0"/>
+<text x="600" y="292.5" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="700" fill="#eb6834" text-anchor="middle">M4</text>
+<rect x="24" y="118" width="176" height="124" fill="#f6f8fa" stroke="#dde4ec" rx="4" fill-opacity="1.0"/>
+<text x="36" y="142" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="700" fill="#2a78d6" text-anchor="start">음성 대조군</text>
+<text x="36" y="164" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="400" fill="#55626e" text-anchor="start">같은 조건 안의 쌍</text>
+<text x="36" y="188" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="13" font-weight="700" fill="#1d242b" text-anchor="start">10 + 10 = 20쌍</text>
+<text x="36" y="214" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="start">커지면 모델 진동이</text>
+<text x="36" y="230" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="start">크다는 뜻</text>
+<rect x="720" y="118" width="176" height="124" fill="#f6f8fa" stroke="#dde4ec" rx="4" fill-opacity="1.0"/>
+<text x="732" y="142" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="12" font-weight="700" fill="#eb6834" text-anchor="start">처리군</text>
+<text x="732" y="164" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="400" fill="#55626e" text-anchor="start">조건 간의 쌍</text>
+<text x="732" y="188" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="13" font-weight="700" fill="#1d242b" text-anchor="start">5 × 5 = 25쌍</text>
+<text x="732" y="214" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="start">변이 효과와 진동이</text>
+<text x="732" y="230" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10" font-weight="400" fill="#55626e" text-anchor="start">섞여 있다</text>
+<rect x="24" y="336" width="872" height="76" fill="#f6f8fa" stroke="#dde4ec" rx="4" fill-opacity="1.0"/>
+<text x="40" y="362" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="12.5" font-weight="700" fill="#1d242b" text-anchor="start">통계량 = median(처리군) − median(음성 대조군)</text>
+<text x="40" y="388" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="400" fill="#55626e" text-anchor="start">라벨 10개를 뒤섞은 분할을 전수 열거해 p 를 얻는다. 0번을 한쪽에 고정하면 분할은 126가지이므로 도달 가능한 최소 p 는 1/126 = 0.0079 다.</text>
+</svg>
