@@ -61,7 +61,7 @@ boltz predict inputs/boltz/TREM2_R62H_AB42.yaml \
 
 - Bret et al. 2026 (J Chem Inf Model)은 Boltz-2 affinity가 결합부위 변이에 둔감하다고 보고했다. 따라서 WT와 R62H의 ipTM 차이도 음성 대조군과 비교하는 검정을 거쳐야 한다.
 - 시드 [1, 2, 3] × diffusion sample 5개로 분포를 만들고, 구조 축과 같은 라벨 순열검정(`src/detectability.py`)을 적용한다.
-- 처음에는 Mann-Whitney U 검정을 썼고 2026-09-03에 순열검정으로 바꿨다. 쌍이 서로 독립이 아니어서 Mann-Whitney의 p가 과소평가되기 때문.
+- 처음에는 Mann-Whitney U 검정을 썼고 2026-09-03에 순열검정으로 바꿨다. 쌍이 서로 독립이 아니어서 Mann-Whitney의 p가 과소평가되기 때문이다.
 - 검정 결과는 `results/boltz_summary.md`에 있다.
 
 ## 근거 문헌
