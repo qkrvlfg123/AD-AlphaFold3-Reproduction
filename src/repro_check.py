@@ -237,14 +237,14 @@ def main():
             lines += ["## 어긋난 항목", "", *[f"- {line}" for line in bad], ""]
         lines += [
             "## 덮지 못한 범위", "",
-            "- **예측 자체는 재실행 대상이 아님.** AlphaFold3 는 외부 서버(AlphaFold Server)에서, "
+            "- **예측 자체는 재실행 대상이 아니다.** AlphaFold3 는 외부 서버(AlphaFold Server)에서, "
             "Boltz-2 는 GPU 추론으로 얻은 결과임. 대신 저장소에 포함된 예측 결과의 내용 해시를 "
             "위에 적어 둠.",
-            "- `src/rmsd_analysis.py` 는 PyMOL(별도 conda 환경)에서 구조를 정렬해 RMSD 를 계산함. "
-            "이 확인에는 넣지 않고 커밋된 `rmsd_pairs.csv` 를 입력으로 씀.",
-            "- `src/analyze_boltz.py` 의 입력(Boltz-2 실행 결과 폴더)은 용량 때문에 저장소에 없음. "
-            "커밋된 `boltz_iptm.csv` 를 입력으로 씀.",
-            "- 그림(PNG)과 PyMOL 렌더링은 생성 시각·렌더러 버전이 결과에 섞여 비교하지 않음.",
+            "- `src/rmsd_analysis.py` 는 PyMOL(별도 conda 환경)에서 구조를 정렬해 RMSD 를 계산한다. "
+            "이 확인에는 넣지 않고 커밋된 `rmsd_pairs.csv` 를 입력으로 쓴다.",
+            "- `src/analyze_boltz.py` 의 입력(Boltz-2 실행 결과 폴더)은 용량 때문에 저장소에 없다. "
+            "커밋된 `boltz_iptm.csv` 를 입력으로 쓴다.",
+            "- 그림(PNG)과 PyMOL 렌더링은 생성 시각·렌더러 버전이 결과에 섞여 비교하지 않는다.",
             "", ]
         out.write_text("\n".join(lines), encoding="utf-8")
         print(f"\n기록: {out}")
