@@ -1,6 +1,6 @@
-"""논문 Figure 4B / Figure S5 를 우리 예측 결과로 재현한다.
+"""논문 Figure 4B / Figure S5 를 우리 예측 결과로 재현합니다.
 
-Yao et al., Cell Genomics 4:100700 (2024) 의 그림 설명을 그대로 따른다.
+Yao et al., Cell Genomics 4:100700 (2024) 의 그림 설명을 그대로 따릅니다.
 
   Fig 4B 캡션 원문:
     "The ribbon representation of 3D structures of CD33 with arginine and glycine
@@ -11,8 +11,8 @@ Yao et al., Cell Genomics 4:100700 (2024) 의 그림 설명을 그대로 따른�
   → 야생형(Arg) 리본 = 파랑 / 변이형(Gly·His) 리본 = 빨강
   → 변이 위치 잔기만 stick, 야생형 잔기 = 초록 / 변이 잔기 = 노랑
 
-논문은 어느 모델을 썼는지 밝히지 않았다. 우리는 AF Server가 1순위로 내놓는
-model_0 을 쓴다 (ranking_score 최상위).
+논문은 어느 모델을 썼는지 밝히지 않았습니다. 우리는 AF Server가 1순위로 내놓는
+model_0 을 씁니다 (ranking_score 최상위).
 
 실행:
   conda run -n pymol python src/pymol_render.py
@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 from sequences import TARGETS  # noqa: E402
 
-# AF Server 원본 폴더(folds_*)는 저장소에 넣지 않는다. 없으면 저장소의 정리본(data/alphafold3)을 읽는다.
+# AF Server 원본 폴더(folds_*)는 저장소에 넣지 않습니다. 없으면 저장소의 정리본(data/alphafold3)을 읽습니다.
 FOLDS = sorted(ROOT.glob("folds_*"), reverse=True) or [ROOT / "data" / "alphafold3"]
 FIG_DIR = ROOT / "figures"
 RESULTS_DIR = ROOT / "results"
@@ -71,8 +71,8 @@ def render_pair(target: dict) -> dict:
     cmd.load(str(mut_cif), "MUT")
 
     # --- 정렬 --------------------------------------------------------------
-    # 전장에는 흐물흐물한 꼬리가 있어 그걸 포함해 맞추면 도메인이 어긋난다.
-    # 논문은 정렬 범위를 밝히지 않았으므로, 구조가 잡힌 Ig 도메인 기준으로 맞춘다.
+    # 전장에는 흐물흐물한 꼬리가 있어 그걸 포함해 맞추면 도메인이 어긋납니다.
+    # 논문은 정렬 범위를 밝히지 않았으므로, 구조가 잡힌 Ig 도메인 기준으로 맞춥니다.
     d0, d1 = target["domain"]
     sel = f"resi {d0}-{d1} and name CA and polymer"
     rms_dom = cmd.align(f"MUT and {sel}", f"WT and {sel}", cycles=0)[0]
@@ -129,7 +129,7 @@ def render_pair(target: dict) -> dict:
 
 def main() -> int:
     if not FOLDS:
-        print("folds_* 폴더가 없다. AlphaFold Server 결과를 먼저 넣을 것.")
+        print("folds_* 폴더가 없습니다. AlphaFold Server 결과를 먼저 넣을 것.")
         return 1
 
     print(f"입력: {FOLDS[0].name}   (모델 {MODEL_INDEX}번 사용)")
@@ -148,7 +148,7 @@ def main() -> int:
 
     print(f"\n그림 {len(rows) * 2}장 → figures/")
     print(f"수치       → {out.relative_to(ROOT)}")
-    print("\n⚠️ RMSD는 논문에 없는 값이다. 정렬 품질 확인용으로만 기록했다.")
+    print("\n⚠️ RMSD는 논문에 없는 값입니다. 정렬 품질 확인용으로만 기록했습니다.")
     return 0
 
 

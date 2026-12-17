@@ -26,7 +26,7 @@ jobs:
         run: python src/repro_check.py --full
       - name: 재실행 일치 검사 자체의 역방향 시험
         run: python src/repro_check.py --selftest
-      - name: 보고서 그림 재생성 (커밋본과 바이트가 같아야 한다)
+      - name: 보고서 그림 재생성 (커밋본과 바이트가 같아야 합니다)
         run: |
           python src/make_report_figures.py
           git diff --exit-code -- figures/

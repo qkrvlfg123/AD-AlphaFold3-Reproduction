@@ -1,5 +1,5 @@
-# 재생성 가능한 대용량 파일 — 저장소에 넣지 않는다
-# (MSA는 --use_msa_server 로, PAE 행렬은 예측 재실행으로 복원된다)
+# 재생성 가능한 대용량 파일 — 저장소에 넣지 않습니다
+# (MSA는 --use_msa_server 로, PAE 행렬은 예측 재실행으로 복원됩니다)
 **/msas/
 **/templates/
 *_full_data_*.json
@@ -21,11 +21,11 @@ inputs/seqs/_uniprot/
 참고_이전기수 자료/
 참고_*.png
 *.pdf
-# 이 저장소가 만든 인쇄본은 커밋한다 (README 를 조판한 것).
-# .gitignore 는 줄 끝 주석을 패턴의 일부로 읽으므로 주석을 같은 줄에 쓰지 않는다.
+# 이 저장소가 만든 인쇄본은 커밋합니다 (README 를 조판한 것).
+# .gitignore 는 줄 끝 주석을 패턴의 일부로 읽으므로 주석을 같은 줄에 쓰지 않습니다.
 !docs/보고서.pdf
 
-# PDF 중간 산출물 — docs/make_report_pdf.py 가 다시 만든다
+# PDF 중간 산출물 — docs/make_report_pdf.py 가 다시 만듭니다
 docs/보고서.html
 docs/_pdf_img/
 CLAUDE_GPX4_old.md.bak

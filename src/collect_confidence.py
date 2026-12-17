@@ -1,13 +1,13 @@
-"""AlphaFold Server 결과에서 신뢰도 지표를 모아 표로 만든다.
+"""AlphaFold Server 결과에서 신뢰도 지표를 모아 표로 만듭니다.
 
 AF Server 출력 폴더(folds_YYYY_MM_DD_HH_MM/)를 읽어
-job × model 별로 pTM, pLDDT, 변이부위 pLDDT 등을 뽑는다.
+job × model 별로 pTM, pLDDT, 변이부위 pLDDT 등을 뽑습니다.
 
 논문 대조 포인트:
   Fig 4B 캡션 — CD33 두 구조 모두 "predicted template modeling yields a score of 0.6"
   → CD33_full_WT / CD33_full_R69G 의 ptm이 0.6 근처면 논문 재현 성공.
 
-⚠️ AF Server의 ptm은 0~1 스케일, CIF의 B-factor(pLDDT)는 0~100 스케일이다.
+⚠️ AF Server의 ptm은 0~1 스케일, CIF의 B-factor(pLDDT)는 0~100 스케일입니다.
 
 실행:
   python3 src/collect_confidence.py                      # 최신 folds_* 폴더 자동 탐색
@@ -33,10 +33,10 @@ BY_GENE = {t["gene"].lower(): t for t in TARGETS}
 
 
 def parse_cif_ca_plddt(cif_path: Path) -> dict[int, float]:
-    """AF3 mmCIF에서 잔기별 pLDDT를 뽑는다.
+    """AF3 mmCIF에서 잔기별 pLDDT를 뽑습니다.
 
-    AlphaFold는 pLDDT를 B-factor 칼럼에 넣는다. CA 원자만 취하면 잔기당 하나가 된다.
-    biopython 없이 atom_site 루프만 직접 읽는다.
+    AlphaFold는 pLDDT를 B-factor 칼럼에 넣습니다. CA 원자만 취하면 잔기당 하나가 됩니다.
+    biopython 없이 atom_site 루프만 직접 읽습니다.
     """
     cols: list[str] = []
     in_loop = False
@@ -131,7 +131,7 @@ def main(folds_dir: Path) -> int:
 
             if target and plddt:
                 pos = target["pos"]
-                # 전장이면 UniProt 번호 그대로, 도메인 절단이면 오프셋을 뺀다
+                # 전장이면 UniProt 번호 그대로, 도메인 절단이면 오프셋을 뺍니다
                 idx = pos if construct == "full" else pos - target["construct"][0] + 1
                 row["mut_pos_uniprot"] = pos
                 row["plddt_at_mut"] = plddt.get(idx)
@@ -145,7 +145,7 @@ def main(folds_dir: Path) -> int:
             rows.append(row)
 
     if not rows:
-        print("결과 파일을 못 찾았다.")
+        print("결과 파일을 못 찾았습니다.")
         return 1
 
     out_csv = RESULTS_DIR / "confidence_summary.csv"
