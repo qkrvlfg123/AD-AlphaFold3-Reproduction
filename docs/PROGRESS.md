@@ -60,7 +60,7 @@
 |---|---|---|
 | 대상 | 3개 사례 (인자로 전환) | TREM2 하드코딩, 인자 없음 |
 | 검정 | `mannWhitneyU(sig, noise, 'greater')` 단측 | `mannWhitneyU(mut, wt, 'two-sided')` 양측 |
-| 귀무가설 | 변이 편차가 재현 변동을 초과하지 않는다 | 두 군의 ipTM 분포가 같다 |
+| 귀무가설 | 변이 편차가 재현 변동을 초과하지 않습니다 | 두 군의 ipTM 분포가 같습니다 |
 | 단위 | Å (클수록 신호) | ipTM (무차원, 방향 없음) |
 | 효과크기 | `ms/mn` 비 | `spread` 대비 `d` |
 
@@ -163,8 +163,8 @@ TREM2 결합 축의 원시 ipTM 중앙값은 WT 0.851, R62H 0.824입니다(`resu
 | 구조 축 화면 (s3) | `app/index.html` 343행부터. `#sScore`, `#sTitle`, `#sCond`, `#sPlot`, `#sViewer` |
 | 구조 축 계산 | `app/app.js` 326행 `computeStructureVerdict`, 394행 `renderStructureAxis` |
 | 통계 (JS 자체 구현) | `app/app.js` 120행 `permutationP`(판정용), 38행 `mannWhitneyU`와 66행 `normCdf`(대체값용) |
-| 원자료 (구조) | `app/data/rmsd_pairs.csv`. 135행, `results/` 사본과 같다 |
-| 원자료 (결합) | `app/data/boltz_iptm.csv`. 50행(TREM2 30, PILRA 20), `results/` 사본과 같다. 작업 당시에는 TREM2 30행뿐이었다 |
+| 원자료 (구조) | `app/data/rmsd_pairs.csv`. 135행, `results/` 사본과 같습니다 |
+| 원자료 (결합) | `app/data/boltz_iptm.csv`. 50행(TREM2 30, PILRA 20), `results/` 사본과 같습니다. 작업 당시에는 TREM2 30행뿐이었다 |
 | Boltz 원시 출력 | `data/boltz2/TREM2_{WT,R62H}_AB42_seed{1,2,3}/`. 60개 파일 |
 | AF3 원시 출력 | `data/alphafold3/`의 작업 6개. 66개 파일 |
 
