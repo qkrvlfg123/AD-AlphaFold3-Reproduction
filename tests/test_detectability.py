@@ -1,7 +1,7 @@
 """감별력 검정 엔진(src/detectability.py) 회귀 테스트.
 
-README 의 결과 표에 실린 값이 저장소의 원자료(results/*.csv)에서 그대로 재현되는지 확인한다.
-표준 라이브러리만 쓰므로 추가 설치 없이 실행할 수 있다.
+README 의 결과 표에 실린 값이 저장소의 원자료(results/*.csv)에서 그대로 재현되는지 확인합니다.
+표준 라이브러리만 쓰므로 추가 설치 없이 실행할 수 있습니다.
 
     python tests/test_detectability.py      # 단독 실행
     python -m pytest tests                  # pytest 가 있으면
@@ -61,7 +61,7 @@ def test_structure_axis_matches_readme():
 
 
 def test_minimum_reachable_p_is_one_over_126():
-    # 5 + 5 설계에서 전수 분할은 126 개이므로 p 의 바닥값은 1/126 이다.
+    # 5 + 5 설계에서 전수 분할은 126 개이므로 p 의 바닥값은 1/126 입니다.
     for gene in ("TREM2", "PILRA"):
         assert _structure_verdict(gene)["p"] == 1 / 126
 
@@ -92,9 +92,9 @@ def test_binding_axis_matches_readme():
 # README 표와 결과 파일의 대조
 #
 # 위 두 테스트는 기대값을 이 파일 안에 적어 두므로, README 표만 바뀌어도(또는 표와
-# 결과가 어긋나도) 잡히지 않는다. 역방향 시험(tests/selftest_mutations.py M11)에서
-# 이 빈틈이 드러나 README 를 직접 읽어 대조하는 테스트를 추가했다.
-# 도메인 전체 지표 표도 이 테스트로 처음 덮인다.
+# 결과가 어긋나도) 잡히지 않습니다. 역방향 시험(tests/selftest_mutations.py M11)에서
+# 이 빈틈이 드러나 README 를 직접 읽어 대조하는 테스트를 추가했습니다.
+# 도메인 전체 지표 표도 이 테스트로 처음 덮입니다.
 # ---------------------------------------------------------------------------
 _README = (ROOT / "README.md").read_text(encoding="utf-8")
 _STRUCT_ROW = re.compile(r"^\| (CD33|TREM2|PILRA) \| ([\d.]+) Å \| ([\d.]+) Å \| ([\d.]+)× \| ([\d.]+) \|", re.M)
@@ -103,9 +103,9 @@ _BIND_ROW = re.compile(
 
 
 def test_readme_structure_tables_match_results():
-    """README 의 국소·도메인 지표 표 6줄을 results/rmsd_pairs.csv 로 다시 계산해 대조한다."""
+    """README 의 국소·도메인 지표 표 6줄을 results/rmsd_pairs.csv 로 다시 계산해 대조합니다."""
     rows = _STRUCT_ROW.findall(_README)
-    assert len(rows) == 6, f"README 의 구조 축 표 줄을 6개 찾지 못했다 ({len(rows)}개)"
+    assert len(rows) == 6, f"README 의 구조 축 표 줄을 6개 찾지 못했습니다 ({len(rows)}개)"
     assert [r[0] for r in rows] == ["CD33", "TREM2", "PILRA"] * 2, [r[0] for r in rows]
     for idx, (gene, mn, ms, ratio, p) in enumerate(rows):
         key = "rmsd_local8A" if idx < 3 else "rmsd_domain"
@@ -120,9 +120,9 @@ def test_readme_structure_tables_match_results():
 
 
 def test_readme_binding_table_matches_results():
-    """README 의 결합 축 표를 results/boltz_iptm.csv 로 다시 계산해 대조한다(쌍 개수까지)."""
+    """README 의 결합 축 표를 results/boltz_iptm.csv 로 다시 계산해 대조합니다(쌍 개수까지)."""
     rows = _BIND_ROW.findall(_README)
-    assert len(rows) == 2, f"README 의 결합 축 표 줄을 2개 찾지 못했다 ({len(rows)}개)"
+    assert len(rows) == 2, f"README 의 결합 축 표 줄을 2개 찾지 못했습니다 ({len(rows)}개)"
     alleles = {"TREM2": ("WT", "R62H"), "PILRA": ("G78", "R78")}
     for gene, mn, n_noise, ms, n_signal, ratio, p in rows:
         v = _binding_verdict(gene, *alleles[gene])
@@ -137,7 +137,7 @@ def test_readme_binding_table_matches_results():
 # 엔진 자체의 성질
 # ---------------------------------------------------------------------------
 def test_deterministic():
-    # 고정 시드 PRNG 이므로 다시 실행해도 p 가 완전히 같아야 한다.
+    # 고정 시드 PRNG 이므로 다시 실행해도 p 가 완전히 같아야 합니다.
     assert _binding_verdict("PILRA", "G78", "R78")["p"] == _binding_verdict("PILRA", "G78", "R78")["p"]
 
 
@@ -150,22 +150,22 @@ def test_mulberry32_range_and_repeatability():
 
 
 def test_detects_clear_shift():
-    # 두 그룹이 뚜렷이 떨어져 있으면 감별되어야 한다 (양성 대조).
+    # 두 그룹이 뚜렷이 떨어져 있으면 감별되어야 합니다 (양성 대조).
     v = verdict_from_scalars([0.10, 0.11, 0.12, 0.13, 0.14], [0.80, 0.81, 0.82, 0.83, 0.84])
     assert v["det"] is True and v["p"] == 1 / 126
 
 
 def test_no_signal_when_groups_identical():
-    # 같은 분포에서 나온 두 그룹은 감별되면 안 된다 (음성 대조).
+    # 같은 분포에서 나온 두 그룹은 감별되면 안 됩니다 (음성 대조).
     v = verdict_from_scalars([0.50, 0.52, 0.54, 0.56, 0.58], [0.51, 0.53, 0.55, 0.57, 0.59])
     assert v["det"] is False
 
 
 def test_moderate_shift_is_not_detected_at_alpha_005():
-    """살짝 겹치는 두 그룹(p 약 0.12)은 기준 alpha = 0.05 에서 감별되지 않아야 한다.
+    """살짝 겹치는 두 그룹(p 약 0.12)은 기준 alpha = 0.05 에서 감별되지 않아야 합니다.
 
     역방향 시험(tests/selftest_mutations.py M05)에서 alpha 를 0.05 에서 0.5 로 느슨하게 해도
-    깨지는 테스트가 없다는 것이 드러나 추가했다. p 가 0.05 와 0.5 사이인 자료가 없었기 때문이다.
+    깨지는 테스트가 없다는 것이 드러나 추가했습니다. p 가 0.05 와 0.5 사이인 자료가 없었기 때문입니다.
     """
     v = verdict_from_scalars([0.10, 0.12, 0.14, 0.16, 0.18], [0.16, 0.18, 0.20, 0.22, 0.24])
     assert 0.05 < v["p"] < 0.5, v["p"]
@@ -173,13 +173,13 @@ def test_moderate_shift_is_not_detected_at_alpha_005():
 
 
 def test_label_swap_invariance():
-    # 통계량은 A/B 라벨을 맞바꿔도 같아야 한다.
+    # 통계량은 A/B 라벨을 맞바꿔도 같아야 합니다.
     a, b = [0.2, 0.25, 0.4, 0.41, 0.6], [0.3, 0.35, 0.5, 0.7, 0.9]
     assert verdict_from_scalars(a, b)["p"] == verdict_from_scalars(b, a)["p"]
 
 
 def test_exact_and_sampled_agree():
-    # 같은 자료를 전수 열거와 표본 순열로 계산하면 p 가 가까워야 한다.
+    # 같은 자료를 전수 열거와 표본 순열로 계산하면 p 가 가까워야 합니다.
     rows = [r for r in _read("rmsd_pairs.csv") if r["gene"] == "CD33"]
     D, k = matrix_from_rmsd_rows(rows)
     exact = permutation_p(D, k, k)
@@ -191,18 +191,18 @@ def test_exact_and_sampled_agree():
 # ---------------------------------------------------------------------------
 # 신뢰도 표와 겹침 표의 README 대조
 #
-# 위 대조는 구조 축 6줄과 결합 축 2줄만 본다. 신뢰도 지표 표(재현 pTM·pLDDT)와
+# 위 대조는 구조 축 6줄과 결합 축 2줄만 봅니다. 신뢰도 지표 표(재현 pTM·pLDDT)와
 # 겹침 표(정렬 구간·RMSD)는 덮이지 않아, 2026-12-07 에 값을 틀리게 바꿔 보니
-# 6건 모두 통과했다. 두 표의 출처는 results/confidence_summary.csv 와
-# results/rmsd_overlay.csv 이고 저장소에 들어 있으므로 다시 집계해 맞춘다.
+# 6건 모두 통과했습니다. 두 표의 출처는 results/confidence_summary.csv 와
+# results/rmsd_overlay.csv 이고 저장소에 들어 있으므로 다시 집계해 맞춥니다.
 # ---------------------------------------------------------------------------
 
-# README 는 범위를 물결표로 적고, 마크다운에서 그 앞에 역슬래시를 붙인다.
+# README 는 범위를 물결표로 적고, 마크다운에서 그 앞에 역슬래시를 붙입니다.
 _TILDE = chr(92) + "~"
 
 
 def _rng(rows: list[dict], col: str, nd: int) -> str:
-    """README 가 범위를 적는 방식으로 맞춘다 — 양끝이 같으면 한 값만 적는다."""
+    """README 가 범위를 적는 방식으로 맞춥니다. 양끝이 같으면 한 값만 적습니다."""
     lo = min(round(float(r[col]), nd) for r in rows)
     hi = max(round(float(r[col]), nd) for r in rows)
     fmt = "{:." + str(nd) + "f}"
@@ -219,39 +219,39 @@ def _by_allele() -> dict:
 
 
 def test_readme_confidence_table_matches_results():
-    """README 신뢰도 표 6줄의 다섯 지표 범위를 confidence_summary.csv 로 다시 집계해 대조한다."""
+    """README 신뢰도 표 6줄의 다섯 지표 범위를 confidence_summary.csv 로 다시 집계해 대조합니다."""
     groups = _by_allele()
-    assert len(groups) == 6, f"confidence_summary.csv 의 (유전자, 대립형질) 묶음이 6개가 아니다 ({len(groups)}개)"
+    assert len(groups) == 6, f"confidence_summary.csv 의 (유전자, 대립형질) 묶음이 6개가 아닙니다 ({len(groups)}개)"
     for key, rows in groups.items():
-        assert len(rows) == 5, f"{key}: 모델이 5개가 아니다 ({len(rows)}개)"
+        assert len(rows) == 5, f"{key}: 모델이 5개가 아닙니다 ({len(rows)}개)"
     cols = [("ptm", 2), ("mean_plddt", 1), ("mean_plddt_domain", 1),
             ("plddt_at_mut", 1), ("fraction_disordered", 2)]
     found = 0
     for (gene, allele), rows in sorted(groups.items()):
         want = " | ".join(_rng(rows, c, n) for c, n in cols)
         line = "| " + gene + " | " + allele + " | " + want + " |"
-        assert line in _README, f"README 신뢰도 표에 이 줄이 없다:\n  {line}"
+        assert line in _README, f"README 신뢰도 표에 이 줄이 없습니다:\n  {line}"
         found += 1
-    assert found == 6, f"대조한 줄이 {found}개뿐이다"
+    assert found == 6, f"대조한 줄이 {found}개뿐입니다"
 
 
 def test_readme_reproduced_ptm_table_matches_results():
-    """README 재현 pTM 표 3줄을 confidence_summary.csv 로 다시 집계해 대조한다.
+    """README 재현 pTM 표 3줄을 confidence_summary.csv 로 다시 집계해 대조합니다.
 
     이 표의 범위는 변이형만이 아니라 그 단백질의 모델 10개(WT + 변이) 전체에 걸친
-    값이다. CD33 의 도메인 pLDDT 가 변이형만으로는 97.3 인데 표에 97.3~97.4 로
-    적힌 것이 그 증거이고, 세 줄 모두 이 해석과 맞는다. 변이 칸은 자료에 들어 있는
-    비-WT 대립형질 이름과 맞추고, 논문 보고 pTM 칸은 (기록)이라 재계산하지 않는다.
+    값입니다. CD33 의 도메인 pLDDT 가 변이형만으로는 97.3 인데 표에 97.3~97.4 로
+    적힌 것이 그 증거이고, 세 줄 모두 이 해석과 맞습니다. 변이 칸은 자료에 들어 있는
+    비-WT 대립형질 이름과 맞추고, 논문 보고 pTM 칸은 (기록)이라 재계산하지 않습니다.
     """
     by_gene = {}
     for r in _read("confidence_summary.csv"):
         by_gene.setdefault(r["gene"], []).append(r)
-    assert len(by_gene) == 3, "confidence_summary.csv 의 단백질이 3개가 아니다"
+    assert len(by_gene) == 3, "confidence_summary.csv 의 단백질이 3개가 아닙니다"
     found = 0
     for gene, rows in sorted(by_gene.items()):
-        assert len(rows) == 10, gene + ": 모델이 10개가 아니다 (" + str(len(rows)) + "개)"
+        assert len(rows) == 10, gene + ": 모델이 10개가 아닙니다 (" + str(len(rows)) + "개)"
         alleles = sorted({r["allele"] for r in rows if r["allele"] != "WT"})
-        assert len(alleles) == 1, gene + ": 비-WT 대립형질이 1개가 아니다"
+        assert len(alleles) == 1, gene + ": 비-WT 대립형질이 1개가 아닙니다"
         line = ("| " + gene + " | " + alleles[0] + " | " + _rng(rows, "ptm", 2)
                 + " | ")
         hits = []
@@ -259,29 +259,29 @@ def test_readme_reproduced_ptm_table_matches_results():
             if not ln.startswith(line):
                 continue
             cells = [c.strip() for c in ln.strip().strip("|").split("|")]
-            # 신뢰도 표도 같은 머리로 시작한다. 칸이 5개인 쪽이 재현 pTM 표다.
+            # 신뢰도 표도 같은 머리로 시작합니다. 칸이 5개인 쪽이 재현 pTM 표입니다.
             if len(cells) == 5:
                 hits.append(cells)
         assert len(hits) == 1, (
-            "README 재현 pTM 표에서 5칸 줄이 " + str(len(hits)) + "개다: " + line)
+            "README 재현 pTM 표에서 5칸 줄이 " + str(len(hits)) + "개입니다: " + line)
         want_dom = _rng(rows, "mean_plddt_domain", 1)
         assert hits[0][4] == want_dom, (
             gene + ": 도메인 pLDDT README " + hits[0][4] + " != 재집계 " + want_dom)
         found += 1
-    assert found == 3, "대조한 줄이 " + str(found) + "개뿐이다"
+    assert found == 3, "대조한 줄이 " + str(found) + "개뿐입니다"
 
 
 
 def test_readme_overlay_table_matches_results():
-    """README 겹침 표 3줄(정렬 구간·도메인·전장 RMSD)을 rmsd_overlay.csv 와 대조한다."""
+    """README 겹침 표 3줄(정렬 구간·도메인·전장 RMSD)을 rmsd_overlay.csv 와 대조합니다."""
     rows = _read("rmsd_overlay.csv")
-    assert len(rows) == 3, f"rmsd_overlay.csv 가 3줄이 아니다 ({len(rows)}줄)"
+    assert len(rows) == 3, f"rmsd_overlay.csv 가 3줄이 아닙니다 ({len(rows)}줄)"
     for r in rows:
         rng = r["align_range"].replace("-", _TILDE)
         line = ("| " + r["gene"] + " | " + rng + " | "
                 + "{:.3f}".format(float(r["rmsd_domain_CA"])) + " Å | "
                 + "{:.3f}".format(float(r["rmsd_fulllength_CA"])) + " Å |")
-        assert line in _README, f"README 겹침 표에 이 줄이 없다:\n  {line}"
+        assert line in _README, f"README 겹침 표에 이 줄이 없습니다:\n  {line}"
 
 
 if __name__ == "__main__":

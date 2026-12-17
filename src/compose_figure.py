@@ -1,14 +1,14 @@
-"""PyMOL 렌더 결과를 논문 Figure 4B / S5 레이아웃으로 합성한다.
+"""PyMOL 렌더 결과를 논문 Figure 4B / S5 레이아웃으로 합성합니다.
 
 pymol_render.py가 만든 두 이미지(전체 오버레이 + 변이부위 확대)를
-논문과 같은 구도로 붙인다: 왼쪽 큰 구조, 오른쪽 아래 검은 테두리 인셋, 왼쪽 위 주석.
+논문과 같은 구도로 붙입니다: 왼쪽 큰 구조, 오른쪽 아래 검은 테두리 인셋, 왼쪽 위 주석.
 
-논문 주석 문구는 sequences.py의 TARGETS[*]["paper"] 에 그대로 옮겨 두었다.
+논문 주석 문구는 sequences.py의 TARGETS[*]["paper"] 에 그대로 옮겨 두었습니다.
   CD33  : pQTL rs2455069-A>G  (chr19:51225385)  Arginine [AGG] > Glycine [GGG]
   PILRA : SNP rs1859788-A>G   (chr7:100374211)  Arginine [AGG] > Glycine [GGG]
   TREM2 : SNP rs143332484-C>T (chr6:41161469)   Arginine [CGT] > Histidine [CAT]
 
-⚠️ pymol 환경에는 matplotlib이 없으므로 이 스크립트는 base 환경에서 돌린다.
+⚠️ pymol 환경에는 matplotlib이 없으므로 이 스크립트는 base 환경에서 돌립니다.
    렌더:  conda run -n pymol python src/pymol_render.py
    합성:  python3 src/compose_figure.py
 """
@@ -38,7 +38,7 @@ C_ALT = "#FF0000"   # 변이 대립 — 빨강
 
 
 def trim_white(img, pad: int = 8):
-    """흰 여백을 잘라 구조가 화면을 채우게 한다."""
+    """흰 여백을 잘라 구조가 화면을 채우게 합니다."""
     import numpy as np
     a = img[..., :3] if img.ndim == 3 else img
     mask = (a < 0.98).any(axis=2) if a.ndim == 3 else (a < 0.98)
@@ -74,10 +74,10 @@ def compose(target: dict) -> Path | None:
 
     # --- 주석 (논문 왼쪽 위 텍스트 블록) -----------------------------------
     def colored_line(x, y, segments, size=10.5):
-        """(문자열, 색, 굵기) 조각들을 겹치지 않게 이어 그린다.
+        """(문자열, 색, 굵기) 조각들을 겹치지 않게 이어 그립니다.
 
-        글자 폭을 렌더러로 실제 측정해서 다음 조각의 x를 정한다.
-        (문자수 × 상수로 어림하면 폰트마다 어긋난다.)
+        글자 폭을 렌더러로 실제 측정해서 다음 조각의 x를 정합니다.
+        (문자수 × 상수로 어림하면 폰트마다 어긋납니다.)
         """
         renderer = fig.canvas.get_renderer()
         cx = x
@@ -137,7 +137,7 @@ def compose(target: dict) -> Path | None:
 
 def main() -> int:
     if not FIG_DIR.exists():
-        print("figures/ 가 없다. 먼저 pymol_render.py 를 돌릴 것.")
+        print("figures/ 가 없습니다. 먼저 pymol_render.py 를 돌릴 것.")
         return 1
 
     print("논문 레이아웃으로 합성 (오버레이 + 확대 인셋 + 주석)\n")

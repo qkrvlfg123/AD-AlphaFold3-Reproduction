@@ -24,17 +24,17 @@ const CASES = {
           wtCif:'trem2_full_wt', mutCif:'trem2_full_r62h', img:'TREM2_zoom.png'},
 };
 
-/** 사례 식별 라벨 — 두 축이 같은 문자열을 쓰도록 단일 출처로 둔다.
-    ⚠️ UniProt 정본 기준 표기다. PILRA 는 정본이 R78 이므로 R78G 가 되는데,
-       결합 축 데이터는 방향이 반대로 G78 을 정상형·R78 을 변이형으로 다룬다
-       (문헌 표기 G78R). 같은 변이 rs1859788 을 가리킨다 — 리포트 화면 각주 참조. */
+/** 사례 식별 라벨 — 두 축이 같은 문자열을 쓰도록 단일 출처로 둡니다.
+    ⚠️ UniProt 정본 기준 표기입니다. PILRA 는 정본이 R78 이므로 R78G 가 되는데,
+       결합 축 데이터는 방향이 반대로 G78 을 정상형·R78 을 변이형으로 다룹니다
+       (문헌 표기 G78R). 같은 변이 rs1859788 을 가리킵니다. 리포트 화면 각주 참조. */
 const caseLabel = g => `${CASES[g].wt}${CASES[g].pos}${CASES[g].mut}`;
 
 /* ────────────── 통계 ────────────── */
 const median = a => {const s=[...a].sort((x,y)=>x-y), m=s.length>>1;
   return s.length%2 ? s[m] : (s[m-1]+s[m])/2;};
 
-/** Mann–Whitney U — 정규근사, 동순위 보정 포함. 판정에는 쓰지 않는다 (순열을 돌릴 수 없을 때의 대체값 pMW 용) */
+/** Mann–Whitney U — 정규근사, 동순위 보정 포함. 판정에는 쓰지 않습니다 (순열을 돌릴 수 없을 때의 대체값 pMW 용) */
 function mannWhitneyU(a, b, alternative='greater'){
   const n1=a.length, n2=b.length;
   const all=[...a.map(v=>({v,g:0})), ...b.map(v=>({v,g:1}))].sort((x,y)=>x.v-y.v);
@@ -76,12 +76,12 @@ const fmtP = p => p<1e-4 ? p.toExponential(1).replace('e','×10^').replace('^-',
    음성 대조군 설계 — 같은 조건 안의 쌍 = 노이즈(모델 진동), 조건 간 쌍 = 신호.
    통계량 = median(신호) − median(노이즈).
 
-   ⚠️ 쌍은 서로 독립이 아니다. 같은 구조가 여러 쌍에 재사용되므로
-      Mann–Whitney 의 p 는 과소평가된다 (예: PILRA 구조 축 6e-9 → 0.0079).
-      라벨을 뒤섞어 얻은 경험 분포로 교정한다.
+   ⚠️ 쌍은 서로 독립이 아닙니다. 같은 구조가 여러 쌍에 재사용되므로
+      Mann–Whitney 의 p 는 과소평가됩니다 (예: PILRA 구조 축 6e-9 → 0.0079).
+      라벨을 뒤섞어 얻은 경험 분포로 교정합니다.
 
-   분할 수가 적으면 전수 열거(정확), 많으면 고정 시드 표본 — 둘 다 결정적이다.
-   src/detectability.py 가 같은 알고리즘·같은 PRNG 를 쓴다 (p 가 자릿수까지 일치). */
+   분할 수가 적으면 전수 열거(정확), 많으면 고정 시드 표본 — 둘 다 결정적입니다.
+   src/detectability.py 가 같은 알고리즘·같은 PRNG 를 씁니다 (p 가 자릿수까지 일치). */
 const PERM_EXACT_LIMIT = 20000;   // 분할 수가 이하이면 전수 열거
 const PERM_N = 20000;             // 초과하면 표본 순열 횟수
 const PERM_SEED = 1;
@@ -92,7 +92,7 @@ const medFast = a => {            // 순열 루프 안에서만 쓰는 빠른 �
   return s.length % 2 ? s[m] : (s[m-1] + s[m]) / 2;
 };
 
-/** 라벨(inA)에 따라 쌍을 노이즈/신호로 가른다 */
+/** 라벨(inA)에 따라 쌍을 노이즈/신호로 가릅니다 */
 function splitPairs(D, N, inA){
   const noise = [], signal = [];
   for(let i=0;i<N;i++) for(let j=i+1;j<N;j++)
@@ -104,7 +104,7 @@ function pairStat(D, N, inA){
   return medFast(signal) - medFast(noise);
 }
 
-/** mulberry32 — 결정적 PRNG. 파이썬 포팅본과 난수열이 동일하다. */
+/** mulberry32 — 결정적 PRNG. 파이썬 포팅본과 난수열이 동일합니다. */
 function mulberry32(seed){
   let a = seed|0;
   return function(){
@@ -122,7 +122,7 @@ function permutationP(D, N, n1){
   const obs = pairStat(D, N, inA);
 
   if(nChooseK(N, n1) <= PERM_EXACT_LIMIT){
-    // 전수 열거. 통계량이 A/B 라벨 교환에 불변이므로 0번을 A 에 고정해 여집합 대칭을 없앤다.
+    // 전수 열거. 통계량이 A/B 라벨 교환에 불변이므로 0번을 A 에 고정해 여집합 대칭을 없앱니다.
     let cnt=0, tot=0; const pick=new Array(n1);
     (function rec(start, depth){
       if(depth===n1){
@@ -267,7 +267,7 @@ function buildSequences(pos, wt, mut){
   else if(useDom && !dom){ note='전장 — 해당 위치를 포함하는 도메인 주석이 없습니다'; }
   const sW = full.slice(a-1,b), sM = mutSeq.slice(a-1,b), idx = pos-a;
 
-  // 비표준 잔기(셀레노시스테인 U, 피롤라이신 O)는 예측 도구가 처리하지 못한다
+  // 비표준 잔기(셀레노시스테인 U, 피롤라이신 O)는 예측 도구가 처리하지 못합니다
   const NONSTD = {U:'셀레노시스테인(Sec)', O:'피롤라이신(Pyl)'};
   const found = [...new Set([...sW].filter(c=>NONSTD[c]))];
   const nsWarn = found.length ? `
@@ -316,11 +316,11 @@ function dlBoltz(){
 }
 
 /* ────────────── 판정 계산 (순수 함수 · 단일 출처) ──────────────
-   화면 3·4·5 가 모두 이 두 함수만 쓴다. 검정 로직의 복사본을 만들지 않는다.
-   두 축 모두 라벨 순열검정 · 단측(신호 쌍 > 노이즈 쌍)이다.
-   측정 대상이 구조 편차와 결합 신뢰도로 다르므로 det 를 합성하지 않고 나란히 읽는다. */
+   화면 3·4·5 가 모두 이 두 함수만 씁니다. 검정 로직의 복사본을 만들지 않습니다.
+   두 축 모두 라벨 순열검정 · 단측(신호 쌍 > 노이즈 쌍)입니다.
+   측정 대상이 구조 편차와 결합 신뢰도로 다르므로 det 를 합성하지 않고 나란히 읽습니다. */
 let RMSD=null, IPTM=null;
-const VERDICT_CACHE = {};          // 순열 2만 회를 렌더마다 돌리지 않는다
+const VERDICT_CACHE = {};          // 순열 2만 회를 렌더마다 돌리지 않습니다
 
 /** 구조 축 — 변이 잔기 8 Å 이내 Cα 국소 RMSD, 재현 노이즈 바닥 대비 */
 async function computeStructureVerdict(gene){
@@ -330,7 +330,7 @@ async function computeStructureVerdict(gene){
   const noise = rows.filter(r=>r.comparison.startsWith('noise')).map(r=>+r.rmsd_local8A);
   const sig   = rows.filter(r=>r.comparison==='signal_WT_vs_MUT').map(r=>+r.rmsd_local8A);
 
-  // 쌍 목록에서 거리 행렬을 복원한다 (0..k-1 = 야생형 모델, k..2k-1 = 변이형 모델)
+  // 쌍 목록에서 거리 행렬을 복원합니다 (0..k-1 = 야생형 모델, k..2k-1 = 변이형 모델)
   const k = Math.max(...rows.map(r=>+r.model_b)) + 1;
   const N = 2*k, D = new Float64Array(N*N);
   let filled = 0;
@@ -354,15 +354,15 @@ async function computeStructureVerdict(gene){
 }
 
 /* 결합 축 원자료의 사례별 대립형질 라벨과 결합 파트너.
-   ⚠️ PILRA 는 정본(UniProt)이 R78 이라 치환 표기가 R78G 이고, 집단에서 흔한 쪽은 G78 이다 (문헌 표기는 G78R).
-      inputs/boltz/README_NPDC1.md 의 명명 규칙과 같다. */
+   ⚠️ PILRA 는 정본(UniProt)이 R78 이라 치환 표기가 R78G 이고, 집단에서 흔한 쪽은 G78 입니다 (문헌 표기는 G78R).
+      inputs/boltz/README_NPDC1.md 의 명명 규칙과 같습니다. */
 const BIND_ALLELES = {
   TREM2: {wt:'WT',  mut:'R62H', lig:'Aβ42'},
   PILRA: {wt:'G78', mut:'R78',  lig:'NPDC1'},
 };
 
-/** 결합 축 — 복합체 ipTM. 구조 축과 같은 음성 대조군 설계를 쓴다.
-    ipTM 은 구조당 스칼라이므로 쌍 차이 |ipTM_i − ipTM_j| 로 바꿔 쌍 설계에 맞춘다.
+/** 결합 축 — 복합체 ipTM. 구조 축과 같은 음성 대조군 설계를 씁니다.
+    ipTM 은 구조당 스칼라이므로 쌍 차이 |ipTM_i − ipTM_j| 로 바꿔 쌍 설계에 맞춥니다.
     같은 대립형질 안의 쌍 = 모델 진동(노이즈) · 대립형질 간 쌍 = 변이 신호. */
 async function computeBindingVerdict(gene){
   const key = 'B:'+gene; if(VERDICT_CACHE[key]) return VERDICT_CACHE[key];
@@ -385,7 +385,7 @@ async function computeBindingVerdict(gene){
     axis:'binding', gene, wt, mut, noise, signal,
     p:perm.p, pMW, det:perm.p<0.05, method:perm.method, nPerm:perm.nPerm,
     mn, ms, dPair:ms-mn, ratio:ms/mn,
-    // 원시 ipTM 기술통계 — 화면 4 가 mw·mm 을 표시한다 (d·spread 는 현재 화면에서 쓰지 않는다)
+    // 원시 ipTM 기술통계 — 화면 4 가 mw·mm 을 표시합니다 (d·spread 는 현재 화면에서 쓰지 않습니다)
     mw, mm, d:mm-mw, spread:Math.max(...wt)-Math.min(...wt)});
 }
 
@@ -474,10 +474,10 @@ async function renderBindingAxis(){
       ${row('비율', ratio.toFixed(2)+'×')}
       ${row('원시 ipTM 중앙값', '야생형 '+mw.toFixed(3)+' / 변이형 '+mm.toFixed(3), 1)}
     </div>
-    <div class="foot">구조 축과 같은 음성 대조군 설계입니다 — 같은 서열끼리의 ipTM 쌍 차이가
+    <div class="foot">구조 축과 같은 음성 대조군 설계입니다. 같은 서열끼리의 ipTM 쌍 차이가
       모델 진동(노이즈), 대립형질 간 쌍 차이가 변이 신호입니다.
       ${det ? '' : `신호가 노이즈를 넘지 못했습니다. 결합 변화가 없다는 뜻이 아니라
-      <b>이 모델이 변이를 감지하지 못한다</b>는 뜻입니다.`}
+      <b>이 모델이 변이를 감지하지 못합니다</b>는 뜻입니다.`}
       Bret et al. (2026) 이 보고한 결합부위 변이 둔감성과 부합합니다.</div>
    </div>`;
 
@@ -493,12 +493,12 @@ async function renderBindingAxis(){
 const row=(k,v,sub,cls)=>`<div class="row${sub?' sub':''}">
   <span class="k">${k}</span><span class="v mono ${cls||''}">${v}</span></div>`;
 
-/* 검정 방식 표기. 전수 열거면 분할 수, 표본이면 순열 횟수를 함께 적는다. */
+/* 검정 방식 표기. 전수 열거면 분할 수, 표본이면 순열 횟수를 함께 적습니다. */
 const methodNote = v => v.method === 'exact'
   ? `순열검정 · 단측 · α = 0.05 · 정확 ${v.nPerm}분할`
   : `순열검정 · 단측 · α = 0.05 · 표본 ${v.nPerm.toLocaleString()}회`;
 
-/* 전수 열거에서 도달 가능한 최소 p. 판정이 이 값에 붙어 있으면 그렇게 밝힌다. */
+/* 전수 열거에서 도달 가능한 최소 p. 판정이 이 값에 붙어 있으면 그렇게 밝힙니다. */
 const pFloor = v => v.method === 'exact' ? 1 / v.nPerm : null;
 const floorNote = v => {
   const f = pFloor(v);
@@ -547,11 +547,11 @@ function webglOk(){
 
 async function loadViewer(files, colors, sel='#sViewer', fallbackImg=null){
   const el=$(sel); if(!el) return;
-  // WebGL 이 없는 환경(헤드리스 캡처 등)에서는 사전 렌더 이미지로 대체한다
+  // WebGL 이 없는 환경(헤드리스 캡처 등)에서는 사전 렌더 이미지로 대체합니다
   if(!webglOk() || typeof molstar==='undefined'){
     el.innerHTML = fallbackImg
       ? `<img src="data/img/${fallbackImg}" style="width:100%;height:100%;object-fit:contain">
-         <div class="vnote">사전 렌더 이미지 · 대화형 3D는 WebGL 지원 브라우저에서 표시된다</div>`
+         <div class="vnote">사전 렌더 이미지 · 대화형 3D는 WebGL 지원 브라우저에서 표시됩니다</div>`
       : `<div class="vfallback">WebGL 미지원 환경</div>`;
     return;
   }
@@ -573,7 +573,7 @@ async function loadViewer(files, colors, sel='#sViewer', fallbackImg=null){
   }catch(e){
     el.innerHTML=`<div class="vfallback">3D 뷰어를 초기화하지 못했습니다.<br>
       <span class="muted">${e.message}</span><br>
-      <span class="muted">로컬 파일(file://)로 열면 CORS로 차단됩니다 — HTTP 서버로 여십시오.</span></div>`;
+      <span class="muted">로컬 파일(file://)로 열면 CORS로 차단됩니다. HTTP 서버로 여십시오.</span></div>`;
   }
 }
 
@@ -619,31 +619,31 @@ async function renderReport(){
       <td><span class="badge ${b.det?'sig':'ns'}">${b.det?'변동성 초과':'변동성 내'}</span></td></tr>`;
   }
   $('#rTable').innerHTML=html;
-  renderVerdictMatrix(sv, bv);       // 위에서 구한 판정을 그대로 넘긴다 (재계산 없음)
+  renderVerdictMatrix(sv, bv);       // 위에서 구한 판정을 그대로 넘깁니다 (재계산 없음)
 }
 
 /* ────────────── 종합 판정 매트릭스 (2×2) ──────────────
-   두 축의 det 를 AND/OR 로 합성하지 않는다. 검정은 두 축 모두 단측 순열검정이지만
-   측정 대상(구조 편차 · 결합 신뢰도)이 다르다 — 교차 배치해 나란히 읽는 표다.
+   두 축의 det 를 AND/OR 로 합성하지 않습니다. 검정은 두 축 모두 단측 순열검정이지만
+   측정 대상(구조 편차 · 결합 신뢰도)이 다릅니다. 교차 배치해 나란히 읽는 표입니다.
 
-   결합 축 원자료(boltz_iptm.csv)는 gene 칼럼으로 사례를 구분한다 (TREM2 · PILRA).
-   결합 예측이 없는 CD33 은 '결합 미측정' 으로 매트릭스 밖에 둔다.
-   미측정과 미감별은 다른 상태이므로 빈칸을 '차이 없음' 으로 표시하지 않는다. */
+   결합 축 원자료(boltz_iptm.csv)는 gene 칼럼으로 사례를 구분합니다 (TREM2 · PILRA).
+   결합 예측이 없는 CD33 은 '결합 미측정' 으로 매트릭스 밖에 둡니다.
+   미측정과 미감별은 다른 상태이므로 빈칸을 '차이 없음' 으로 표시하지 않습니다. */
 const BIND_MEASURED = ['TREM2', 'PILRA'];   // 결합 축 예측을 실제로 돌린 사례
 const CELL_HINT = {                  // 빈칸에 표시할 향후 배치 후보
-  // 남은 미측정 사례는 CD33 하나이고 구조 축이 변동성 내이므로 아래 행에만 후보가 된다
+  // 남은 미측정 사례는 CD33 하나이고 구조 축이 변동성 내이므로 아래 행에만 후보가 됩니다
   'false|true' : 'CD33 결합 예측 시 후보',
   'false|false': 'CD33 결합 예측 시 후보',
 };
-const CELL_NOTE = {                  // 칸 안에 함께 표시할 추정 — 단정하지 않는다
+const CELL_NOTE = {                  // 칸 안에 함께 표시할 추정 — 단정하지 않습니다
   PILRA: 'PILRA 결합은 시알산 매개인데 Boltz-2 단백질–단백질 예측에는 글리칸이 없어 '
        + '그 효과를 볼 수 없습니다. 모델의 감별 한계와 글리칸 부재를 이 결과만으로는 구분할 수 없습니다. '
        + '<span class="mono">Rathore 2018, PLoS Genet 14:e1007427</span> — R78 이 리간드 결합 50% 이상 감소',
 };
 
 function renderVerdictMatrix(sv, bv){
-  // 어느 칸인지는 실측 판정에서 유도한다 — 위치를 하드코딩하지 않는다.
-  // 결합 예측이 추가되거나 판정이 바뀌면 칸도 따라 움직인다.
+  // 어느 칸인지는 실측 판정에서 유도합니다. 위치를 하드코딩하지 않습니다.
+  // 결합 예측이 추가되거나 판정이 바뀌면 칸도 따라 움직입니다.
   const placed={};
   BIND_MEASURED.forEach(g=>{
     if(!sv[g] || !bv[g]) return;
@@ -700,7 +700,7 @@ window.addEventListener('DOMContentLoaded', ()=>{
   const rb=$('#runBtn'); if(rb) rb.onclick=()=>{
     const g=Object.keys(CASES).find(k=>CASES[k].acc===currentAcc);
     if(g){ window._curGene=g; gotoScreen('s3'); return; }
-    // 사전 산출 결과가 없는 입력 — 다른 사례의 결과를 보여주지 않는다
+    // 사전 산출 결과가 없는 입력 — 다른 사례의 결과를 보여주지 않습니다
     $('#runMsg').innerHTML =
       `<b>사전 산출 결과가 없습니다.</b><br>`
       + `구조 예측 실행은 GPU 가 필요하여 본 데모에 포함되지 않았습니다. `
@@ -873,7 +873,7 @@ function renderUserResult(){
 
 /* ══════════════════════════════════════════════════════════════
    문서 모드 (?doc=1) — 슬라이드·기획서용 번호 콜아웃
-   실제 사용 화면에는 표시되지 않는다.
+   실제 사용 화면에는 표시되지 않습니다.
    ══════════════════════════════════════════════════════════════ */
 const DOC_CALLOUTS = {
   s1: [['.hero .eyebrow',1],['.hero h1',2],['.hero p',3],['.herolinks',4],

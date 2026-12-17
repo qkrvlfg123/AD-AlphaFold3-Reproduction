@@ -1,28 +1,28 @@
 """감별력 검정 엔진 — 음성 대조군 쌍 설계 + 라벨 순열검정.
 
-두 축이 같은 논리를 쓴다.
+두 축이 같은 논리를 씁니다.
 
   노이즈 = 같은 조건 안의 쌍   (같은 서열을 반복 예측한 모델끼리 = 모델 진동)
   신호   = 조건 간의 쌍        (야생형 모델 x 변이형 모델)
   통계량 = median(신호) - median(노이즈)
 
-  구조 축: 쌍 값이 RMSD 로 이미 주어진다 (거리 행렬을 그대로 쓴다)
-  결합 축: ipTM 은 구조당 스칼라이므로 |ipTM_i - ipTM_j| 로 쌍을 만든다
+  구조 축: 쌍 값이 RMSD 로 이미 주어집니다 (거리 행렬을 그대로 씁니다)
+  결합 축: ipTM 은 구조당 스칼라이므로 |ipTM_i - ipTM_j| 로 쌍을 만듭니다
 
 순열검정을 쓰는 이유
-  쌍은 서로 독립이 아니다. 같은 구조가 여러 쌍에 재사용되므로
-  Mann-Whitney 의 p 는 과소평가된다 (예: PILRA 구조 축 6e-9 -> 0.0079).
-  라벨을 뒤섞어 얻은 경험 분포로 교정한다.
+  쌍은 서로 독립이 아닙니다. 같은 구조가 여러 쌍에 재사용되므로
+  Mann-Whitney 의 p 는 과소평가됩니다 (예: PILRA 구조 축 6e-9 -> 0.0079).
+  라벨을 뒤섞어 얻은 경험 분포로 교정합니다.
 
   분할 수 <= PERM_EXACT_LIMIT 이면 전수 열거(정확), 아니면 고정 시드 표본.
-  둘 다 결정적이므로 재실행해도 같은 값이 나온다.
+  둘 다 결정적이므로 재실행해도 같은 값이 나옵니다.
 
-⚠️ app/app.js 의 순열검정 엔진과 **같은 알고리즘·같은 PRNG(mulberry32)** 를 쓴다.
-   두 구현의 p 는 자릿수까지 일치해야 한다 — 어긋나면 한쪽이 틀린 것이다.
+⚠️ app/app.js 의 순열검정 엔진과 **같은 알고리즘·같은 PRNG(mulberry32)** 를 씁니다.
+   두 구현의 p 는 자릿수까지 일치해야 합니다. 어긋나면 한쪽이 틀린 것입니다.
 
-⚠️ n = 5 + 5 (조건당 모델 5개) 에서 전수 분할은 126 개다.
-   즉 도달 가능한 최소 p 는 1/126 = 0.0079 다. 그보다 작은 p 를 주장하려면
-   모델 수를 늘려야 한다.
+⚠️ n = 5 + 5 (조건당 모델 5개) 에서 전수 분할은 126 개입니다.
+   즉 도달 가능한 최소 p 는 1/126 = 0.0079입니다. 그보다 작은 p 를 주장하려면
+   모델 수를 늘려야 합니다.
 """
 
 from __future__ import annotations
@@ -70,8 +70,8 @@ def matrix_from_rmsd_rows(rows, value_key: str = "rmsd_local8A"):
     """rmsd_pairs.csv 의 쌍 목록 -> 거리 행렬.
 
     0..k-1 = 야생형 모델, k..2k-1 = 변이형 모델.
-    반환: (행렬, k). 쌍이 하나라도 비면 AssertionError 를 낸다.
-    app/app.js 의 computeStructureVerdict 와 같은 인덱싱이다.
+    반환: (행렬, k). 쌍이 하나라도 비면 AssertionError 를 냅니다.
+    app/app.js 의 computeStructureVerdict 와 같은 인덱싱입니다.
     """
     k = max(int(r["model_b"]) for r in rows) + 1
     N = 2 * k
@@ -93,7 +93,7 @@ def matrix_from_rmsd_rows(rows, value_key: str = "rmsd_local8A"):
 
 
 def split_pairs(D, N: int, in_a) -> tuple[list[float], list[float]]:
-    """라벨에 따라 쌍을 노이즈(같은 조건)/신호(조건 간)로 가른다."""
+    """라벨에 따라 쌍을 노이즈(같은 조건)/신호(조건 간)로 가릅니다."""
     noise, signal = [], []
     for i in range(N):
         for j in range(i + 1, N):

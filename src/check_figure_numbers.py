@@ -1,16 +1,16 @@
 # -*- coding: utf-8 -*-
-"""그림에 적힌 숫자를 results/ 의 CSV 로 다시 계산해 대조한다.
+"""그림에 적힌 숫자를 results/ 의 CSV 로 다시 계산해 대조합니다.
 
-그림은 한 번 만들어 두면 자료가 바뀌어도 그대로 남는다. 눈으로는 어긋난 것이 보이지 않으므로
-그림 안의 글자를 긁어 기댓값과 맞춰 본다. 기댓값은 src/detectability.py 로 다시 계산한 값이며
-그림을 만든 스크립트의 출력이 아니다.
+그림은 한 번 만들어 두면 자료가 바뀌어도 그대로 남습니다. 눈으로는 어긋난 것이 보이지 않으므로
+그림 안의 글자를 긁어 기댓값과 맞춰 봅니다. 기댓값은 src/detectability.py 로 다시 계산한 값이며
+그림을 만든 스크립트의 출력이 아닙니다.
 
   python src/check_figure_numbers.py              대조 (0 = 통과, 1 = 미달, 2 = 확인 불가)
   python src/check_figure_numbers.py --selftest   이 대조 자체의 역방향 시험
-  python src/check_figure_numbers.py --root DIR   다른 폴더의 results/·figures/ 를 본다
+  python src/check_figure_numbers.py --root DIR   다른 폴더의 results/·figures/ 를 봅니다
 
-⚠️ 종료 코드를 보고용으로만 쓰지 않는다. 항목이 하나라도 어긋나면 1 로 끝난다.
-   값을 셀 수 없으면(파일 없음 등) 통과가 아니라 2 로 끝난다.
+⚠️ 종료 코드를 보고용으로만 쓰지 않습니다. 항목이 하나라도 어긋나면 1 로 끝납니다.
+   값을 셀 수 없으면(파일 없음 등) 통과가 아니라 2 로 끝납니다.
 """
 
 from __future__ import annotations
@@ -57,7 +57,7 @@ def read_texts(fig_dir: Path, name: str) -> str | None:
 
 
 def expectations(results: Path) -> list[tuple[str, str, str]]:
-    """(그림, 기대 문자열, 무엇인지) 목록. CSV 에서 다시 계산한다."""
+    """(그림, 기대 문자열, 무엇인지) 목록. CSV 에서 다시 계산합니다."""
     rows = list(csv.DictReader((results / "rmsd_pairs.csv").open(encoding="utf-8")))
     brows = list(csv.DictReader((results / "boltz_iptm.csv").open(encoding="utf-8")))
     conf = list(csv.DictReader((results / "confidence_summary.csv").open(encoding="utf-8")))
@@ -70,7 +70,7 @@ def expectations(results: Path) -> list[tuple[str, str, str]]:
             D, k = matrix_from_rmsd_rows(gr, value_key=key)
             st[(g, key)] = verdict_from_matrix(D, k, k)
 
-    # 그림 1 — 쌍 수는 조건당 모델 수에서 따라 나온다
+    # 그림 1 — 쌍 수는 조건당 모델 수에서 따라 나옵니다
     k = max(int(r["model_b"]) for r in rows if r["gene"] == "CD33") + 1
     n_noise = 2 * (k * (k - 1) // 2)
     exp += [(F01, "%d + %d = %d쌍" % (k * (k - 1) // 2, k * (k - 1) // 2, n_noise), "음성 대조군 쌍 수"),
@@ -138,7 +138,7 @@ def check(root: Path, quiet: bool = False) -> int:
     for need in (results / "rmsd_pairs.csv", results / "boltz_iptm.csv",
                  results / "confidence_summary.csv"):
         if not need.is_file():
-            print("확인 불가: %s 가 없다" % need)
+            print("확인 불가: %s 가 없습니다" % need)
             return 2
     exp = expectations(results)
     cache: dict[str, str | None] = {}
@@ -151,7 +151,7 @@ def check(root: Path, quiet: bool = False) -> int:
             cache[fig] = read_texts(figures, fig)
         got = cache[fig]
         if got is None:
-            bad.append((fig, want, whats[0], "그림 파일이 없다"))
+            bad.append((fig, want, whats[0], "그림 파일이 없습니다"))
             continue
         have = got.count(want)
         if have < len(whats):
@@ -165,20 +165,20 @@ def check(root: Path, quiet: bool = False) -> int:
 
 
 MUTATIONS = [
-    ("J01", "그림 2 의 중앙값 한 자리를 바꾼다",
+    ("J01", "그림 2 의 중앙값 한 자리를 바꿉니다",
      lambda r: sub(r / "figures" / F02, "0.124", "0.125")),
-    ("J02", "그림 6 의 p 를 0.0079 에서 0.0080 으로 바꾼다",
+    ("J02", "그림 6 의 p 를 0.0079 에서 0.0080 으로 바꿉니다",
      lambda r: sub(r / "figures" / F06, "0.0079", "0.0080")),
-    ("J03", "그림 3 의 비 9.97× 를 9.79× 로 바꾼다",
+    ("J03", "그림 3 의 비 9.97× 를 9.79× 로 바꿉니다",
      lambda r: sub(r / "figures" / F03, "9.97×", "9.79×")),
-    ("J04", "그림 7 을 지운다", lambda r: (r / "figures" / F07).unlink()),
-    ("J05", "그림은 그대로 두고 신뢰도 CSV 의 값 하나를 바꾼다",
+    ("J04", "그림 7 을 지웁니다", lambda r: (r / "figures" / F07).unlink()),
+    ("J05", "그림은 그대로 두고 신뢰도 CSV 의 값 하나를 바꿉니다",
      lambda r: sub(r / "results" / "confidence_summary.csv", "83.06", "63.06")),
-    ("J06", "그림 4 의 쌍 수 표기를 바꾼다",
+    ("J06", "그림 4 의 쌍 수 표기를 바꿉니다",
      lambda r: sub(r / "figures" / F04, "처리군 225쌍", "처리군 224쌍")),
-    ("J07", "그림은 그대로 두고 쌍 거리 CSV 의 중앙값을 바꾼다",
+    ("J07", "그림은 그대로 두고 쌍 거리 CSV 의 중앙값을 바꿉니다",
      lambda r: sub(r / "results" / "rmsd_pairs.csv", "0.9946", "0.8946")),
-    ("J08", "같은 p 가 두 번 나오는 자리에서 한 곳만 바꾼다",
+    ("J08", "같은 p 가 두 번 나오는 자리에서 한 곳만 바꿉니다",
      lambda r: sub(r / "figures" / F02, "p = 0.0079", "p = 0.0080")),
 ]
 
@@ -186,18 +186,18 @@ MUTATIONS = [
 def sub(path: Path, old: str, new: str) -> None:
     s = path.read_text(encoding="utf-8")
     if old not in s:
-        raise SystemExit("역방향 시험을 걸 자리가 없다: %s 안의 %r" % (path.name, old))
+        raise SystemExit("역방향 시험을 걸 자리가 없습니다: %s 안의 %r" % (path.name, old))
     path.write_text(s.replace(old, new, 1), encoding="utf-8")
 
 
 def selftest() -> int:
-    """일부러 어긋나게 바꾼 사본에서 이 대조가 미달(1)을 내는지 본다.
+    """일부러 어긋나게 바꾼 사본에서 이 대조가 미달(1)을 내는지 봅니다.
 
-    대조군도 같이 돌린다. 바꾸지 않은 사본이 통과하지 않으면 시험 자체가 못 미더운 것이다.
+    대조군도 같이 돌립니다. 바꾸지 않은 사본이 통과하지 않으면 시험 자체가 못 미더운 것입니다.
     """
     ok = True
     with tempfile.TemporaryDirectory() as td:
-        for name, desc, mutate in [("J00", "아무것도 바꾸지 않는다 (대조군)", None)] + MUTATIONS:
+        for name, desc, mutate in [("J00", "아무것도 바꾸지 않습니다 (대조군)", None)] + MUTATIONS:
             work = Path(td) / name
             work.mkdir()
             shutil.copytree(ROOT / "results", work / "results")

@@ -1,15 +1,15 @@
-/* 구조 분석 모듈 — 업로드된 예측 결과를 브라우저에서 직접 계산한다.
+/* 구조 분석 모듈 — 업로드된 예측 결과를 브라우저에서 직접 계산합니다.
  *
  *   mmCIF 파싱 → Cα 추출 (pLDDT = B-factor)
  *   Kabsch/Horn 최적 중첩 → 전역 정렬
  *   변이 잔기 8 Å 이내 국소 RMSD (재정렬 없이)
  *
- * src/rmsd_analysis.py 와 동일한 프로토콜을 이식한 것이다.
+ * src/rmsd_analysis.py 와 동일한 프로토콜을 이식한 것입니다.
  */
 
 /* ── mmCIF 파싱 ───────────────────────────────────────────────
-   AlphaFold·Boltz 출력의 atom_site 루프만 읽는다.
-   AlphaFold 는 pLDDT 를 B-factor 칼럼에 넣는다. */
+   AlphaFold·Boltz 출력의 atom_site 루프만 읽습니다.
+   AlphaFold 는 pLDDT 를 B-factor 칼럼에 넣습니다. */
 function parseCifCA(text){
   const lines = text.split('\n');
   let cols = [], inLoop = false;
@@ -73,7 +73,7 @@ function jacobi4(A){
 }
 
 /* ── 최적 중첩 (Horn 사원수법) ──────────────────────────────
-   mob 을 ref 에 맞추는 회전 R 과 평행이동을 구한다. */
+   mob 을 ref 에 맞추는 회전 R 과 평행이동을 구합니다. */
 function superpose(mob, ref){
   const n = ref.length;
   const cm = [0,0,0], cr = [0,0,0];
@@ -113,8 +113,8 @@ const dist2 = (a,b) => (a[0]-b[0])**2 + (a[1]-b[1])**2 + (a[2]-b[2])**2;
 
 /* ── 두 구조의 편차 계산 ────────────────────────────────────
    정렬 구간: 양쪽 모두 pLDDT ≥ plddtMin 인 잔기
-     (전장 입력에서 무질서 꼬리가 정렬을 오염시키는 것을 막는다.
-      임의 단백질에 적용 가능한 일반 규칙이다.)
+     (전장 입력에서 무질서 꼬리가 정렬을 오염시키는 것을 막습니다.
+      임의 단백질에 적용 가능한 일반 규칙입니다.)
    국소 RMSD: 변이 잔기 8 Å 이내 Cα — 정렬을 유지한 채 측정 */
 function comparePair(A, B, mutPos, cutoff=8.0, plddtMin=70){
   const common = Object.keys(A).map(Number).filter(r => B[r] !== undefined);
@@ -140,8 +140,8 @@ function comparePair(A, B, mutPos, cutoff=8.0, plddtMin=70){
 /* ── 그룹 간 검정 ───────────────────────────────────────────
    기준 반복 = 같은 그룹 내 쌍 · 변이 비교 = 그룹 간 쌍 */
 function runDetectability(wtSet, mutSet, mutPos){
-  // 전체 쌍 거리 행렬을 한 번에 만든다 (앞쪽 n1 개가 야생형).
-  // 사전 산출 사례와 같은 엔진(app.js 의 splitPairs·permutationP)을 쓴다.
+  // 전체 쌍 거리 행렬을 한 번에 만듭니다 (앞쪽 n1 개가 야생형).
+  // 사전 산출 사례와 같은 엔진(app.js 의 splitPairs·permutationP)을 씁니다.
   const all = [...wtSet, ...mutSet], N = all.length, n1 = wtSet.length;
   const D = new Float64Array(N*N);
   let complete = true;
@@ -166,7 +166,7 @@ function runDetectability(wtSet, mutSet, mutPos){
 }
 
 /* ── ZIP 파싱 ───────────────────────────────────────────────
-   AlphaFold Server / Boltz 출력 구조를 폴더 또는 파일명으로 묶는다. */
+   AlphaFold Server / Boltz 출력 구조를 폴더 또는 파일명으로 묶습니다. */
 async function readZip(file){
   const zip = await JSZip.loadAsync(file);
   const groups = {};                    // 그룹명 → [{name, struct}]

@@ -1,4 +1,4 @@
-"""재실행 일치 확인 - 같은 입력으로 두 번 돌려 같은 표가 나오는지 본다.
+"""재실행 일치 확인 - 같은 입력으로 두 번 돌려 같은 표가 나오는지 봅니다.
 
 실행
     python src/repro_check.py                  # 테스트만 (표준 라이브러리)
@@ -6,24 +6,24 @@
     python src/repro_check.py --full --write-report
 
 왜 두 번 돌리는지
-    seed 를 박는 것이 목적이 아니라 "같은 입력에 같은 결과"가 목적이다. 파일을 glob 으로
-    모아 집계하는 코드는 사전 순회 순서나 경로가 결과에 섞이면 평균·순위가 흔들린다.
-    그래서 두 번째 실행은 조건을 하나 바꾼다 - PYTHONHASHSEED 를 다른 값으로 두고,
-    코드와 데이터를 복사한 임시 폴더 경로도 다르게 한다.
+    seed 를 박는 것이 목적이 아니라 "같은 입력에 같은 결과"가 목적입니다. 파일을 glob 으로
+    모아 집계하는 코드는 사전 순회 순서나 경로가 결과에 섞이면 평균·순위가 흔들립니다.
+    그래서 두 번째 실행은 조건을 하나 바꿉니다 - PYTHONHASHSEED 를 다른 값으로 두고,
+    코드와 데이터를 복사한 임시 폴더 경로도 다르게 합니다.
 
 비교 범위 (--full)
     collect_confidence.py  data/alphafold3 의 AlphaFold3 예측 결과 -> confidence_summary.csv
     make_slide_tables.py   위 CSV 와 RMSD·Boltz 표 -> slide_tables.md
-    두 실행의 산출물을 바이트로 비교하고, 저장소에 커밋된 파일과도 대조한다.
+    두 실행의 산출물을 바이트로 비교하고, 저장소에 커밋된 파일과도 대조합니다.
 
 덮지 못하는 범위
-    rmsd_analysis.py 는 PyMOL(별도 conda 환경)에서 구조를 정렬해 RMSD 를 계산한다. 이 확인에는
-    넣지 않고, 커밋된 rmsd_pairs.csv 를 입력으로 쓴다.
-    analyze_boltz.py 의 입력(Boltz-2 실행 결과 폴더)은 용량 때문에 저장소에 없다. 커밋된
-    boltz_iptm.csv 를 입력으로 쓴다.
-    예측 자체(AlphaFold3 서버, Boltz-2 GPU 추론)는 재실행 대상이 아니다. 대신 저장소에 포함된
-    예측 결과의 sha256 을 적어 둔다.
-    그림(PNG)은 생성 시각이 바이트에 섞여 재실행마다 달라지므로 비교하지 않는다.
+    rmsd_analysis.py 는 PyMOL(별도 conda 환경)에서 구조를 정렬해 RMSD 를 계산합니다. 이 확인에는
+    넣지 않고, 커밋된 rmsd_pairs.csv 를 입력으로 씁니다.
+    analyze_boltz.py 의 입력(Boltz-2 실행 결과 폴더)은 용량 때문에 저장소에 없습니다. 커밋된
+    boltz_iptm.csv 를 입력으로 씁니다.
+    예측 자체(AlphaFold3 서버, Boltz-2 GPU 추론)는 재실행 대상이 아닙니다. 대신 저장소에 포함된
+    예측 결과의 sha256 을 적어 둡니다.
+    그림(PNG)은 생성 시각이 바이트에 섞여 재실행마다 달라지므로 비교하지 않습니다.
 """
 import argparse
 import hashlib
@@ -84,15 +84,15 @@ ROW = re.compile(r"^[A-Z]\d{2} ")
 
 
 def norm_out(text):
-    """출력에서 경로와, 역방향 시험 표의 마지막 칸을 지운다.
+    """출력에서 경로와, 역방향 시험 표의 마지막 칸을 지웁니다.
 
     경로 - 두 조건을 서로 다른 임시 폴더에서 돌리므로, 출력에 임시 경로가 섞이면 내용이
-    같아도 문자열이 달라진다.
+    같아도 문자열이 달라집니다.
 
-    마지막 칸 - selftest_mutations.py 의 "잡아낸 테스트" 칸은 실행마다 달라질 수 있다.
+    마지막 칸 - selftest_mutations.py 의 "잡아낸 테스트" 칸은 실행마다 달라질 수 있습니다.
     M01 은 고정 시드 PRNG 를 난수로 바꾸는 변경이라, 그 상태에서 어느 테스트가 먼저
-    걸리는지가 실행마다 다르다(변경 자체가 난수를 넣기 때문). 흔들리면 안 되는 것은
-    기대·관측 판정이고, 그 판정은 앞 칸들에 있다. 그래서 판정까지만 비교한다.
+    걸리는지가 실행마다 다릅니다(변경 자체가 난수를 넣기 때문). 흔들리면 안 되는 것은
+    기대·관측 판정이고, 그 판정은 앞 칸들에 있습니다. 그래서 판정까지만 비교합니다.
     """
     out = []
     for line in PATH_LIKE.sub("<경로>", text).strip().splitlines():
@@ -121,7 +121,7 @@ def without_data(bad, report):
             bad.append(f"{script} 의 판정이나 출력이 조건에 따라 달라짐 "
                        f"(종료 코드 {outs[0][0]}/{outs[1][0]}) - {where}")
         elif outs[0][0] != 0:
-            # 두 실행이 서로 같아도 검사 자체가 실패(0 아님)했다면 통과로 적으면 안 된다.
+            # 두 실행이 서로 같아도 검사 자체가 실패(0 아님)했다면 통과로 적으면 안 됩니다.
             bad.append(f"{script} 가 두 조건에서 똑같이 실패함(종료 코드 {outs[0][0]}) "
                        "- 검사가 통과하지 못하는 상태다")
         else:
@@ -180,7 +180,7 @@ def full(bad, report):
             (same if norm(c) == a[rel] else diff).append(committed)
         if diff:
             bad.append(f"커밋된 파일과 다름: {diff}"
-                       " - 커밋된 산출물이 지금 코드의 결과와 어긋난다")
+                       " - 커밋된 산출물이 지금 코드의 결과와 어긋납니다")
         else:
             report.append(f"커밋된 파일 {len(same)}개와 바이트 단위로 일치: {same}")
     finally:
@@ -192,7 +192,7 @@ def main():
     ap.add_argument("--full", action="store_true")
     ap.add_argument("--write-report", action="store_true")
     ap.add_argument("--selftest", action="store_true",
-                    help="이 검사 자체의 역방향 시험 - 일부러 고장 내고 미달이 뜨는지 본다")
+                    help="이 검사 자체의 역방향 시험 - 일부러 고장 내고 미달이 뜨는지 봅니다")
     args = ap.parse_args()
     if args.selftest:
         return selftest()
@@ -237,14 +237,14 @@ def main():
             lines += ["## 어긋난 항목", "", *[f"- {line}" for line in bad], ""]
         lines += [
             "## 덮지 못한 범위", "",
-            "- **예측 자체는 재실행 대상이 아니다.** AlphaFold3 는 외부 서버(AlphaFold Server)에서, "
+            "- **예측 자체는 재실행 대상이 아닙니다.** AlphaFold3 는 외부 서버(AlphaFold Server)에서, "
             "Boltz-2 는 GPU 추론으로 얻은 결과임. 대신 저장소에 포함된 예측 결과의 내용 해시를 "
             "위에 적어 둠.",
-            "- `src/rmsd_analysis.py` 는 PyMOL(별도 conda 환경)에서 구조를 정렬해 RMSD 를 계산한다. "
-            "이 확인에는 넣지 않고 커밋된 `rmsd_pairs.csv` 를 입력으로 쓴다.",
-            "- `src/analyze_boltz.py` 의 입력(Boltz-2 실행 결과 폴더)은 용량 때문에 저장소에 없다. "
-            "커밋된 `boltz_iptm.csv` 를 입력으로 쓴다.",
-            "- 그림(PNG)과 PyMOL 렌더링은 생성 시각·렌더러 버전이 결과에 섞여 비교하지 않는다.",
+            "- `src/rmsd_analysis.py` 는 PyMOL(별도 conda 환경)에서 구조를 정렬해 RMSD 를 계산합니다. "
+            "이 확인에는 넣지 않고 커밋된 `rmsd_pairs.csv` 를 입력으로 씁니다.",
+            "- `src/analyze_boltz.py` 의 입력(Boltz-2 실행 결과 폴더)은 용량 때문에 저장소에 없습니다. "
+            "커밋된 `boltz_iptm.csv` 를 입력으로 씁니다.",
+            "- 그림(PNG)과 PyMOL 렌더링은 생성 시각·렌더러 버전이 결과에 섞여 비교하지 않습니다.",
             "", ]
         out.write_text("\n".join(lines), encoding="utf-8")
         print(f"\n기록: {out}")
@@ -260,11 +260,11 @@ SELFTEST_SELF = "src/repro_check.py"     # 이 파일의 저장소 안 경로
 
 
 def _selftest_copy(dst):
-    """git 이 추적하는 파일만 복사한다. 데이터·가상환경·.git 은 빠진다."""
+    """git 이 추적하는 파일만 복사합니다. 데이터·가상환경·.git 은 빠집니다."""
     out = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"],
                          capture_output=True, text=True, encoding="utf-8")
     if out.returncode != 0:
-        raise RuntimeError("git ls-files 실패 - 저장소 안에서 실행해야 한다")
+        raise RuntimeError("git ls-files 실패 - 저장소 안에서 실행해야 합니다")
     for rel in [r for r in out.stdout.split(chr(0)) if r]:
         src, tgt = ROOT / rel, dst / rel
         if not src.is_file():
@@ -274,17 +274,17 @@ def _selftest_copy(dst):
 
 
 def selftest():
-    """일부러 고장 내고 이 검사가 미달을 내는지 본다.
+    """일부러 고장 내고 이 검사가 미달을 내는지 봅니다.
 
     왜 필요한지
         재실행 일치 확인이 "통과" 라고 적는 것만 봐서는 그 판정이 실제로 작동하는지
-        알 수 없다. 2026-12-06 에 대조 도구가 두 번 똑같이 실패해도 "종료 코드 1 과
-        출력 일치" 가 통과 항목으로 적히고 전체 판정이 통과(0)로 끝나는 구멍이 있었다.
-        실패를 두 번 똑같이 재현했다는 이유로 통과가 되는 셈이었다.
+        알 수 없습니다. 2026-12-06 에 대조 도구가 두 번 똑같이 실패해도 "종료 코드 1 과
+        출력 일치" 가 통과 항목으로 적히고 전체 판정이 통과(0)로 끝나는 구멍이 있었습니다.
+        실패를 두 번 똑같이 재현했다는 이유로 통과가 되는 셈이었습니다.
 
     대조(변조하지 않은 상태가 통과하는지)
-        이 스크립트를 변조 없이 돌리는 것이 곧 대조이고, CI 가 그 실행을 이미 한다.
-        그래서 여기서는 변조한 쪽만 돌린다. 둘을 같이 봐야 "변조를 잡는다" 가 성립한다.
+        이 스크립트를 변조 없이 돌리는 것이 곧 대조이고, CI 가 그 실행을 이미 합니다.
+        그래서 여기서는 변조한 쪽만 돌립니다. 둘을 같이 봐야 "변조를 잡습니다" 가 성립합니다.
     """
     cases = [
         ("S01 대조 도구가 0 이 아닌 코드로 끝남",
@@ -305,11 +305,11 @@ def selftest():
             if not target.is_file():
                 results.append((name, False, f"대조 도구를 찾지 못함: {SELFTEST_CHECKER}"))
                 continue
-            # 대조 도구를 짧은 대체본으로 통째로 바꾼다. 앞에 끼우는 방식은 쓰지 않는다 -
+            # 대조 도구를 짧은 대체본으로 통째로 바꿉니다. 앞에 끼우는 방식은 쓰지 않습니다 -
             # 대상 파일에 from __future__ 가 있으면 "맨 앞에 와야 한다" 는 SyntaxError 가
-            # 나고, 그러면 의도한 분기가 아니라 '종료 코드 0 아님' 분기로 떨어진다
-            # (marswalk/pipeline_selftest.py 20행에서 실제로 그렇게 됐다). 여기서 보는 것은
-            # 대조 도구의 내용이 아니라 종료 코드와 출력이므로 대체본으로 충분하다.
+            # 나고, 그러면 의도한 분기가 아니라 '종료 코드 0 아님' 분기로 떨어집니다
+            # (marswalk/pipeline_selftest.py 20행에서 실제로 그렇게 됐습니다). 여기서 보는 것은
+            # 대조 도구의 내용이 아니라 종료 코드와 출력이므로 대체본으로 충분합니다.
             target.write_text(chr(10).join(inject) + chr(10), encoding="utf-8")
             env = dict(os.environ)
             env["PYTHONHASHSEED"] = "0"
@@ -326,7 +326,7 @@ def selftest():
             shutil.rmtree(d, ignore_errors=True)
 
     print("=== 재실행 일치 검사의 역방향 시험 ===")
-    print("변조한 사본에서 미달(종료 코드 0 아님)이 떠야 통과다.")
+    print("변조한 사본에서 미달(종료 코드 0 아님)이 떠야 통과입니다.")
     print("")
     for name, ok, why in results:
         mark = "잡아냄" if ok else "놓침"

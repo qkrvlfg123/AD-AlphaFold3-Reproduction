@@ -1,20 +1,20 @@
-"""모델 쌍별 RMSD를 전부 계산해 CSV로 낸다. (PyMOL 환경에서 실행)
+"""모델 쌍별 RMSD를 전부 계산해 CSV로 냅니다. (PyMOL 환경에서 실행)
 
-AF Server는 job당 모델 5개를 준다. 이걸 이용해 두 가지를 잰다.
+AF Server는 job당 모델 5개를 줍니다. 이걸 이용해 두 가지를 잽니다.
 
   노이즈(noise)  : 같은 서열끼리의 모델 쌍  WT-WT 10쌍, MUT-MUT 10쌍
   신호(signal)   : 다른 서열끼리의 모델 쌍  WT-MUT 25쌍
 
-같은 서열인데도 모델마다 구조가 조금씩 다르다. 그 차이가 "노이즈 바닥"이고,
-변이 때문에 생긴 차이(신호)가 그 바닥을 넘는지 보면 된다.
+같은 서열인데도 모델마다 구조가 조금씩 다릅니다. 그 차이가 "노이즈 바닥"이고,
+변이 때문에 생긴 차이(신호)가 그 바닥을 넘는지 보면 됩니다.
 
-⚠️ 이 분석은 논문에 없다. 논문은 WT 1개 vs 변이체 1개를 겹쳐 보기만 했다.
-   다만 추가 예측 없이 이미 받은 결과 30개만으로 계산하므로 비용은 0이다.
+⚠️ 이 분석은 논문에 없습니다. 논문은 WT 1개 vs 변이체 1개를 겹쳐 보기만 했습니다.
+   다만 추가 예측 없이 이미 받은 결과 30개만으로 계산하므로 비용은 0입니다.
 
 정렬 방식
-  · 전장에는 흐물흐물한 꼬리가 있어 그걸 포함해 맞추면 도메인이 어긋난다.
-  · 그래서 Ig 도메인 CA로 정렬한 뒤, 그 상태에서 RMSD를 잰다.
-  · local RMSD는 정렬을 다시 하지 않는다. 다시 맞추면 국소 차이가 정의상 0이 된다.
+  · 전장에는 흐물흐물한 꼬리가 있어 그걸 포함해 맞추면 도메인이 어긋납니다.
+  · 그래서 Ig 도메인 CA로 정렬한 뒤, 그 상태에서 RMSD를 잽니다.
+  · local RMSD는 정렬을 다시 하지 않습니다. 다시 맞추면 국소 차이가 정의상 0이 됩니다.
 
 실행: conda run -n pymol python src/rmsd_analysis.py
 출력: results/rmsd_pairs.csv
@@ -33,7 +33,7 @@ from sequences import TARGETS  # noqa: E402
 
 from pymol import cmd  # noqa: E402
 
-# AF Server 원본 폴더(folds_*)는 저장소에 넣지 않는다. 없으면 저장소의 정리본(data/alphafold3)을 읽는다.
+# AF Server 원본 폴더(folds_*)는 저장소에 넣지 않습니다. 없으면 저장소의 정리본(data/alphafold3)을 읽습니다.
 FOLDS = sorted(ROOT.glob("folds_*"), reverse=True) or [ROOT / "data" / "alphafold3"]
 N_MODELS = 5
 LOCAL_CUTOFF = 8.0
@@ -45,7 +45,7 @@ def cif(job: str, model: int) -> Path:
 
 def rmsd(cif_a: Path, cif_b: Path, domain: tuple[int, int], pos: int) -> tuple[float, float]:
     """도메인 정렬 후 (도메인 RMSD, 변이부위 국소 RMSD)."""
-    # ⚠️ 객체 이름을 "A"/"B"로 두면 체인 ID A와 충돌해 align이 실패한다.
+    # ⚠️ 객체 이름을 "A"/"B"로 두면 체인 ID A와 충돌해 align이 실패합니다.
     cmd.reinitialize()
     cmd.load(str(cif_a), "ref")
     cmd.load(str(cif_b), "mob")
@@ -54,7 +54,7 @@ def rmsd(cif_a: Path, cif_b: Path, domain: tuple[int, int], pos: int) -> tuple[f
     sel = f"resi {d0}-{d1} and name CA and polymer"
     dom = cmd.align(f"mob and {sel}", f"ref and {sel}", cycles=0)[0]
 
-    # 정렬을 유지한 채 변이부위 주변만 다시 잰다 (재정렬 금지)
+    # 정렬을 유지한 채 변이부위 주변만 다시 잽니다 (재정렬 금지)
     cmd.select("loc", f"ref and byres (polymer within {LOCAL_CUTOFF} of "
                       f"(ref and resi {pos})) and name CA")
     ids = sorted({at.resi for at in cmd.get_model("loc").atom}, key=int)
@@ -68,7 +68,7 @@ def rmsd(cif_a: Path, cif_b: Path, domain: tuple[int, int], pos: int) -> tuple[f
 
 def main() -> int:
     if not FOLDS:
-        print("folds_* 폴더가 없다.")
+        print("folds_* 폴더가 없습니다.")
         return 1
 
     rows = []

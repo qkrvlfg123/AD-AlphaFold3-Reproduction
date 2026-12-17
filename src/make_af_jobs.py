@@ -1,10 +1,10 @@
 """AlphaFold Server 업로드용 JSON 생성기.
 
-sequences.py가 만든 매니페스트를 읽어 AF Server가 받는 JSON 배치 파일을 만든다.
-웹페이지의 [Upload JSON] 버튼으로 올리면 여러 job이 한 번에 등록된다.
+sequences.py가 만든 매니페스트를 읽어 AF Server가 받는 JSON 배치 파일을 만듭니다.
+웹페이지의 [Upload JSON] 버튼으로 올리면 여러 job이 한 번에 등록됩니다.
 
 AF Server JSON 형식 (dialect: "alphafoldserver", version: 1):
-  최상위가 리스트여야 여러 job을 한 파일에 담을 수 있다.
+  최상위가 리스트여야 여러 job을 한 파일에 담을 수 있습니다.
 
   [
     {
@@ -16,8 +16,8 @@ AF Server JSON 형식 (dialect: "alphafoldserver", version: 1):
     }
   ]
 
-⚠️ modelSeeds를 빈 리스트로 두면 서버가 랜덤 시드를 자동 배정한다.
-   우리는 노이즈 바닥 분석을 해야 하므로 시드를 명시해 기록을 남긴다.
+⚠️ modelSeeds를 빈 리스트로 두면 서버가 랜덤 시드를 자동 배정합니다.
+   우리는 노이즈 바닥 분석을 해야 하므로 시드를 명시해 기록을 남깁니다.
 
 실행:
   python3 src/make_af_jobs.py            # A안(전장) + B안(도메인), 시드 1
@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "results" / "sequences_manifest.csv"
 OUT_DIR = ROOT / "inputs" / "af_jobs"
 
-# AF Server 하루 job 한도 (2026-01 기준). 넘으면 경고만 띄운다.
+# AF Server 하루 job 한도 (2026-01 기준). 넘으면 경고만 띄웁니다.
 DAILY_JOB_LIMIT = 30
 
 
@@ -60,7 +60,7 @@ def make_job(name: str, sequence: str, seed: int) -> dict:
 
 def main(seeds: list[int]) -> int:
     if not MANIFEST.exists():
-        print("매니페스트가 없다. 먼저 실행:  python3 src/sequences.py")
+        print("매니페스트가 없습니다. 먼저 실행:  python3 src/sequences.py")
         return 1
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -78,7 +78,7 @@ def main(seeds: list[int]) -> int:
         jobs = []
         for seed in seeds:
             for r in subset:
-                # 시드가 여러 개면 job 이름에 시드를 붙여 결과를 구분한다
+                # 시드가 여러 개면 job 이름에 시드를 붙여 결과를 구분합니다
                 name = r["name"] if len(seeds) == 1 else f"{r['name']}_s{seed}"
                 jobs.append(make_job(name, read_seq(r["fasta"]), seed))
 
@@ -100,11 +100,11 @@ def main(seeds: list[int]) -> int:
     print(f"합계 job {total}개")
     if total > DAILY_JOB_LIMIT:
         print(
-            f"⚠️ 하루 한도 {DAILY_JOB_LIMIT}개를 넘는다. "
+            f"⚠️ 하루 한도 {DAILY_JOB_LIMIT}개를 넘습니다. "
             f"파일을 나눠서 며칠에 걸쳐 올릴 것."
         )
     else:
-        print(f"하루 한도 {DAILY_JOB_LIMIT}개 이내 — 한 번에 올려도 된다.")
+        print(f"하루 한도 {DAILY_JOB_LIMIT}개 이내 — 한 번에 올려도 됩니다.")
 
     print("\n올리는 법:")
     print("  1. https://alphafoldserver.com 접속")

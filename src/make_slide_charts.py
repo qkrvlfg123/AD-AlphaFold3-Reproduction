@@ -1,10 +1,10 @@
-"""슬라이드 11·13·14용 시각자료를 만든다.
+"""슬라이드 11·13·14용 시각자료를 만듭니다.
 
   figures/slide11_targets.png     — 7개 인과 단백질 중 구조 예측 가능한 3개 (표 형식)
   figures/slide13_noise.png       — 노이즈 바닥 vs 변이 신호 분포 (작은 배수 3패널)
   figures/slide14_boltz_iptm.png  — Boltz-2 결합 축 ipTM 쌍 차이 분포 (TREM2 + Aβ42)
 
-색은 카테고리 팔레트 슬롯 1·2를 쓴다 (validate_palette.js 로 확인했다는 기록. 이 스크립트는 저장소에 없다).
+색은 카테고리 팔레트 슬롯 1·2를 씁니다 (validate_palette.js 로 확인했다는 기록. 이 스크립트는 저장소에 없습니다).
   노이즈 = 파랑 #2a78d6 (배경 역할) · 신호 = 주황 #eb6834 (주목 대상)
 
 실행: python3 src/make_slide_charts.py
@@ -43,13 +43,13 @@ C_NOISE = "#2a78d6"        # 슬롯 1 파랑
 C_SIGNAL = "#eb6834"       # 슬롯 2 주황
 C_NAVY = "#1e3a5f"         # 제목 색
 
-# 한글 폰트 — 실행 환경에 있는 것을 고른다.
-# macOS(AppleGothic) 하드코딩이었으나 Windows/Linux 에서 한글이 깨져 후보 목록으로 바꿨다.
+# 한글 폰트 — 실행 환경에 있는 것을 고릅니다.
+# macOS(AppleGothic) 하드코딩이었으나 Windows/Linux 에서 한글이 깨져 후보 목록으로 바꿨습니다.
 _KO_FONTS = ["AppleGothic", "Malgun Gothic", "NanumGothic", "Noto Sans KR", "Gulim"]
 _available = {f.name for f in fm.fontManager.ttflist}
 _font = next((f for f in _KO_FONTS if f in _available), "DejaVu Sans")
 if _font == "DejaVu Sans":
-    print("  ⚠️ 한글 폰트를 찾지 못했다 — 라벨이 깨질 수 있다")
+    print("  ⚠️ 한글 폰트를 찾지 못했습니다. 라벨이 깨질 수 있습니다")
 
 plt.rcParams.update({
     "font.family": _font,
@@ -85,7 +85,7 @@ def slide11() -> Path:
     ax.text(0.15, 9.0, "MR-SPI가 지목한 인과 단백질 7개 중, 구조를 예측할 수 있는 것은 3개",
             fontsize=13.5, color=C_NAVY, fontweight="bold", va="center")
     ax.text(0.15, 8.45,
-            "나머지 4개는 미스센스 변이 자체가 없어 변이형 서열을 만들 수 없다",
+            "나머지 4개는 미스센스 변이 자체가 없어 변이형 서열을 만들 수 없습니다",
             fontsize=10, color=INK_2, va="center")
 
     cols = [0.35, 2.35, 4.35, 6.6, 8.4]
@@ -117,7 +117,7 @@ def slide11() -> Path:
 
     ax.text(0.15, 0.55,
             "초록은 \"seven proteins with structural alterations\"로 기술되어 있어 "
-            "7개 모두 구조가 보고된 것처럼 읽힌다.",
+            "7개 모두 구조가 보고된 것처럼 읽힙니다.",
             fontsize=9, color=INK_2, va="center")
     ax.text(0.15, 0.15,
             "출처: Yao et al. 2024, Figure 4A · 4B · S5",
@@ -200,7 +200,7 @@ def slide13() -> Path:
              "세로선 = 중앙값 · 라벨 순열검정 단측 (전수 126분할)",
              fontsize=9, color=INK_2, ha="left")
     fig.text(0.15, 0.032,
-             "CD33은 논문이 본문 Figure 4B에 대표로 실은 사례다. "
+             "CD33은 논문이 본문 Figure 4B에 대표로 실은 사례입니다. "
              "AlphaFold Server(AF3), 전장 서열, seed 1, job당 모델 5개.",
              fontsize=8.5, color=INK_MUTED, ha="left")
 
@@ -258,15 +258,15 @@ def slide14() -> Path:
     ax.text(1.03, 0.10, f"비 {v['ratio']:.2f}×", transform=ax.transAxes, fontsize=9.5,
             color=INK_2, va="center")
 
-    fig.text(0.17, 0.93, "Boltz-2도 이 변이를 감별하지 못했다",
+    fig.text(0.17, 0.93, "Boltz-2도 이 변이를 감별하지 못했습니다",
              fontsize=13.5, color=C_NAVY, fontweight="bold", ha="left")
     fig.text(0.17, 0.855,
              f"시드 3 × 모델 5 = 조건당 {len(wt)}개 구조 · 세로선 = 중앙값 · "
              f"라벨 순열검정 단측 ({v['method']}, {v['n_perm']:,})",
              fontsize=9, color=INK_2, ha="left")
     fig.text(0.17, 0.055,
-             "복합체 예측 자체는 성공했다 (원시 ipTM 중앙값 0.85). 변이 감별력만 없다.  "
-             "비 1.0 미만 = 변이 쌍 차이가 같은 서열 쌍 차이보다도 작다.",
+             "복합체 예측 자체는 성공했습니다 (원시 ipTM 중앙값 0.85). 변이 감별력만 없습니다.  "
+             "비 1.0 미만 = 변이 쌍 차이가 같은 서열 쌍 차이보다도 작습니다.",
              fontsize=8.5, color=INK_MUTED, ha="left")
 
     out = FIG_DIR / "slide14_boltz_iptm.png"

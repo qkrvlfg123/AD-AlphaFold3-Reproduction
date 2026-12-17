@@ -1,4 +1,4 @@
-"""슬라이드에 그대로 붙여넣을 표를 만든다. (base 환경에서 실행)
+"""슬라이드에 그대로 붙여넣을 표를 만듭니다. (base 환경에서 실행)
 
 입력: results/confidence_summary.csv   (collect_confidence.py)
       results/rmsd_pairs.csv           (rmsd_analysis.py, PyMOL 환경)
@@ -33,7 +33,7 @@ BY_GENE = {t["gene"]: t for t in TARGETS}
 def load(name: str) -> list[dict]:
     p = RESULTS / name
     if not p.exists():
-        sys.exit(f"{name} 이 없다. 먼저 해당 스크립트를 실행할 것.")
+        sys.exit(f"{name} 이 없습니다. 먼저 해당 스크립트를 실행할 것.")
     return list(csv.DictReader(p.open()))
 
 
@@ -71,8 +71,8 @@ def main() -> int:
         verdict = "일치" if g == "CD33" else "대조 불가"
         A(f"| {g} | {lab} | {t['rsid']} | {rng(allp)} | {paper} | "
           f"{rng(dom, 1)} | {verdict} |")
-    A("\n논문이 pTM을 명시한 것은 CD33뿐이다(Fig 4B 캡션: *\"a score of 0.6 for both "
-      "structures\"*). PILRA와 TREM2는 논문에 수치가 없어 대조할 수 없다.")
+    A("\n논문이 pTM을 명시한 것은 CD33뿐입니다(Fig 4B 캡션: *\"a score of 0.6 for both "
+      "structures\"*). PILRA와 TREM2는 논문에 수치가 없어 대조할 수 없습니다.")
 
     # ---------------- 표 2 : 신뢰도 상세 -----------------------------------
     A("\n## 표 2. 신뢰도 상세\n")
@@ -89,7 +89,7 @@ def main() -> int:
               f"| {rng([float(r['plddt_at_mut']) for r in rs], 1)} "
               f"| {rng([float(r['fraction_disordered']) for r in rs])} |")
     A("\npTM이 0.5\\~0.6으로 낮은 것은 접힘 실패가 아니라 신호펩타이드, 막관통 구간, 세포질 "
-      "꼬리가 무질서하기 때문이다(무질서 비율 0.41\\~0.61). 변이가 있는 Ig 도메인의 pLDDT는 "
+      "꼬리가 무질서하기 때문입니다(무질서 비율 0.41\\~0.61). 변이가 있는 Ig 도메인의 pLDDT는 "
       "TREM2 R62H 모델 하나(83.1)를 빼면 93\\~98.")
 
     # ---------------- 표 3 : 노이즈 바닥 vs 신호 ---------------------------
@@ -114,7 +114,7 @@ def main() -> int:
     A("- 음성 대조군: 같은 서열의 서로 다른 모델 쌍 (WT-WT 10쌍 + 변이형-변이형 10쌍)")
     A("- 처리군: WT 모델 5개 × 변이형 모델 5개 = 25쌍")
     A("- 검정: 라벨 순열검정, 단측(처리군 > 음성 대조군), 유의수준 0.05")
-    A("  - 쌍은 서로 독립이 아니다(같은 구조가 여러 쌍에 재사용된다). Mann-Whitney의 p는 "
+    A("  - 쌍은 서로 독립이 아닙니다(같은 구조가 여러 쌍에 재사용됩니다). Mann-Whitney의 p는 "
       "과소평가되므로 라벨을 뒤섞은 경험 분포로 교정한다")
     A(f"  - 조건당 모델 5개이면 전수 분할이 {next(iter(verdicts.values()))[4]['n_perm']}개. "
       f"도달 가능한 최소 p는 1/{next(iter(verdicts.values()))[4]['n_perm']} = "
@@ -122,15 +122,15 @@ def main() -> int:
     A("- k = 모델 5개 (AF Server가 job당 자동 생성하는 diffusion sample). "
       "추가 예측 없이 기존 결과만 사용")
     A("- 음성 대조군은 한 작업(시드 1) 안의 모델 5개 사이 변동. "
-      "작업 간, 시드 간 변동은 들어 있지 않다")
+      "작업 간, 시드 간 변동은 들어 있지 않습니다")
 
     n_sep = sum(1 for v in verdicts.values() if v[3])
-    A(f"\n결과: {len(GENES)}개 중 {n_sep}개에서 처리군이 음성 대조군을 넘었다. "
-      "TREM2는 국소 지표에서만 넘고 도메인 전체 RMSD로는 넘지 않았다(상위 README 결과 2절).")
+    A(f"\n결과: {len(GENES)}개 중 {n_sep}개에서 처리군이 음성 대조군을 넘었습니다. "
+      "TREM2는 국소 지표에서만 넘고 도메인 전체 RMSD로는 넘지 않았습니다(상위 README 결과 2절).")
     if n_sep < len(GENES):
         nots = [g for g in GENES if not verdicts[g][3]]
         A(f"{', '.join(nots)}에서는 변이로 인한 구조 차이가 "
-          f"모델 자체의 변동과 통계적으로 구분되지 않았다.")
+          f"모델 자체의 변동과 통계적으로 구분되지 않았습니다.")
 
     path = RESULTS / "slide_tables.md"
     path.write_text("\n".join(out) + "\n", encoding="utf-8")

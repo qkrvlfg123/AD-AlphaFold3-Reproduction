@@ -91,22 +91,22 @@ td.n,th.n{text-align:right}
 <!-- ═══ S2 · 존재 근거 ═══ -->
 <section class="slide">
   <div class="sh"><span class="no">01</span><h2>서비스 존재 근거</h2>
-    <span class="sub">기존 신뢰도 지표는 변이 감별력을 보장하지 않는다</span></div>
+    <span class="sub">기존 신뢰도 지표는 변이 감별력을 보장하지 않습니다</span></div>
   <div class="sb" style="flex-direction:column;gap:18px">
     <div class="two">
       <div>
         <h3 style="font-size:12px;font-weight:700;color:var(--muted);letter-spacing:1px;margin-bottom:10px">문제</h3>
         <p style="font-size:13.5px;line-height:1.75;color:var(--ink)">
           구조 예측 모델은 야생형과 변이형에 대해 각각 구조를 산출하지만,
-          확률적 생성 모델의 특성상 <b>동일 서열에 대해서도 비결정적 출력</b>을 낸다.<br>
-          따라서 관측된 구조 편차가 <b>변이에 기인한 것인지 모델 재현 변동성인지 구분되지 않는다.</b></p>
+          확률적 생성 모델의 특성상 <b>동일 서열에 대해서도 비결정적 출력</b>을 냅니다.<br>
+          따라서 관측된 구조 편차가 <b>변이에 기인한 것인지 모델 재현 변동성인지 구분되지 않습니다.</b></p>
         <div class="warn" style="margin-top:14px"><b>실측 근거</b> — 동료심사를 거쳐 게재된 논문이
           본문 Figure 4B 에 CD33 R69G 의 구조 변화를 대표 사례로 제시했으나,
-          동일 조건 재현 결과 <b>p = 0.54</b> 로 귀무가설 기각에 실패했다.</div>
+          동일 조건 재현 결과 <b>p = 0.54</b> 로 귀무가설 기각에 실패했습니다.</div>
       </div>
       <div>
         <h3 style="font-size:12px;font-weight:700;color:var(--muted);letter-spacing:1px;margin-bottom:10px">
-          고신뢰 조건에서도 변이가 검출되지 않는다</h3>
+          고신뢰 조건에서도 변이가 검출되지 않습니다</h3>
         <table>
           <tr><th>사례</th><th>모델 보고 신뢰도</th><th>변이 감별</th></tr>
           <tr><td><b>CD33 R69G</b></td><td class="mono">도메인 pLDDT 97.3<br>pTM 0.60</td>
@@ -115,15 +115,15 @@ td.n,th.n{text-align:right}
               <td><span class="badge ns">변동성 내 · p 0.30</span></td></tr>
         </table>
         <p style="font-size:12px;color:var(--ink2);margin-top:11px;line-height:1.7">
-          pLDDT 97 은 해당 위치 구조에 대한 확신을 의미할 뿐 <b>변이 반영을 의미하지 않는다.</b>
+          pLDDT 97 은 해당 위치 구조에 대한 확신을 의미할 뿐 <b>변이 반영을 의미하지 않습니다.</b>
           그럼에도 현행 도구(AlphaFold Server · Boltz-2 · AlphaMissense · FoldX) 중
-          변이 감별력을 별도로 보고하는 것은 없다.</p>
+          변이 감별력을 별도로 보고하는 것은 없습니다.</p>
       </div>
     </div>
     <div class="note"><b>선행 연구</b> —
-      Buel &amp; Walters (2022) <i>Nat Struct Mol Biol</i>: AlphaFold2 는 구조 붕괴 변이 DB 로 학습되지 않아 야생형·상동 서열 기반으로 예측한다 ·
+      Buel &amp; Walters (2022) <i>Nat Struct Mol Biol</i>: AlphaFold2 는 구조 붕괴 변이 DB 로 학습되지 않아 야생형·상동 서열 기반으로 예측합니다 ·
       Bret et al. (2026) <i>J Chem Inf Model</i>: Boltz-2 affinity 의 결합부위 변이 둔감성.
-      <b>두 문헌 모두 한계를 지적했을 뿐 정량 기준은 제시하지 않았다.</b></div>
+      <b>두 문헌 모두 한계를 지적했을 뿐 정량 기준은 제시하지 않았습니다.</b></div>
   </div>
   <div class="sf">BlindSpot · 서비스 슬라이드</div>
 </section>
@@ -160,7 +160,7 @@ td.n,th.n{text-align:right}
         <table>
           <tr><th style="width:26%">항목</th><th>내용</th></tr>
           <tr><td>귀무가설 H₀</td><td>야생형–변이형 편차 = 동일 조건 반복 예측의 변동</td></tr>
-          <tr><td>대립가설 H₁</td><td>변이형 편차가 재현 변동성을 초과한다</td></tr>
+          <tr><td>대립가설 H₁</td><td>변이형 편차가 재현 변동성을 초과합니다</td></tr>
           <tr><td><b>음성 대조군</b></td><td><b>동일 서열의 모델 쌍</b> — 변이가 없으므로 관측 편차는 전부 모델 변동</td></tr>
           <tr><td>검정</td><td>Mann–Whitney U · α = 0.05</td></tr>
           <tr><td>통제 변수</td><td>동일 도구 · 동일 구간 · 시드 고정 · 동일 샘플 수</td></tr>
@@ -177,7 +177,7 @@ td.n,th.n{text-align:right}
           <tr><td>구조 예측 실행</td><td class="n" style="color:var(--muted)">미구현 · GPU</td></tr>
         </table>
         <div class="note" style="margin-top:12px"><b>서비스 경계</b> — 변이의 병원성·기능 변화·손상 부위를
-          판정하지 않는다. <b>예측값의 증거 사용 적합성만 판정</b>하는 선별(triage) 도구다.</div>
+          판정하지 않습니다. <b>예측값의 증거 사용 적합성만 판정</b>하는 선별(triage) 도구입니다.</div>
       </div>
     </div>
   </div>
@@ -200,7 +200,7 @@ td.n,th.n{text-align:right}
       <li><b>해석 시 유의사항</b><span class="d">서비스 경계를 상시 노출. 방법론 화면으로 연결</span></li>
     </ol>
     <div class="note"><b>설계 의도</b> — 논거와 한계는 방법론 화면으로 분리하고,
-      홈은 가치 제안과 진입 동선만 남겨 워크플로우 중심으로 구성했다.</div></div>
+      홈은 가치 제안과 진입 동선만 남겨 워크플로우 중심으로 구성했습니다.</div></div>
   </div>
   <div class="sf">BlindSpot · 서비스 슬라이드</div>
 </section>
@@ -220,8 +220,8 @@ td.n,th.n{text-align:right}
       <li><b>직접 예측 워크플로우</b><span class="d">파일 내려받기 → AF Server 예측 → 결과 ZIP 업로드</span></li>
     </ol>
     <div class="warn"><b>검증 사례</b> — PILRA 에 <span class="mono">G78R</span> 입력 시
-      정본 서열 78번이 이미 Arg 이므로 차단되고 <span class="mono">R78G</span> 를 제시한다.
-      본 재현에서 실제로 이 오류를 사전 차단한 로직을 이식했다.</div></div>
+      정본 서열 78번이 이미 Arg 이므로 차단되고 <span class="mono">R78G</span> 를 제시합니다.
+      본 재현에서 실제로 이 오류를 사전 차단한 로직을 이식했습니다.</div></div>
   </div>
   <div class="sf">BlindSpot · 서비스 슬라이드</div>
 </section>
@@ -240,8 +240,8 @@ td.n,th.n{text-align:right}
       <li><b>분포 도표</b><span class="d">두 군의 분포를 동일 축에 표시. 겹침 여부를 직관적으로 제시</span></li>
       <li><b>측정 조건</b><span class="d">모델 · 구간 · 시드 · 정렬 범위 · 컷오프 — 재현 가능하도록 전량 표기</span></li>
     </ol>
-    <div class="note"><b>실시간 계산</b> — 통계량은 하드코딩되어 있지 않다.
-      원자료 CSV(구조 편차 135쌍)를 브라우저가 직접 읽어 Mann–Whitney U 를 계산한다.</div></div>
+    <div class="note"><b>실시간 계산</b> — 통계량은 하드코딩되어 있지 않습니다.
+      원자료 CSV(구조 편차 135쌍)를 브라우저가 직접 읽어 Mann–Whitney U 를 계산합니다.</div></div>
   </div>
   <div class="sf">BlindSpot · 서비스 슬라이드</div>
 </section>
@@ -259,11 +259,11 @@ td.n,th.n{text-align:right}
       <li><b>지표 정의 고지</b><span class="d">ipTM 은 결합 자유에너지가 아닌 인터페이스 신뢰도 지표</span></li>
     </ol>
     <div class="warn"><b>범위 한정</b> — Boltz-2 affinity head 는 small-molecule 전용이며
-      펩타이드(Aβ42)에 적용되지 않는다. 따라서 <b>결합 친화도 수치는 산출하지 않으며</b>
-      인터페이스 예측 신뢰도만 비교한다.</div>
+      펩타이드(Aβ42)에 적용되지 않습니다. 따라서 <b>결합 친화도 수치는 산출하지 않으며</b>
+      인터페이스 예측 신뢰도만 비교합니다.</div>
     <div class="note" style="margin-top:12px"><b>문헌 대조</b> — Zhao et al. (2018) <i>Neuron</i> ·
-      Zhong et al. (2018) 은 R62H 가 Aβ 결합을 감소시킨다고 보고하나 본 모델은 감별하지 못했다.
-      실험적 접근이 요구되는 사례로 분류된다.</div></div>
+      Zhong et al. (2018) 은 R62H 가 Aβ 결합을 감소시킨다고 보고하나 본 모델은 감별하지 못했습니다.
+      실험적 접근이 요구되는 사례로 분류됩니다.</div></div>
   </div>
   <div class="sf">BlindSpot · 서비스 슬라이드</div>
 </section>
@@ -281,11 +281,11 @@ td.n,th.n{text-align:right}
     <h3 style="margin-top:16px">방법론 화면</h3>
     <p style="font-size:12.5px;color:var(--ink2);line-height:1.7">
       검정 설계(H₀/H₁ · 음성 대조군 · 통제 변수), 존재 근거, 서비스 범위표,
-      한계 4항을 별도 화면으로 분리했다. 홈에서 과도한 설명을 덜어내되
-      근거는 한 번의 클릭으로 접근 가능하도록 구성했다.</p>
+      한계 4항을 별도 화면으로 분리했습니다. 홈에서 과도한 설명을 덜어내되
+      근거는 한 번의 클릭으로 접근 가능하도록 구성했습니다.</p>
     <div class="note"><b>오독 방지</b> — 산출되는 정렬은 <b>증거 사용 가능성 순위이며
-      생물학적 중요도 순위가 아니다.</b> CD33 R69G 는 원논문이 AD 위험 증가로 지목한 변이이나
-      본 지표에서는 최하위다.</div></div>
+      생물학적 중요도 순위가 아닙니다.</b> CD33 R69G 는 원논문이 AD 위험 증가로 지목한 변이이나
+      본 지표에서는 최하위입니다.</div></div>
   </div>
   <div class="sf">BlindSpot · 서비스 슬라이드</div>
 </section>
@@ -358,7 +358,7 @@ if(i!==null){document.querySelectorAll('.slide').forEach((s,k)=>{
 
       <div class="note" style="margin-top:14px"><b>라이선스 설계</b> —
         AlphaFold Server 는 비영리 한정이므로, 상업 전개 시 <b>MIT 인 Boltz-2 단독 구성</b>으로
-        전환 가능하도록 예측 단계를 모델 교체 가능한 구조로 설계했다.</div>
+        전환 가능하도록 예측 단계를 모델 교체 가능한 구조로 설계했습니다.</div>
     </div>
   </div>
   <div class="sf">BlindSpot · 서비스 슬라이드</div>

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""보고서용 그림 7장을 results/ 의 CSV 에서 다시 계산해 SVG 로 그린다.
+"""보고서용 그림 7장을 results/ 의 CSV 에서 다시 계산해 SVG 로 그립니다.
 
   figures/fig01_검정설계.svg      — 음성 대조군 쌍 20개와 처리군 쌍 25개가 어떻게 생기는지
   figures/fig02_구조축분포.svg    — 단백질 3개의 국소 RMSD 분포 (음성 대조군 vs 처리군)
@@ -9,11 +9,11 @@
   figures/fig06_p값.svg           — 검정 5개의 p 와 alpha, Bonferroni 기준, 도달 가능한 최소값
   figures/fig07_신뢰도.svg        — pTM 과 pLDDT 의 모델 5개 범위
 
-표준 라이브러리만 쓴다. 수치는 src/detectability.py 로 다시 계산한 값이며
-그림에 적힌 숫자는 src/check_figure_numbers.py 가 같은 CSV 로 대조한다.
+표준 라이브러리만 씁니다. 수치는 src/detectability.py 로 다시 계산한 값이며
+그림에 적힌 숫자는 src/check_figure_numbers.py 가 같은 CSV 로 대조합니다.
 
-난수·시각·경로를 쓰지 않으므로 다시 실행하면 같은 바이트가 나온다.
-점이 겹칠 때 위아래로 미는 순서도 값 정렬만으로 정한다 (난수 jitter 를 쓰지 않는다).
+난수·시각·경로를 쓰지 않으므로 다시 실행하면 같은 바이트가 나옵니다.
+점이 겹칠 때 위아래로 미는 순서도 값 정렬만으로 정합니다 (난수 jitter 를 쓰지 않습니다).
 
 실행: python src/make_report_figures.py
 """
@@ -53,7 +53,7 @@ def num(v: float) -> str:
 
 
 def pfmt(p: float) -> str:
-    """p 표기는 README 결과 표와 같은 자릿수를 쓴다."""
+    """p 표기는 README 결과 표와 같은 자릿수를 씁니다."""
     return "%.4f" % p if p < 0.01 else "%.2f" % p
 
 
@@ -96,7 +96,7 @@ def write_svg(name: str, w: int, h: int, body: list[str]) -> Path:
 
 
 def swarm(vals, x_of, y0, step=7.0, binw=7.0):
-    """x 가 가까운 점을 위아래로 번갈아 밀어 겹침을 줄인다. 값 정렬만으로 자리를 정한다."""
+    """x 가 가까운 점을 위아래로 번갈아 밀어 겹침을 줄입니다. 값 정렬만으로 자리를 정합니다."""
     seen: dict[int, int] = {}
     pts = []
     for v in sorted(vals):
@@ -110,7 +110,7 @@ def swarm(vals, x_of, y0, step=7.0, binw=7.0):
 
 
 def load() -> dict:
-    """결과 CSV 를 읽어 검정값을 다시 계산한다."""
+    """결과 CSV 를 읽어 검정값을 다시 계산합니다."""
     rows = list(csv.DictReader((RESULTS / "rmsd_pairs.csv").open(encoding="utf-8")))
     st = {}
     for g in GENES:
@@ -126,7 +126,7 @@ def load() -> dict:
         a = [float(r["iptm"]) for r in g if r["allele"] == a_lab]
         b = [float(r["iptm"]) for r in g if r["allele"] == b_lab]
         if not a or not b:
-            sys.exit("boltz_iptm.csv 에 %s %s/%s 가 없다" % (gene, a_lab, b_lab))
+            sys.exit("boltz_iptm.csv 에 %s %s/%s 가 없습니다" % (gene, a_lab, b_lab))
         bd[gene] = verdict_from_scalars(a, b)
         bd[gene]["na"], bd[gene]["nb"] = len(a), len(b)
         bd[gene]["med_a"], bd[gene]["med_b"] = median(a), median(b)
@@ -137,15 +137,15 @@ def load() -> dict:
 
 # ──────────────────────────────────────────────────────────── 그림 1
 def fig01_design() -> Path:
-    """쌍이 어떻게 생기는지. 숫자 20·25·126 은 설계에서 따라 나오는 값이다.
+    """쌍이 어떻게 생기는지. 숫자 20·25·126 은 설계에서 따라 나오는 값입니다.
 
-    같은 군 안의 쌍은 바깥쪽 호로 그린다. 직선으로 그리면 한 세로줄에 겹쳐
-    10개가 1개로 보인다.
+    같은 군 안의 쌍은 바깥쪽 호로 그립니다. 직선으로 그리면 한 세로줄에 겹쳐
+    10개가 1개로 보입니다.
     """
     W, H = 920, 430
     b = [T(24, 34, "그림 1. 음성 대조군 쌍과 처리군 쌍의 구성", 15, weight="700"),
          T(24, 56, "같은 서열을 5번 예측한 모델끼리의 거리를 '모델 진동'으로 두고, "
-                   "야생형 × 변이형 거리와 견준다.", 11.5, fill=SUB)]
+                   "야생형 × 변이형 거리와 견줍니다.", 11.5, fill=SUB)]
     xw, xm, y0, dy = 340, 600, 128, 40
     wt = [(xw, y0 + i * dy) for i in range(5)]
     mu = [(xm, y0 + i * dy) for i in range(5)]
@@ -178,25 +178,25 @@ def fig01_design() -> Path:
           T(732, 164, "조건 간의 쌍", 11, fill=SUB),
           T(732, 188, "5 × 5 = 25쌍", 13, weight="700"),
           T(732, 214, "변이 효과와 진동이", 10, fill=SUB),
-          T(732, 230, "섞여 있다", 10, fill=SUB),
+          T(732, 230, "섞여 있습니다", 10, fill=SUB),
           R(24, 336, 872, 76, PANEL, GRID, 4),
           T(40, 362, "통계량 = median(처리군) − median(음성 대조군)", 12.5, weight="700"),
-          T(40, 388, "라벨 10개를 뒤섞은 분할을 전수 열거해 p 를 얻는다. "
+          T(40, 388, "라벨 10개를 뒤섞은 분할을 전수 열거해 p 를 얻습니다. "
                      "0번을 한쪽에 고정하면 분할은 126가지이므로 "
-                     "도달 가능한 최소 p 는 1/126 = 0.0079 다.", 11, fill=SUB)]
+                     "도달 가능한 최소 p 는 1/126 = 0.0079입니다.", 11, fill=SUB)]
     return write_svg("fig01_검정설계.svg", W, H, b)
 
 
 # ──────────────────────────────────────────────────────────── 그림 2
 def fig02_structure(d: dict) -> Path:
-    """국소 RMSD 분포. 세 단백질을 같은 x 축에 두어 바로 견줄 수 있게 했다."""
+    """국소 RMSD 분포. 세 단백질을 같은 x 축에 두어 바로 견줄 수 있게 했습니다."""
     W, H = 920, 470
     x0, x1 = 196, 790
     vmax = 1.30
     xf = lambda v: x0 + min(v, vmax) / vmax * (x1 - x0)
     b = [T(24, 34, "그림 2. 변이 잔기 8 Å 이내 Cα 국소 RMSD 분포", 15, weight="700"),
-         T(24, 56, "점 하나가 구조 쌍 하나다. 마름모는 중앙값. 같은 x 축이므로 "
-                   "단백질 사이의 크기도 견줄 수 있다.", 11.5, fill=SUB)]
+         T(24, 56, "점 하나가 구조 쌍 하나입니다. 마름모는 중앙값. 같은 x 축이므로 "
+                   "단백질 사이의 크기도 견줄 수 있습니다.", 11.5, fill=SUB)]
     top = 96
     for gi, g in enumerate(GENES):
         v = d["st"][(g, "rmsd_local8A")]
@@ -228,14 +228,14 @@ def fig02_structure(d: dict) -> Path:
 
 # ──────────────────────────────────────────────────────────── 그림 3
 def fig03_metric(d: dict) -> Path:
-    """국소 지표와 도메인 지표의 비. 1.0 선 오른쪽에 있어야 처리군이 더 크다."""
+    """국소 지표와 도메인 지표의 비. 1.0 선 오른쪽에 있어야 처리군이 더 큽니다."""
     W, H = 920, 430
     x0, x1 = 250, 810
     lo, hi = 0.5, 12.0
     xf = lambda v: x0 + (math.log10(v) - math.log10(lo)) / (math.log10(hi) - math.log10(lo)) * (x1 - x0)
     b = [T(24, 34, "그림 3. 처리군 / 음성 대조군 중앙값 비 — 지표를 바꿀 때", 15, weight="700"),
          T(24, 56, "가로축은 로그. 1.0 선 왼쪽은 변이 쌍의 차이가 같은 서열 쌍의 차이보다 "
-                   "작다는 뜻이다.", 11.5, fill=SUB)]
+                   "작다는 뜻입니다.", 11.5, fill=SUB)]
     one = xf(1.0)
     b += [L(one, 86, one, 330, INK, 1.4, 0.8, "4 3"), T(one, 80, "1.0", 10.5, "middle", "700", INK)]
     for gi, g in enumerate(GENES):
@@ -254,17 +254,17 @@ def fig03_metric(d: dict) -> Path:
         tx = xf(t)
         b += [L(tx, 330, tx, 335, GRID, 1), T(tx, 349, "%g×" % t, 10, "middle", fill=SUB)]
     b += [R(24, 366, 872, 48, PANEL, GRID, 4),
-          T(40, 395, "TREM2 는 국소 1.53× 에서 도메인 0.90× 로 1.0 선을 넘어온다. "
-                     "지표를 미리 정했다는 전제에서만 기각이 성립한다.", 11.5, fill=SUB)]
+          T(40, 395, "TREM2 는 국소 1.53× 에서 도메인 0.90× 로 1.0 선을 넘어옵니다. "
+                     "지표를 미리 정했다는 전제에서만 기각이 성립합니다.", 11.5, fill=SUB)]
     return write_svg("fig03_지표비교.svg", W, H, b)
 
 
 # ──────────────────────────────────────────────────────────── 그림 4
 def fig04_binding(d: dict) -> Path:
-    """ipTM 은 구조당 스칼라이므로 쌍 차이 |ipTM_i − ipTM_j| 로 바꿔 구조 축과 같은 검정에 넣는다.
+    """ipTM 은 구조당 스칼라이므로 쌍 차이 |ipTM_i − ipTM_j| 로 바꿔 구조 축과 같은 검정에 넣습니다.
 
-    쌍이 210·225개라 점으로 찍으면 서로 가려진다. 그래서 0.02 폭으로 묶은 막대로 그리고,
-    쌍 수가 다른 두 군(210 vs 225, 90 vs 100)을 견줄 수 있도록 비율로 환산했다.
+    쌍이 210·225개라 점으로 찍으면 서로 가려집니다. 그래서 0.02 폭으로 묶은 막대로 그리고,
+    쌍 수가 다른 두 군(210 vs 225, 90 vs 100)을 견줄 수 있도록 비율로 환산했습니다.
     """
     W, H = 920, 512
     x0, x1 = 196, 800
@@ -284,7 +284,7 @@ def fig04_binding(d: dict) -> Path:
 
     b = [T(24, 34, "그림 4. 결합 축 ipTM 쌍 차이 분포", 15, weight="700"),
          T(24, 56, "세로는 그 군의 쌍 중 몇 %가 그 구간에 들어가는지. 두 복합체 모두 처리군 "
-                   "중앙값이 음성 대조군 중앙값보다 작다.", 11.5, fill=SUB)]
+                   "중앙값이 음성 대조군 중앙값보다 작습니다.", 11.5, fill=SUB)]
     top = 100
     for ci, (gene, a_lab, b_lab, label) in enumerate(COMPLEXES):
         v = d["bd"][gene]
@@ -298,7 +298,7 @@ def fig04_binding(d: dict) -> Path:
                                                            b_lab, v["nb"]), 10.5, fill=SUB),
               T(40, base - 14, "비 %.2f×" % v["ratio"], 11, fill=SUB),
               T(40, base + 8, "p = %s" % pfmt(v["p"]), 11, fill=SUB),
-              T(40, base + 30, "구분 안 된다" if not v["det"] else "H0 기각", 11,
+              T(40, base + 30, "구분 안 됩니다" if not v["det"] else "H0 기각", 11,
                 weight="700", fill=NO if not v["det"] else OK),
               T(x1 + 12, base - 44, "음성 대조군 %d쌍" % len(v["noise"]), 10, fill=NOISE),
               T(x1 + 12, base + 54, "처리군 %d쌍" % len(v["signal"]), 10, fill=SIG)]
@@ -327,11 +327,11 @@ def fig04_binding(d: dict) -> Path:
 
 # ──────────────────────────────────────────────────────────── 그림 5
 def fig05_matrix(d: dict) -> Path:
-    """두 축을 하나의 점수로 합치지 않은 이유가 이 배치에 들어 있다."""
+    """두 축을 하나의 점수로 합치지 않은 이유가 이 배치에 들어 있습니다."""
     W, H = 920, 414
     b = [T(24, 34, "그림 5. 구조 축 × 결합 축 교차 판정", 15, weight="700"),
-         T(24, 56, "측정 대상이 구조 편차와 결합 신뢰도로 달라 하나의 점수로 합치지 않았다. "
-                   "어느 축에서 막혔는지가 다음에 할 일을 가른다.", 11.5, fill=SUB)]
+         T(24, 56, "측정 대상이 구조 편차와 결합 신뢰도로 달라 하나의 점수로 합치지 않았습니다. "
+                   "어느 축에서 막혔는지가 다음에 할 일을 가릅니다.", 11.5, fill=SUB)]
     cx, cy, cw, ch = 250, 110, 320, 100
     b += [T(cx + cw / 2, cy - 14, "결합 축: 변동성 초과", 11.5, "middle", "700", SUB),
           T(cx + cw * 1.5 + 10, cy - 14, "결합 축: 변동성 내", 11.5, "middle", "700", SUB)]
@@ -357,16 +357,16 @@ def fig05_matrix(d: dict) -> Path:
             else:
                 b.append(T(x + cw / 2, y + ch / 2 + 5, "해당 사례 없음", 11.5, "middle", fill=NO))
     b += [R(24, 338, 872, 62, PANEL, GRID, 4),
-          T(40, 362, "CD33 R69G 는 결합 파트너가 시알산이라 단백질-단백질 예측 설계 범위 밖이다. "
-                     "미측정은 미감별과 다른 상태이므로 칸에 넣지 않았다.", 11, fill=SUB),
+          T(40, 362, "CD33 R69G 는 결합 파트너가 시알산이라 단백질-단백질 예측 설계 범위 밖입니다. "
+                     "미측정은 미감별과 다른 상태이므로 칸에 넣지 않았습니다.", 11, fill=SUB),
           T(40, 386, "TREM2 는 도메인 전체 지표로는 구조 축도 변동성 내이므로, "
-                     "이 칸에 확실히 놓이는 사례는 PILRA 하나다.", 11, fill=SUB)]
+                     "이 칸에 확실히 놓이는 사례는 PILRA 하나입니다.", 11, fill=SUB)]
     return write_svg("fig05_판정매트릭스.svg", W, H, b)
 
 
 # ──────────────────────────────────────────────────────────── 그림 6
 def fig06_pvalues(d: dict) -> Path:
-    """검정 5개의 p 를 한 축에 놓고 alpha·Bonferroni·도달 가능한 최소값을 같이 그린다."""
+    """검정 5개의 p 를 한 축에 놓고 alpha·Bonferroni·도달 가능한 최소값을 같이 그립니다."""
     W, H = 920, 400
     x0, x1 = 300, 800
     lo, hi = 0.005, 1.0
@@ -377,7 +377,7 @@ def fig06_pvalues(d: dict) -> Path:
               for gene, _a, _b, label in COMPLEXES]
     b = [T(24, 34, "그림 6. 검정 5개의 p 값", 15, weight="700"),
          T(24, 56, "가로축은 로그. 구조 축 3개와 결합 축 2개로 검정은 모두 5개이므로 "
-                   "Bonferroni 기준은 0.05 / 5 = 0.01 이다.", 11.5, fill=SUB)]
+                   "Bonferroni 기준은 0.05 / 5 = 0.01 입니다.", 11.5, fill=SUB)]
     for v, lab, col, ly in ((0.05, "α = 0.05", SUB, 86), (0.01, "Bonferroni 0.01", INK, 86),
                             (1 / 126, "도달 가능한 최소 1/126", NO, 296)):
         tx = xf(v)
@@ -398,16 +398,16 @@ def fig06_pvalues(d: dict) -> Path:
         tx = xf(t)
         b += [L(tx, 300, tx, 305, GRID, 1), T(tx, 319, "%g" % t, 10, "middle", fill=SUB)]
     b += [R(24, 336, 872, 46, PANEL, GRID, 4),
-          T(40, 362, "기각된 두 사례의 p 는 도달 가능한 최소값에 붙어 있다. "
-                     "그보다 작은 p 를 주장하려면 조건당 모델 5개를 늘려야 한다.", 11.5, fill=SUB)]
+          T(40, 362, "기각된 두 사례의 p 는 도달 가능한 최소값에 붙어 있습니다. "
+                     "그보다 작은 p 를 주장하려면 조건당 모델 5개를 늘려야 합니다.", 11.5, fill=SUB)]
     return write_svg("fig06_p값.svg", W, H, b)
 
 
 # ──────────────────────────────────────────────────────────── 그림 7
 def fig07_confidence(d: dict) -> Path:
-    """pTM 이 낮은 것과 변이 도메인이 또렷한 것이 같이 보여야 한다. 그래서 두 칸으로 나눴다.
+    """pTM 이 낮은 것과 변이 도메인이 또렷한 것이 같이 보여야 합니다. 그래서 두 칸으로 나눴습니다.
 
-    두 지표는 눈금이 달라(0~1 과 0~100) 한 축에 못 올린다.
+    두 지표는 눈금이 달라(0~1 과 0~100) 한 축에 못 올립니다.
     """
     W, H = 920, 430
     order = [("CD33", "WT"), ("CD33", "R69G"), ("PILRA", "WT"), ("PILRA", "R78G"),
@@ -421,7 +421,7 @@ def fig07_confidence(d: dict) -> Path:
 
     b = [T(24, 34, "그림 7. 모델 5개의 신뢰도 범위", 15, weight="700"),
          T(24, 56, "막대는 모델 5개의 최소~최대. pTM 이 0.44~0.60 으로 낮은 것은 무질서 구간 "
-                   "때문이고, 변이가 있는 Ig 도메인은 또렷하다.", 11.5, fill=SUB)]
+                   "때문이고, 변이가 있는 Ig 도메인은 또렷합니다.", 11.5, fill=SUB)]
     panels = [(118, 290, "pTM (전장)", [("ptm", SIG, "")], 0.40, 0.65, "%.2f", "%.2f", 0.05),
               (560, 250, "pLDDT", [("mean_plddt_domain", OK, "도메인 전체"),
                                    ("plddt_at_mut", SIG, "변이 부위")], 78.0, 100.0, "%.1f", "%.0f", 5.0)]
@@ -450,14 +450,14 @@ def fig07_confidence(d: dict) -> Path:
             if lab:
                 b += [R(px + ki * 110, ay + 34, 16, 7, col, "none", 2),
                       T(px + ki * 110 + 22, ay + 41, lab, 10.5, weight="700", fill=col)]
-    b.append(T(24, 410, "TREM2 R62H 의 도메인 pLDDT 최소값 83.1 은 모델 하나에서 나온 값이다. "
-                        "그 모델이 구조 축 처리군의 큰 값과 같은 모델이다.", 10.5, fill=SUB))
+    b.append(T(24, 410, "TREM2 R62H 의 도메인 pLDDT 최소값 83.1 은 모델 하나에서 나온 값입니다. "
+                        "그 모델이 구조 축 처리군의 큰 값과 같은 모델입니다.", 10.5, fill=SUB))
     return write_svg("fig07_신뢰도.svg", W, H, b)
 
 
 def main() -> int:
     if not RESULTS.is_dir():
-        print("results/ 가 없다")
+        print("results/ 가 없습니다")
         return 1
     FIG.mkdir(exist_ok=True)
     d = load()

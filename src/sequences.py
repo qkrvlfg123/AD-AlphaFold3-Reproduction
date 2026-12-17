@@ -1,18 +1,18 @@
 """AD 논문 재현용 서열 생성기.
 
-Yao et al., Cell Genomics 4:100700 (2024) 의 AlphaFold 파트 재현 입력을 만든다.
+Yao et al., Cell Genomics 4:100700 (2024) 의 AlphaFold 파트 재현 입력을 만듭니다.
 
 하는 일:
-  1. UniProt에서 CD33 / PILRA / TREM2 정본 서열을 받는다
-  2. 변이 위치의 아미노산이 실제로 기대값인지 assert로 강제 확인한다
-  3. 야생형 / 변이형 서열을 만든다
-  4. 두 가지 구간으로 저장한다
+  1. UniProt에서 CD33 / PILRA / TREM2 정본 서열을 받습니다
+  2. 변이 위치의 아미노산이 실제로 기대값인지 assert로 강제 확인합니다
+  3. 야생형 / 변이형 서열을 만듭니다
+  4. 두 가지 구간으로 저장합니다
        full : UniProt 전장  → 논문 그대로 재현 (A안, 본체)
        dom  : Ig-like V 도메인만 → 우리 개선판 (B안, 결정구조 비교용)
 
-⚠️ 논문에는 AlphaFold 방법 서술이 없다 (STAR Methods에 항목 자체가 없음).
+⚠️ 논문에는 AlphaFold 방법 서술이 없습니다 (STAR Methods에 항목 자체가 없음).
    어떤 구간을 넣었는지 명시되지 않았으므로 "전장"은 가장 자연스러운 해석이며,
-   논문의 pTM=0.6 이 전장 막단백질에 걸맞은 값이라는 정황증거가 이를 뒷받침한다.
+   논문의 pTM=0.6 이 전장 막단백질에 걸맞은 값이라는 정황증거가 이를 뒷받침합니다.
 
 실행:  python3 src/sequences.py
 출력:  inputs/seqs/*.fasta  (12개)
@@ -36,8 +36,8 @@ RESULTS_DIR = ROOT / "results"
 # ---------------------------------------------------------------------------
 # 타겟 정의
 #
-# 잔기 번호는 모두 UniProt 전구체(precursor) 번호 = dbSNP·논문과 같은 체계다.
-# 아래 값은 UniProt 서열에 직접 인덱싱해 확인했다 (2026-08-31).
+# 잔기 번호는 모두 UniProt 전구체(precursor) 번호 = dbSNP·논문과 같은 체계입니다.
+# 아래 값은 UniProt 서열에 직접 인덱싱해 확인했습니다 (2026-08-31).
 #
 # domain  : UniProt이 정의한 Ig-like V-type 도메인 경계
 # crystal : 참조 결정구조가 실제로 덮는 UniProt 구간 (RCSB 정렬 정보에서 확인)
@@ -59,24 +59,24 @@ TARGETS = [
         },
         "signal": (1, 17),
         "domain": (19, 135),        # Ig-like V-type
-        "crystal": (21, 232),       # 5IHB/5J06 — Ig V + Ig C2 두 도메인을 다 덮는다
+        "crystal": (21, 232),       # 5IHB/5J06 — Ig V + Ig C2 두 도메인을 다 덮습니다
         "construct": (19, 135),     # ← 도메인 경계 채택. 이유는 아래 NOTE 참조
         "note": (
-            "결정구조 5IHB/5J06은 21-232로 Ig 도메인 2개를 모두 포함한다. "
+            "결정구조 5IHB/5J06은 21-232로 Ig 도메인 2개를 모두 포함합니다. "
             "그 구간을 그대로 예측하면 두 도메인 사이 경첩 운동이 시드마다 흔들려 "
-            "69번 국소 신호를 덮어버린다. 그래서 V 도메인만 쓰고, "
-            "결정구조와의 비교는 겹치는 구간에서만 한다."
+            "69번 국소 신호를 덮어버립니다. 그래서 V 도메인만 쓰고, "
+            "결정구조와의 비교는 겹치는 구간에서만 합니다."
         ),
     },
     {
         "gene": "PILRA",
         "acc": "Q9UKJ1",
         "length": 303,
-        # ⚠️ 문헌은 'G78R'이라 부르지만 UniProt 정본이 이미 R이다.
-        #    rs1859788은 UniProt에 R->G 로 등재돼 있다. 만들 변이체는 78R -> 78G.
+        # ⚠️ 문헌은 'G78R'이라 부르지만 UniProt 정본이 이미 R입니다.
+        #    rs1859788은 UniProt에 R->G 로 등재돼 있습니다. 만들 변이체는 78R -> 78G.
         "pos": 78, "wt": "R", "mut": "G",
         "rsid": "rs1859788",
-        # 논문 Fig S5(a) 주석. 논문도 Arg를 기준, Gly를 변이로 적었다 → 우리 R78G 방향과 일치
+        # 논문 Fig S5(a) 주석. 논문도 Arg를 기준, Gly를 변이로 적었습니다 → 우리 R78G 방향과 일치
         "paper": {
             "snp_label": "SNP rs1859788-A>G",
             "locus": "chr7:100374211",
@@ -89,7 +89,7 @@ TARGETS = [
         "crystal": (32, 150),       # 4NFB(78R) / 3WUZ(78G) — 도메인 경계와 정확히 일치
         "construct": (32, 150),
         "note": (
-            "결정구조 구간과 도메인 경계가 정확히 일치한다. "
+            "결정구조 구간과 도메인 경계가 정확히 일치합니다. "
             "4NFB(78R) vs 3WUZ(78G)가 이 변이의 실험적 정답이므로 직접 대조 가능."
         ),
     },
@@ -112,16 +112,16 @@ TARGETS = [
         "crystal": (19, 130),       # 5UD8/5ELI 구간. 5UD7은 19-174로 더 길다
         "construct": (19, 130),     # ← 결정구조 구간 채택 (단일 도메인 + 결정화된 양옆)
         "note": (
-            "5UD8(R47H)/5ELI가 19-130을 덮는다. 단일 Ig 도메인이라 이 구간을 그대로 써도 "
-            "경첩 문제가 없고, 5UD7(WT) vs 5UD8(R47H)을 점돌연변이 양성 대조군으로 쓸 수 있다. "
-            "⚠️ UniProt은 R62H를 'does not affect protein structure'로 등재하고 있다."
+            "5UD8(R47H)/5ELI가 19-130을 덮습니다. 단일 Ig 도메인이라 이 구간을 그대로 써도 "
+            "경첩 문제가 없고, 5UD7(WT) vs 5UD8(R47H)을 점돌연변이 양성 대조군으로 쓸 수 있습니다. "
+            "⚠️ UniProt은 R62H를 'does not affect protein structure'로 등재하고 있습니다."
         ),
     },
 ]
 
 
 def fetch_uniprot(acc: str) -> str:
-    """UniProt 정본 서열을 받는다. 한 번 받으면 캐시해서 재사용."""
+    """UniProt 정본 서열을 받습니다. 한 번 받으면 캐시해서 재사용."""
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     cached = CACHE_DIR / f"{acc}.fasta"
 
@@ -143,8 +143,8 @@ def fetch_uniprot(acc: str) -> str:
 def apply_mutation(seq: str, pos: int, wt: str, mut: str, gene: str) -> str:
     """1-based 전구체 번호로 치환. WT가 실제로 그 자리에 있는지 강제 확인.
 
-    이 assert가 깨지면 isoform이나 번호 체계가 틀린 것이다.
-    (PILRA에 'G78R'을 적용하려 하면 여기서 걸린다 — 78번은 이미 R이다.)
+    이 assert가 깨지면 isoform이나 번호 체계가 틀린 것입니다.
+    (PILRA에 'G78R'을 적용하려 하면 여기서 걸립니다: 78번은 이미 R입니다.)
     """
     actual = seq[pos - 1]
     if actual != wt:
@@ -188,7 +188,7 @@ def main() -> int:
         start, end = t["construct"]
         # 변이 위치가 잘라낸 구간 안에 있는지 확인
         if not (start <= pos <= end):
-            raise AssertionError(f"{gene} 변이 {pos}번이 구간 {start}-{end} 밖에 있다")
+            raise AssertionError(f"{gene} 변이 {pos}번이 구간 {start}-{end} 밖에 있습니다")
 
         variants = [
             # (구간 태그, 설명, WT 서열, 변이 서열, 구간)
