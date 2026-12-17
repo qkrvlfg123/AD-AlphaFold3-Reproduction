@@ -37,16 +37,16 @@ python3 -m http.server 8899
 
 | 기능 | 상태 | 구현 |
 |---|---|---|
-| UniProt 조회, 잔기 대조 검증 | 구현했다. 임의 accession 가능 | `app.js`의 `fetchUniProt`, `validateMut` |
-| 변이 서열 생성, 도메인 자동 절단 | 구현했다 | `buildSequences` |
-| 입력 파일 내려받기 (FASTA, AF JSON, Boltz YAML) | 구현했다 | `dlFasta`, `dlAf`, `dlBoltz` |
-| 감별력 검정 재계산 | 구현했다 | `permutationP`. 라벨 순열검정(전수 열거 또는 고정 시드 표본). 판정은 이 함수의 p로 내린다 |
-| 순열을 돌릴 수 없을 때의 대체값 | 구현했다 | `mannWhitneyU`. 정규근사, 연속성 보정, 동순위 보정. 쌍 행렬에 빈 칸이 있을 때만 p로 쓰인다 |
-| 분포 도표 | 구현했다 | `drawStrip`. SVG 직접 생성 |
-| 3D 구조 뷰어 | 구현했다 | Mol*. WebGL이 없으면 사전 렌더 이미지로 대체 |
-| 2×2 종합 판정 매트릭스 | 구현했다. 리포트 화면(`?s=s5`) | `renderVerdictMatrix` |
-| 결과 ZIP 업로드 후 편차 계산과 검정 | 구현했다. 임의 단백질 가능, 구조 축만 | `analyze.js`. mmCIF 파싱, Horn 중첩, 국소 RMSD, `permutationP` |
-| 구조 예측 실행 | 구현하지 않았다 | GPU 필요. 사용자가 AlphaFold Server에서 실행한 뒤 결과를 업로드한다 |
+| UniProt 조회, 잔기 대조 검증 | 구현했습니다. 임의 accession 가능 | `app.js`의 `fetchUniProt`, `validateMut` |
+| 변이 서열 생성, 도메인 자동 절단 | 구현했습니다 | `buildSequences` |
+| 입력 파일 내려받기 (FASTA, AF JSON, Boltz YAML) | 구현했습니다 | `dlFasta`, `dlAf`, `dlBoltz` |
+| 감별력 검정 재계산 | 구현했습니다 | `permutationP`. 라벨 순열검정(전수 열거 또는 고정 시드 표본). 판정은 이 함수의 p로 내립니다 |
+| 순열을 돌릴 수 없을 때의 대체값 | 구현했습니다 | `mannWhitneyU`. 정규근사, 연속성 보정, 동순위 보정. 쌍 행렬에 빈 칸이 있을 때만 p로 쓰인다 |
+| 분포 도표 | 구현했습니다 | `drawStrip`. SVG 직접 생성 |
+| 3D 구조 뷰어 | 구현했습니다 | Mol*. WebGL이 없으면 사전 렌더 이미지로 대체 |
+| 2×2 종합 판정 매트릭스 | 구현했습니다. 리포트 화면(`?s=s5`) | `renderVerdictMatrix` |
+| 결과 ZIP 업로드 후 편차 계산과 검정 | 구현했습니다. 임의 단백질 가능, 구조 축만 | `analyze.js`. mmCIF 파싱, Horn 중첩, 국소 RMSD, `permutationP` |
+| 구조 예측 실행 | 구현하지 않았습니다 | GPU 필요. 사용자가 AlphaFold Server에서 실행한 뒤 결과를 업로드한다 |
 
 ### 작업 흐름
 
@@ -135,7 +135,7 @@ UI는 실무 용어를, 방법론 화면은 학술 용어를 씁니다.
 | `R152H` 입력 | 차단. 152번은 Lys (canonical 기준) |
 | `U73C` 입력 | 통과. 73번이 Sec(U)로 일치 |
 | 도메인 절단 | 해당 위치를 포함하는 도메인 주석이 없어 전장으로 대체 |
-| 비표준 잔기 | 경고. Sec(U)는 AlphaFold와 Boltz-2가 처리하지 못하므로 치환이 필요하다 |
+| 비표준 잔기 | 경고. Sec(U)는 AlphaFold와 Boltz-2가 처리하지 못하므로 치환이 필요합니다 |
 | 구조 검증 실행 | 사전 산출 결과가 없다고 안내. 입력 파일을 내려받아 직접 예측하도록 안내 |
 
 딥링크로 같은 상태를 열 수 있습니다: `?s=s2&acc=P36969&mut=U73C`
