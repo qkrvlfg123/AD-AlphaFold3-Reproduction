@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430">
 <rect x="0" y="0" width="920" height="430" fill="#ffffff" stroke="none" rx="0" fill-opacity="1.0"/>
 <text x="24" y="34" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="15" font-weight="700" fill="#1d242b" text-anchor="start">그림 7. 모델 5개의 신뢰도 범위</text>
-<text x="24" y="56" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400" fill="#55626e" text-anchor="start">막대는 모델 5개의 최소~최대. pTM 이 0.44~0.60 으로 낮은 것은 무질서 구간 때문이고, 변이가 있는 Ig 도메인은 또렷하다.</text>
+<text x="24" y="56" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11.5" font-weight="400" fill="#55626e" text-anchor="start">막대는 모델 5개의 최소~최대. pTM 이 0.44~0.60 으로 낮은 것은 무질서 구간 때문이고, 변이가 있는 Ig 도메인은 또렷합니다.</text>
 <text x="118" y="90" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="12.5" font-weight="700" fill="#1d242b" text-anchor="start">pTM (전장)</text>
 <text x="102" y="126" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="11" font-weight="700" fill="#1d242b" text-anchor="end">CD33 WT</text>
 <line x1="338.4" y1="116" x2="350" y2="116" stroke="#eb6834" stroke-width="7.0" stroke-opacity="0.85"/>
@@ -74,5 +74,5 @@
 <text x="582" y="391" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="700" fill="#2f6690" text-anchor="start">도메인 전체</text>
 <rect x="670" y="384" width="16" height="7" fill="#eb6834" stroke="none" rx="2" fill-opacity="1.0"/>
 <text x="692" y="391" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="700" fill="#eb6834" text-anchor="start">변이 부위</text>
-<text x="24" y="410" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="400" fill="#55626e" text-anchor="start">TREM2 R62H 의 도메인 pLDDT 최소값 83.1 은 모델 하나에서 나온 값이다. 그 모델이 구조 축 처리군의 큰 값과 같은 모델이다.</text>
+<text x="24" y="410" font-family="'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif" font-size="10.5" font-weight="400" fill="#55626e" text-anchor="start">TREM2 R62H 의 도메인 pLDDT 최소값 83.1 은 모델 하나에서 나온 값입니다. 그 모델이 구조 축 처리군의 큰 값과 같은 모델입니다.</text>
 </svg>
