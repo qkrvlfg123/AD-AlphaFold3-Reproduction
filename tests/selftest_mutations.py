@@ -20,6 +20,13 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# 출력을 파이프·파일로 넘기면 Windows 가 콘솔 기본 인코딩(cp949)을 잡아 'Å'(옹스트롬) 을
+# 찍다가 UnicodeEncodeError 로 죽습니다. 실패 상세에 'Å' 가 들어가는 검사가 있어, 그 FAIL
+# 줄이 stdout 에 남지 않고 역방향 시험이 "덮이지 않음" 으로 읽습니다.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8")
 NEEDED = ["src/detectability.py", "tests/test_detectability.py",
           "results/rmsd_pairs.csv", "results/boltz_iptm.csv",
           "results/confidence_summary.csv", "results/rmsd_overlay.csv",
@@ -201,17 +208,27 @@ def make_copy() -> Path:
 
 
 def run_tests(tmp: Path):
+    """회귀 테스트를 돌려 (FAIL 난 테스트 이름들, 출력, 크래시 여부) 를 돌려줍니다.
+
+    크래시를 따로 돌려주는 이유: 판정을 stdout 의 FAIL 줄로 읽으므로, 테스트가 그 줄을
+    찍기 전에 죽으면 FAIL 이 하나도 없는 것과 구분되지 않습니다. 2026-12-26 에 실제로
+    그랬습니다 - 출력 인코딩이 cp949 일 때 실패 상세의 'Å' 를 찍다가 죽어서, M15 가
+    "기대 잡힘 / 관측 덮이지 않음" 으로 보고됐습니다. 원인은 테스트가 아니라 크래시입니다.
+    """
     r = subprocess.run([sys.executable, str(tmp / "tests" / "test_detectability.py")],
                        capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=str(tmp))
-    return re.findall(r"^FAIL  (\S+)", r.stdout, re.M), r.stdout + r.stderr
+    crashed = ("Traceback (most recent call last)" in (r.stderr or "")
+               or not re.search(r"^\d+/\d+ passed", r.stdout or "", re.M))
+    return re.findall(r"^FAIL  (\S+)", r.stdout, re.M), r.stdout + r.stderr, crashed
 
 
 def main() -> int:
     base = make_copy()
     try:
-        failed, out = run_tests(base)
-        if failed:
-            print("바꾸지 않은 상태에서 이미 FAIL 이 있습니다:", failed)
+        failed, out, crashed = run_tests(base)
+        if failed or crashed:
+            print("바꾸지 않은 상태에서 이미"
+                  + (" 크래시가 났습니다." if crashed else f" FAIL 이 있습니다: {failed}"))
             print(out[-2000:])
             return 1
     finally:
@@ -222,10 +239,11 @@ def main() -> int:
         tmp = make_copy()
         try:
             mutate(tmp)
-            failed, out = run_tests(tmp)
+            failed, out, crashed = run_tests(tmp)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
-        rows.append((cid, desc, expect, "잡힘" if failed else "덮이지 않음", failed))
+        got = "크래시" if crashed else ("잡힘" if failed else "덮이지 않음")
+        rows.append((cid, desc, expect, got, failed))
 
     width = max(len(d) for _, d, *_ in rows)
     print("회귀 테스트 역방향 시험: 일부러 어긋나게 바꿨을 때의 결과\n")

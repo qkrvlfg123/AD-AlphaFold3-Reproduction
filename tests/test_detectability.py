@@ -14,6 +14,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# 출력을 파이프·파일로 넘기면 Windows 가 콘솔 기본 인코딩(cp949)을 잡아 'Å'(옹스트롬) 을
+# 찍다가 UnicodeEncodeError 로 죽습니다. 실패 상세에 'Å' 가 들어가는 검사가 있어, 그 FAIL
+# 줄이 stdout 에 남지 않고 역방향 시험이 "덮이지 않음" 으로 읽습니다.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8")
 sys.path.insert(0, str(ROOT / "src"))
 
 from detectability import (matrix_from_rmsd_rows, mulberry32, permutation_p,  # noqa: E402
